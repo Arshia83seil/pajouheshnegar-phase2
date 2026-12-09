@@ -1,0 +1,155 @@
+[
+  {
+    "id": 1,
+    "user_id": 1,
+    "article_id": 1,
+    "status": "completed",
+    "added_at": "2026-10-01T09:00:00Z",
+    "started_at": "2026-10-02T10:00:00Z",
+    "finished_at": "2026-10-06T16:00:00Z"
+  },
+  {
+    "id": 2,
+    "user_id": 1,
+    "article_id": 2,
+    "status": "completed",
+    "added_at": "2026-10-03T11:20:00Z",
+    "started_at": "2026-10-04T09:00:00Z",
+    "finished_at": "2026-10-07T09:00:00Z"
+  },
+  {
+    "id": 3,
+    "user_id": 1,
+    "article_id": 3,
+    "status": "reading",
+    "added_at": "2026-10-05T15:10:00Z",
+    "started_at": "2026-10-08T12:00:00Z",
+    "finished_at": null
+  },
+  {
+    "id": 4,
+    "user_id": 1,
+    "article_id": 4,
+    "status": "completed",
+    "added_at": "2026-10-08T08:45:00Z",
+    "started_at": "2026-10-09T08:00:00Z",
+    "finished_at": "2026-10-11T20:00:00Z"
+  },
+  {
+    "id": 5,
+    "user_id": 1,
+    "article_id": 5,
+    "status": "reading",
+    "added_at": "2026-10-10T13:00:00Z",
+    "started_at": "2026-10-14T10:00:00Z",
+    "finished_at": null
+  },
+  {
+    "id": 6,
+    "user_id": 1,
+    "article_id": 6,
+    "status": "queued",
+    "added_at": "2026-10-12T10:30:00Z",
+    "started_at": null,
+    "finished_at": null
+  },
+  {
+    "id": 7,
+    "user_id": 1,
+    "article_id": 7,
+    "status": "completed",
+    "added_at": "2026-10-15T16:00:00Z",
+    "started_at": "2026-10-16T09:00:00Z",
+    "finished_at": "2026-10-18T09:00:00Z"
+  },
+  {
+    "id": 8,
+    "user_id": 1,
+    "article_id": 8,
+    "status": "queued",
+    "added_at": "2026-10-18T12:15:00Z",
+    "started_at": null,
+    "finished_at": null
+  },
+  {
+    "id": 9,
+    "user_id": 1,
+    "article_id": 9,
+    "status": "reading",
+    "added_at": "2026-10-20T09:50:00Z",
+    "started_at": "2026-10-23T14:00:00Z",
+    "finished_at": null
+  },
+  {
+    "id": 10,
+    "user_id": 1,
+    "article_id": 10,
+    "status": "queued",
+    "added_at": "2026-10-22T17:40:00Z",
+    "started_at": null,
+    "finished_at": null
+  },
+  {
+    "id": 11,
+    "user_id": 1,
+    "article_id": 11,
+    "status": "completed",
+    "added_at": "2026-10-25T14:00:00Z",
+    "started_at": "2026-10-26T08:00:00Z",
+    "finished_at": "2026-10-28T08:00:00Z"
+  },
+  {
+    "id": 12,
+    "user_id": 1,
+    "article_id": 12,
+    "status": "reading",
+    "added_at": "2026-10-28T10:00:00Z",
+    "started_at": "2026-10-29T11:00:00Z",
+    "finished_at": null
+  },
+  {
+    "id": 13,
+    "user_id": 2,
+    "article_id": 12,
+    "status": "completed",
+    "added_at": "2026-10-27T08:10:00Z",
+    "started_at": "2026-10-27T09:00:00Z",
+    "finished_at": "2026-10-30T09:00:00Z"
+  },
+  {
+    "id": 14,
+    "user_id": 2,
+    "article_id": 13,
+    "status": "reading",
+    "added_at": "2026-10-29T11:00:00Z",
+    "started_at": "2026-10-30T10:00:00Z",
+    "finished_at": null
+  },
+  {
+    "id": 15,
+    "user_id": 2,
+    "article_id": 1,
+    "status": "reading",
+    "added_at": "2026-10-03T09:00:00Z",
+    "started_at": "2026-10-04T15:00:00Z",
+    "finished_at": null
+  },
+  {
+    "id": 16,
+    "user_id": 3,
+    "article_id": 1,
+    "status": "completed",
+    "added_at": "2026-10-04T10:00:00Z",
+    "started_at": "2026-10-05T10:00:00Z",
+    "finished_at": "2026-10-08T10:00:00Z"
+  },
+  {
+    "id": 17,
+    "user_id": 6,
+    "article_id": 14,
+    "status": "completed",
+    "added_at": "2026-09-15T10:00:00Z",
+    "started_at": "2026-09-16T10:00:00Z",
+    "finished_at": "2026-09-19T10:00:00Z"
+  }
+]

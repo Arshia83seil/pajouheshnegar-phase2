@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "username": "arshia_s",
+    "email": "arshia.silsipour@uni.ac.ir",
+    "password": "pbkdf2_sha256$720000$pnSalt01$9f8e7d6c5b4a3210fedcba9876543210abcdef123456",
+    "display_name": "عرشیا سیل‌سپور",
+    "role": "researcher",
+    "is_active": true,
+    "date_joined": "2026-09-10T08:30:00Z"
+  },
+  {
+    "id": 2,
+    "username": "sara_m",
+    "email": "s.mohammadi@uni.ac.ir",
+    "password": "pbkdf2_sha256$720000$pnSalt02$1a2b3c4d5e6f7890abcdef1234567890fedcba654321",
+    "display_name": "دکتر سارا محمدی",
+    "role": "researcher",
+    "is_active": true,
+    "date_joined": "2026-09-12T10:15:00Z"
+  },
+  {
+    "id": 3,
+    "username": "reza_k",
+    "email": "r.karimi@uni.ac.ir",
+    "password": "pbkdf2_sha256$720000$pnSalt03$2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f70",
+    "display_name": "رضا کریمی",
+    "role": "researcher",
+    "is_active": true,
+    "date_joined": "2026-09-15T14:20:00Z"
+  },
+  {
+    "id": 4,
+    "username": "niloofar_h",
+    "email": "n.hosseini@uni.ac.ir",
+    "password": "pbkdf2_sha256$720000$pnSalt04$3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f7081",
+    "display_name": "نیلوفر حسینی",
+    "role": "researcher",
+    "is_active": true,
+    "date_joined": "2026-09-18T09:00:00Z"
+  },
+  {
+    "id": 5,
+    "username": "mahdi_r",
+    "email": "m.rezaei@uni.ac.ir",
+    "password": "pbkdf2_sha256$720000$pnSalt05$4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192",
+    "display_name": "مهدی رضایی",
+    "role": "researcher",
+    "is_active": false,
+    "date_joined": "2026-09-20T11:45:00Z"
+  },
+  {
+    "id": 6,
+    "username": "admin_pn",
+    "email": "a.tehrani@uni.ac.ir",
+    "password": "pbkdf2_sha256$720000$pnSalt06$5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3",
+    "display_name": "دکتر علی تهرانی",
+    "role": "admin",
+    "is_active": true,
+    "date_joined": "2026-09-01T07:00:00Z"
+  },
+  {
+    "id": 7,
+    "username": "admin_kazemi",
+    "email": "m.kazemi@uni.ac.ir",
+    "password": "pbkdf2_sha256$720000$pnSalt07$6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4",
+    "display_name": "دکتر مریم کاظمی",
+    "role": "admin",
+    "is_active": true,
+    "date_joined": "2026-09-02T07:30:00Z"
+  }
+]

@@ -1,0 +1,74 @@
+[
+  {
+    "id": 1,
+    "article_id": 1,
+    "recipient_id": 2,
+    "permission_level": "view_feedback",
+    "is_active": true,
+    "shared_at": "2026-10-02T14:00:00Z",
+    "revoked_at": null
+  },
+  {
+    "id": 2,
+    "article_id": 1,
+    "recipient_id": 3,
+    "permission_level": "view_only",
+    "is_active": true,
+    "shared_at": "2026-10-03T11:00:00Z",
+    "revoked_at": null
+  },
+  {
+    "id": 3,
+    "article_id": 1,
+    "recipient_id": 4,
+    "permission_level": "view_feedback",
+    "is_active": true,
+    "shared_at": "2026-10-10T09:00:00Z",
+    "revoked_at": null
+  },
+  {
+    "id": 4,
+    "article_id": 2,
+    "recipient_id": 2,
+    "permission_level": "view_feedback",
+    "is_active": true,
+    "shared_at": "2026-10-05T10:00:00Z",
+    "revoked_at": null
+  },
+  {
+    "id": 5,
+    "article_id": 2,
+    "recipient_id": 3,
+    "permission_level": "view_feedback",
+    "is_active": false,
+    "shared_at": "2026-10-04T08:00:00Z",
+    "revoked_at": "2026-10-12T16:30:00Z"
+  },
+  {
+    "id": 6,
+    "article_id": 12,
+    "recipient_id": 1,
+    "permission_level": "view_feedback",
+    "is_active": true,
+    "shared_at": "2026-10-27T12:00:00Z",
+    "revoked_at": null
+  },
+  {
+    "id": 7,
+    "article_id": 13,
+    "recipient_id": 1,
+    "permission_level": "view_only",
+    "is_active": true,
+    "shared_at": "2026-10-30T09:00:00Z",
+    "revoked_at": null
+  },
+  {
+    "id": 8,
+    "article_id": 14,
+    "recipient_id": 1,
+    "permission_level": "view_feedback",
+    "is_active": false,
+    "shared_at": "2026-09-20T10:00:00Z",
+    "revoked_at": "2026-10-01T08:00:00Z"
+  }
+]

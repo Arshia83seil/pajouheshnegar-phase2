@@ -1,0 +1,46 @@
+[
+  {
+    "id": 1,
+    "author_id": 2,
+    "article_id": 1,
+    "content": "ارزیابی پیچیدگی حافظه در این بخش بسیار دقیق است، اما بهتر بود مقایسه با FlashAttention-2 نیز در جدول نتایج اضافه می‌شد.",
+    "section_title": "روش‌شناسی و تحلیل پیچیدگی",
+    "page_number": 5,
+    "quoted_text": "مصرف حافظه در طول دنباله ۱۶۳۸۴ به میزان ۶۲ درصد نسبت به توجه کامل کاهش می‌یابد.",
+    "is_edited": true,
+    "created_at": "2026-10-07T11:30:00Z"
+  },
+  {
+    "id": 2,
+    "author_id": 1,
+    "article_id": 1,
+    "content": "موافقم دکتر محمدی؛ در بخش پیوست مقاله اشاره کوتاه به FlashAttention شده ولی بنچمارک مستقیم روی GPUهای میان‌رده انجام نشده است.",
+    "section_title": null,
+    "page_number": null,
+    "quoted_text": null,
+    "is_edited": false,
+    "created_at": "2026-10-07T14:05:00Z"
+  },
+  {
+    "id": 3,
+    "author_id": 3,
+    "article_id": 2,
+    "content": "مثال تراکنش اتمی برای جلوگیری از ثبت تکراری بسیار کاربردی بود و در پیاده‌سازی واقعی دقیقاً همین الگو پاسخ‌گو است.",
+    "section_title": "کنترل هم‌زمانی در لایه سرویس",
+    "page_number": 8,
+    "quoted_text": "User.objects.select_for_update().get(pk=owner_id)",
+    "is_edited": false,
+    "created_at": "2026-10-08T15:40:00Z"
+  },
+  {
+    "id": 4,
+    "author_id": 1,
+    "article_id": 12,
+    "content": "ساختار گراف استنادی پیشنهادی برای شناسایی مقالات کلیدی بسیار هوشمندانه است.",
+    "section_title": "معماری GAT",
+    "page_number": 4,
+    "quoted_text": null,
+    "is_edited": false,
+    "created_at": "2026-10-29T13:20:00Z"
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "id": 1,
+    "author_id": 1,
+    "article_id": 1,
+    "content": "این مقاله با ترکیب پنجره محلی و توکن‌های سراسری (Global Anchor Tokens) پیچیدگی زمانی توجه را از O(n^2) به O(n log n) کاهش می‌دهد. در آزمایش روی دیتاست arXiv و PubMed امتیاز ROUGE-L به ۴۴.۲ رسید و مصرف VRAM کارت گرافیک به شکل محسوسی کمتر شد.",
+    "is_shared_with_recipients": true,
+    "updated_at": "2026-10-06T16:30:00Z"
+  },
+  {
+    "id": 2,
+    "author_id": 2,
+    "article_id": 1,
+    "content": "خلاصه شخصی سارا: ایده لایه ادغام سلسله‌مراتبی برای پایان‌نامه دانشجویان بسیار کاربردی است؛ باید بخش ۳.۲ مربوط به پیچیدگی حافظه را در جلسه سمینار بررسی کنیم.",
+    "is_shared_with_recipients": false,
+    "updated_at": "2026-10-07T11:00:00Z"
+  },
+  {
+    "id": 3,
+    "author_id": 1,
+    "article_id": 2,
+    "content": "نکته کلیدی مقاله: مسدودسازی save مستقیم مدل و الزام عبور تمام عملیات ایجاد و ویرایش از سرویس متمرکز همراه با قفل ردیفی روی رکورد مالک، جلوی ایجاد مقالات تکراری در درخواست‌های موازی را می‌گیرد.",
+    "is_shared_with_recipients": false,
+    "updated_at": "2026-10-07T10:15:00Z"
+  },
+  {
+    "id": 4,
+    "author_id": 3,
+    "article_id": 2,
+    "content": "خلاصه اختصاصی رضا پیش از لغو اشتراک: مقایسه کارایی قفل ردیفی PostgreSQL در مقایسه با SQLite نشان داد در بیش از ۱۰ درخواست هم‌زمان، SQLite با خطای database is locked مواجه می‌شود.",
+    "is_shared_with_recipients": false,
+    "updated_at": "2026-10-09T14:20:00Z"
+  },
+  {
+    "id": 5,
+    "author_id": 1,
+    "article_id": 14,
+    "content": "خلاصه شخصی عرشیا از مقاله قراردادهای JSON: قفل کردن ساختار JSON و Enumها در فاز دوم، هزینه‌ی بازنویسی فرانت‌اند در زمان اتصال به Django JsonResponse را تقریباً به صفر می‌رساند.",
+    "is_shared_with_recipients": false,
+    "updated_at": "2026-09-25T18:00:00Z"
+  }
+]

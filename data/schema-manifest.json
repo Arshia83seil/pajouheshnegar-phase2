@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0.0-locked",
+  "project": "PajouheshNegar (پژوهش‌نگار)",
+  "student": {
+    "name": "عرشیا سیل‌سپور",
+    "student_id": "402103203"
+  },
+  "phase": "Phase 2 — Locked JSON Data Contract",
+  "date_format": "ISO 8601 UTC (YYYY-MM-DDTHH:mm:ssZ)",
+  "enums": {
+    "User.role": [
+      "researcher",
+      "admin"
+    ],
+    "ReadingRecord.status": [
+      "queued",
+      "reading",
+      "completed"
+    ],
+    "ArticleShare.permission_level": [
+      "view_only",
+      "view_feedback"
+    ],
+    "OrphanedFileQueue.status": [
+      "PENDING",
+      "PROCESSING",
+      "RESOLVED",
+      "FAILED_PERMANENT"
+    ]
+  },
+  "tables": [
+    "users.json",
+    "categories.json",
+    "articles.json",
+    "reading_records.json",
+    "article_shares.json",
+    "summaries.json",
+    "summary_attachments.json",
+    "personal_notes.json",
+    "comments.json",
+    "review_ratings.json",
+    "orphaned_file_queue.json"
+  ]
+}
