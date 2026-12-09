@@ -1,0 +1,91 @@
+/* ==========================================================================
+   PajouheshNegar (پژوهش‌نگار) — Design System Tokens
+   Locked Phase 1 Palette + Glassmorphism + 3D Depth + Light/Dark Themes
+   ========================================================================== */
+
+:root {
+  /* Locked Phase 1 Brand Palette */
+  --pn-navy: #17324D;
+  --pn-navy-deep: #0F2337;
+  --pn-blue: #2F6690;
+  --pn-teal: #3A8D9D;
+  --pn-text: #343A40;
+  --pn-bg: #F3F5F7;
+  --pn-border: #D9E0E6;
+  --pn-white: #FFFFFF;
+
+  /* Semantic & Derived Tints/Shades */
+  --pn-text-muted: #5C6773;
+  --pn-text-soft: #7B8794;
+  --pn-surface: rgba(255, 255, 255, 0.78);
+  --pn-surface-strong: rgba(255, 255, 255, 0.92);
+  --pn-surface-subtle: rgba(243, 245, 247, 0.72);
+  --pn-glass-border: rgba(255, 255, 255, 0.65);
+  --pn-glass-edge: rgba(23, 50, 77, 0.10);
+
+  /* Status Colors (Harmonized with Academic Navy/Teal) */
+  --pn-success: #1E7E6C;
+  --pn-success-bg: rgba(30, 126, 108, 0.12);
+  --pn-warning: #B7791F;
+  --pn-warning-bg: rgba(183, 121, 31, 0.13);
+  --pn-danger: #C53030;
+  --pn-danger-bg: rgba(197, 48, 48, 0.11);
+  --pn-info: #2F6690;
+  --pn-info-bg: rgba(47, 102, 144, 0.12);
+
+  /* Luxury Gradients */
+  --pn-grad-hero: linear-gradient(135deg, #17324D 0%, #234D73 52%, #2F6690 80%, #3A8D9D 100%);
+  --pn-grad-primary: linear-gradient(135deg, #17324D 0%, #2F6690 100%);
+  --pn-grad-accent: linear-gradient(135deg, #2F6690 0%, #3A8D9D 100%);
+  --pn-grad-canvas: radial-gradient(circle at 12% 10%, rgba(58, 141, 157, 0.14), transparent 36%),
+                    radial-gradient(circle at 88% 18%, rgba(47, 102, 144, 0.13), transparent 40%),
+                    radial-gradient(circle at 50% 90%, rgba(23, 50, 77, 0.08), transparent 45%),
+                    #F3F5F7;
+
+  /* 3D Depth & Glass Shadows */
+  --pn-shadow-sm: 0 4px 14px -2px rgba(23, 50, 77, 0.07), 0 1px 3px rgba(23, 50, 77, 0.05);
+  --pn-shadow-md: 0 12px 32px -6px rgba(23, 50, 77, 0.12), 0 4px 12px -2px rgba(23, 50, 77, 0.06);
+  --pn-shadow-lg: 0 22px 48px -10px rgba(23, 50, 77, 0.18), 0 8px 20px -4px rgba(23, 50, 77, 0.08);
+  --pn-shadow-glow: 0 0 0 1px rgba(255, 255, 255, 0.7) inset, 0 14px 36px -8px rgba(47, 102, 144, 0.22);
+  --pn-neu-inset: inset 2px 2px 6px rgba(23, 50, 77, 0.07), inset -2px -2px 6px rgba(255, 255, 255, 0.85);
+
+  /* Geometry & Motion */
+  --pn-radius-sm: 10px;
+  --pn-radius-md: 16px;
+  --pn-radius-lg: 24px;
+  --pn-radius-xl: 32px;
+  --pn-radius-pill: 999px;
+  --pn-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --pn-transition: 240ms var(--pn-ease);
+
+  /* Typography */
+  --pn-font-fa: 'Vazirmatn', 'IRANSansX', 'Noto Sans Arabic', 'Tahoma', sans-serif;
+  --pn-font-mono: 'JetBrains Mono', 'Consolas', 'DejaVu Sans Mono', monospace;
+
+  /* Layout Metrics */
+  --pn-sidebar-w: 276px;
+  --pn-header-h: 72px;
+}
+
+/* Dark Mode — Preserving Exact Brand Identity (#17324D / #2F6690 / #3A8D9D) */
+[data-theme="dark"] {
+  --pn-bg: #0D1B2A;
+  --pn-text: #EAF0F6;
+  --pn-text-muted: #A9B8C8;
+  --pn-text-soft: #7E92A8;
+  --pn-border: rgba(217, 224, 230, 0.14);
+  --pn-surface: rgba(23, 50, 77, 0.62);
+  --pn-surface-strong: rgba(18, 39, 61, 0.88);
+  --pn-surface-subtle: rgba(15, 35, 55, 0.65);
+  --pn-glass-border: rgba(58, 141, 157, 0.24);
+  --pn-glass-edge: rgba(255, 255, 255, 0.08);
+  --pn-grad-canvas: radial-gradient(circle at 15% 12%, rgba(58, 141, 157, 0.22), transparent 40%),
+                    radial-gradient(circle at 85% 22%, rgba(47, 102, 144, 0.24), transparent 42%),
+                    radial-gradient(circle at 50% 95%, rgba(23, 50, 77, 0.45), transparent 50%),
+                    #0D1B2A;
+  --pn-shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.28);
+  --pn-shadow-md: 0 14px 36px rgba(0, 0, 0, 0.36);
+  --pn-shadow-lg: 0 24px 54px rgba(0, 0, 0, 0.48);
+  --pn-shadow-glow: 0 0 0 1px rgba(58, 141, 157, 0.28) inset, 0 16px 40px rgba(0, 0, 0, 0.42);
+  --pn-neu-inset: inset 2px 2px 6px rgba(0, 0, 0, 0.35), inset -1px -1px 4px rgba(58, 141, 157, 0.14);
+}
