@@ -32,7 +32,9 @@ document.addEventListener('DOMContentLoaded', async () => {
   const qInput = document.getElementById('filter-q');
   const scopeSel = document.getElementById('filter-scope');
   const statusSel = document.getElementById('filter-status');
+  const yearSel = document.getElementById('filter-year');
   const sortSel = document.getElementById('filter-sort');
+  [...new Set(st.articles.map((a) => a.publication_year))].sort((a, b) => b - a).forEach((y) => { const o = document.createElement('option'); o.value = String(y); o.textContent = String(y); yearSel.appendChild(o); });
   const countEl = document.getElementById('articles-count-label');
   const gridEl = document.getElementById('articles-list-grid');
   const pagEl = document.getElementById('articles-pagination');
@@ -51,6 +53,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (scope === 'owned') items = items.filter((a) => a.owner_id === user.id);
     if (scope === 'shared') items = items.filter((a) => a.owner_id !== user.id);
     if (catVal !== 'all') items = items.filter((a) => a.category_id === Number(catVal));
+    if (yearSel.value !== 'all') items = items.filter((a) => a.publication_year === Number(yearSel.value));
 
     if (statusVal !== 'all') {
       items = items.filter((a) => {
@@ -153,7 +156,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     });
   }
 
-  [qInput, scopeSel, catSelect, statusSel, sortSel].forEach((el) => {
+  [qInput, scopeSel, catSelect, statusSel, yearSel, sortSel].forEach((el) => {
     el.addEventListener('input', () => {
       currentPage = 1;
       render();
@@ -169,6 +172,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     scopeSel.value = 'all';
     catSelect.value = 'all';
     statusSel.value = 'all';
+    yearSel.value = 'all';
     sortSel.value = 'newest';
     currentPage = 1;
     render();

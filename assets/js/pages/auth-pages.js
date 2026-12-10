@@ -7,6 +7,14 @@ document.addEventListener('DOMContentLoaded', async () => {
   PN_AUTH.enforceGuard({ guestOnly: true });
   PN_UI.renderShell({ activeNav: isLogin ? 'login' : 'register', showSidebar: false });
 
+  document.querySelectorAll('[data-toggle-pwd]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = document.getElementById(btn.dataset.togglePwd);
+      if (!target) return;
+      target.type = target.type === 'password' ? 'text' : 'password';
+    });
+  });
+
   if (isLogin) {
     const form = document.getElementById('login-form');
     const alertBox = document.getElementById('login-alert');
