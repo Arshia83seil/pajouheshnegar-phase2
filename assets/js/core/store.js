@@ -1,18 +1,293 @@
 /**
  * PajouheshNegar (پژوهش‌نگار) — Client-Side State Store & Business Rules Engine
- * Implements the locked 11-table schema, localStorage persistence, seed fallback,
- * all 34 Business Rules (BR-01..BR-34), and all 4 Admin Analytical Reports (R-01..R-04).
+ * Implements the locked 11-table schema, full 11-table state & FK validator,
+ * controlled corruption recovery, demo-only client auth simulation (no plaintext
+ * password storage in localStorage), all 34 Business Rules (BR-01..BR-34),
+ * and all 4 Admin Analytical Reports (R-01..R-04).
+ *
+ * SECURITY NOTICE (Phase 2):
+ * Because Phase 2 has no backend server, authentication and role checks in this
+ * module are strictly DEMO-ONLY client-side simulations. Real password hashing
+ * (PBKDF2/Argon2), sessions, CSRF, and server-side RBAC belong to Phase 3 (Django).
  */
 window.PN_STORE = (() => {
   let state = null;
   let initialized = false;
+  let lastRecoveryReport = null;
+
+  const REQUIRED_FIELDS = {
+    users: ['id', 'username', 'email', 'password', 'display_name', 'role', 'is_active', 'date_joined'],
+    categories: ['id', 'name', 'slug', 'created_at'],
+    articles: ['id', 'owner_id', 'title', 'authors', 'publication_year', 'created_at', 'updated_at'],
+    reading_records: ['id', 'user_id', 'article_id', 'status', 'added_at'],
+    article_shares: ['id', 'article_id', 'shared_with_id', 'shared_by_id', 'permission_level', 'created_at'],
+    summaries: ['id', 'article_id', 'user_id', 'content', 'is_shared', 'created_at', 'updated_at'],
+    summary_attachments: ['id', 'summary_id', 'original_filename', 'file_size', 'mime_type', 'uploaded_at'],
+    personal_notes: ['id', 'article_id', 'user_id', 'content', 'created_at', 'updated_at'],
+    comments: ['id', 'article_id', 'user_id', 'content', 'is_deleted', 'created_at', 'updated_at'],
+    review_ratings: ['id', 'article_id', 'user_id', 'scientific_quality', 'innovation', 'writing_clarity', 'methodology', 'overall_score', 'created_at', 'updated_at'],
+    orphaned_file_queue: ['id', 'file_path', 'reason', 'status', 'retry_count', 'max_retries', 'created_at'],
+  };
 
   function clone(obj) {
     return JSON.parse(JSON.stringify(obj));
   }
 
+  /**
+   * Demo-only non-plaintext password verifier for Phase 2 browser simulation.
+   * Explicitly NOT cryptographic server-side security; prevents storing raw
+   * plaintext passwords in localStorage while preserving demo registration/login.
+   */
+  function demoDigest(input) {
+    let h1 = 0xdeadbeef ^ input.length;
+    let h2 = 0x41c6ce57 ^ input.length;
+    for (let i = 0; i < input.length; i++) {
+      const ch = input.charCodeAt(i);
+      h1 = Math.imul(h1 ^ ch, 2654435761);
+      h2 = Math.imul(h2 ^ ch, 1597334677);
+    }
+    h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+    h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+    return (h2 >>> 0).toString(16).padStart(8, '0') + (h1 >>> 0).toString(16).padStart(8, '0');
+  }
+
+  function createDemoVerifier(username, password, existingSalt) {
+    const salt = existingSalt || PN_UTILS.generateUuid().slice(0, 12);
+    const uname = String(username || '').trim().toLowerCase();
+    const d1 = demoDigest(`pn_demo:${salt}:${uname}:${password}`);
+    const d2 = demoDigest(`${d1}:${salt}:phase2`);
+    return `${PN_CONFIG.DEMO_VERIFIER_PREFIX}${salt}$${d1}${d2}`;
+  }
+
+  function verifyDemoPassword(user, candidatePassword) {
+    if (!user || typeof candidatePassword !== 'string') return false;
+    const stored = String(user.password || '');
+    // Case 1: User registered or changed password in Phase 2 demo session
+    if (stored.startsWith(PN_CONFIG.DEMO_VERIFIER_PREFIX)) {
+      const parts = stored.slice(PN_CONFIG.DEMO_VERIFIER_PREFIX.length).split('$');
+      if (parts.length !== 2) return false;
+      const expected = createDemoVerifier(user.username, candidatePassword, parts[0]);
+      return stored === expected;
+    }
+    // Case 2: Seeded Phase 2 demo accounts (mock hash placeholder in users.json; demo password is Pass1234)
+    return candidatePassword === 'Pass1234';
+  }
+
+  function scrubPlaintextPasswords(targetState) {
+    if (!targetState || !Array.isArray(targetState.users)) return false;
+    let scrubbed = false;
+    for (const u of targetState.users) {
+      if (u && Object.prototype.hasOwnProperty.call(u, '_demo_password')) {
+        if (typeof u._demo_password === 'string' && u._demo_password.length > 0) {
+          u.password = createDemoVerifier(u.username, u._demo_password);
+        }
+        delete u._demo_password;
+        scrubbed = true;
+      }
+    }
+    return scrubbed;
+  }
+
+  /**
+   * Full 11-table state validator:
+   * Checks schema version, all 11 tables & array types, required ERD fields,
+   * unique IDs, Enum values, and Foreign Key referential integrity.
+   */
+  function validateState(candidate) {
+    const errors = [];
+    const warnings = [];
+    if (!candidate || typeof candidate !== 'object' || Array.isArray(candidate)) {
+      return { valid: false, critical: true, errors: ['ساختار ریشه State نامعتبر است.'], warnings };
+    }
+
+    // 1. Schema version check (allow legacy states without _meta via controlled migration)
+    if (candidate._meta && candidate._meta.schema_version && candidate._meta.schema_version !== PN_CONFIG.SCHEMA_VERSION) {
+      errors.push(`نسخه قرارداد داده (${candidate._meta.schema_version}) با نسخه مورد انتظار (${PN_CONFIG.SCHEMA_VERSION}) ناسازگار است.`);
+    } else if (!candidate._meta) {
+      warnings.push('متادیتای نسخه قرارداد داده وجود نداشت و به‌صورت کنترل‌شده تنظیم شد.');
+    }
+
+    // 2. Presence and Array type for all 11 tables
+    for (const table of PN_CONFIG.DATA_TABLES) {
+      if (!Array.isArray(candidate[table])) {
+        errors.push(`جدول «${table}» وجود ندارد یا آرایه نیست.`);
+      }
+    }
+    if (errors.length > 0) {
+      const critical = !Array.isArray(candidate.users) || !Array.isArray(candidate.articles);
+      return { valid: false, critical, errors, warnings };
+    }
+
+    // 3. Required fields + unique IDs per table
+    const idSets = {};
+    for (const table of PN_CONFIG.DATA_TABLES) {
+      const seen = new Set();
+      idSets[table] = seen;
+      const reqFields = REQUIRED_FIELDS[table] || ['id'];
+      candidate[table].forEach((row, idx) => {
+        if (!row || typeof row !== 'object' || Array.isArray(row)) {
+          errors.push(`ردیف ${idx} در جدول «${table}» آبجکت معتبر نیست.`);
+          return;
+        }
+        const numId = Number(row.id);
+        if (!Number.isFinite(numId) || numId <= 0) {
+          errors.push(`شناسه نامعتبر در جدول «${table}» (ردیف ${idx}).`);
+        } else if (seen.has(numId)) {
+          errors.push(`شناسه تکراری (${numId}) در جدول «${table}».`);
+        } else {
+          seen.add(numId);
+        }
+        for (const f of reqFields) {
+          if (!Object.prototype.hasOwnProperty.call(row, f) || row[f] === undefined) {
+            errors.push(`فیلد ضروری «${f}» در جدول «${table}» (شناسه ${row.id}) یافت نشد.`);
+          }
+        }
+      });
+    }
+
+    // 4. Enum validation
+    candidate.users.forEach((u) => {
+      if (u && !PN_CONFIG.ENUMS.ROLES.includes(u.role)) {
+        errors.push(`نقش نامعتبر «${u.role}» برای کاربر ${u.id}.`);
+      }
+    });
+    candidate.reading_records.forEach((r) => {
+      if (r && !PN_CONFIG.ENUMS.READING_STATUS.includes(r.status)) {
+        errors.push(`وضعیت مطالعه نامعتبر «${r.status}» در رکورد ${r.id}.`);
+      }
+    });
+    candidate.article_shares.forEach((s) => {
+      if (s && !PN_CONFIG.ENUMS.SHARE_PERMISSIONS.includes(s.permission_level)) {
+        errors.push(`سطح دسترسی اشتراک نامعتبر «${s.permission_level}» در رکورد ${s.id}.`);
+      }
+    });
+    candidate.orphaned_file_queue.forEach((o) => {
+      if (o && !PN_CONFIG.ENUMS.ORPHAN_STATUS.includes(o.status)) {
+        errors.push(`وضعیت صف فایل یتیم نامعتبر «${o.status}» در رکورد ${o.id}.`);
+      }
+    });
+    candidate.review_ratings.forEach((rt) => {
+      if (!rt) return;
+      for (const k of ['scientific_quality', 'innovation', 'writing_clarity', 'methodology']) {
+        const v = Number(rt[k]);
+        if (!Number.isFinite(v) || v < 1 || v > 5) {
+          errors.push(`امتیاز خارج از بازه ۱ تا ۵ در فیلد «${k}» رکورد ${rt.id}.`);
+        }
+      }
+    });
+
+    // 5. Foreign Key referential integrity
+    const userIds = idSets.users;
+    const catIds = idSets.categories;
+    const artIds = idSets.articles;
+    const sumIds = idSets.summaries;
+
+    candidate.articles.forEach((a) => {
+      if (!a) return;
+      if (!userIds.has(Number(a.owner_id))) errors.push(`کلید خارجی owner_id=${a.owner_id} در مقاله ${a.id} نامعتبر است.`);
+      if (a.category_id !== null && a.category_id !== undefined && !catIds.has(Number(a.category_id))) {
+        errors.push(`کلید خارجی category_id=${a.category_id} در مقاله ${a.id} نامعتبر است.`);
+      }
+    });
+    candidate.reading_records.forEach((r) => {
+      if (!r) return;
+      if (!userIds.has(Number(r.user_id)) || !artIds.has(Number(r.article_id))) {
+        errors.push(`کلید خارجی نامعتبر در reading_records#${r.id}.`);
+      }
+    });
+    candidate.article_shares.forEach((s) => {
+      if (!s) return;
+      if (!artIds.has(Number(s.article_id)) || !userIds.has(Number(s.shared_with_id)) || !userIds.has(Number(s.shared_by_id))) {
+        errors.push(`کلید خارجی نامعتبر در article_shares#${s.id}.`);
+      }
+    });
+    candidate.summaries.forEach((s) => {
+      if (!s) return;
+      if (!artIds.has(Number(s.article_id)) || !userIds.has(Number(s.user_id))) {
+        errors.push(`کلید خارجی نامعتبر در summaries#${s.id}.`);
+      }
+    });
+    candidate.summary_attachments.forEach((att) => {
+      if (!att) return;
+      if (!sumIds.has(Number(att.summary_id))) {
+        errors.push(`کلید خارجی summary_id=${att.summary_id} در summary_attachments#${att.id} نامعتبر است.`);
+      }
+    });
+    candidate.personal_notes.forEach((n) => {
+      if (!n) return;
+      if (!artIds.has(Number(n.article_id)) || !userIds.has(Number(n.user_id))) {
+        errors.push(`کلید خارجی نامعتبر در personal_notes#${n.id}.`);
+      }
+    });
+    candidate.comments.forEach((c) => {
+      if (!c) return;
+      if (!artIds.has(Number(c.article_id)) || !userIds.has(Number(c.user_id))) {
+        errors.push(`کلید خارجی نامعتبر در comments#${c.id}.`);
+      }
+    });
+    candidate.review_ratings.forEach((rt) => {
+      if (!rt) return;
+      if (!artIds.has(Number(rt.article_id)) || !userIds.has(Number(rt.user_id))) {
+        errors.push(`کلید خارجی نامعتبر در review_ratings#${rt.id}.`);
+      }
+    });
+
+    return { valid: errors.length === 0, critical: false, errors, warnings };
+  }
+
+  /**
+   * Controlled partial repair: restores missing secondary tables from seed
+   * and prunes broken FK rows while preserving valid user records.
+   */
+  function attemptControlledRepair(candidate, seedData) {
+    const repaired = clone(candidate);
+    const actions = [];
+    for (const table of PN_CONFIG.DATA_TABLES) {
+      if (!Array.isArray(repaired[table])) {
+        repaired[table] = clone(seedData[table] || []);
+        actions.push(`جدول مفقود «${table}» از داده پایه بازیابی شد.`);
+      }
+    }
+    const userIds = new Set(repaired.users.map((u) => Number(u.id)));
+    const catIds = new Set(repaired.categories.map((c) => Number(c.id)));
+    repaired.articles = repaired.articles.filter((a) => a && userIds.has(Number(a.owner_id)));
+    repaired.articles.forEach((a) => {
+      if (a.category_id !== null && a.category_id !== undefined && !catIds.has(Number(a.category_id))) {
+        a.category_id = null;
+        actions.push(`دسته‌بندی نامعتبر مقاله ${a.id} به null اصلاح شد.`);
+      }
+    });
+    const artIds = new Set(repaired.articles.map((a) => Number(a.id)));
+    const filterFk = (table, pred) => {
+      const before = repaired[table].length;
+      repaired[table] = repaired[table].filter(pred);
+      if (repaired[table].length < before) {
+        actions.push(`${before - repaired[table].length} رکورد ناسازگار از «${table}» حذف شد.`);
+      }
+    };
+    filterFk('reading_records', (r) => r && userIds.has(Number(r.user_id)) && artIds.has(Number(r.article_id)) && PN_CONFIG.ENUMS.READING_STATUS.includes(r.status));
+    filterFk('article_shares', (s) => s && artIds.has(Number(s.article_id)) && userIds.has(Number(s.shared_with_id)) && userIds.has(Number(s.shared_by_id)) && PN_CONFIG.ENUMS.SHARE_PERMISSIONS.includes(s.permission_level));
+    filterFk('summaries', (s) => s && artIds.has(Number(s.article_id)) && userIds.has(Number(s.user_id)));
+    const sumIds = new Set(repaired.summaries.map((s) => Number(s.id)));
+    filterFk('summary_attachments', (att) => att && sumIds.has(Number(att.summary_id)));
+    filterFk('personal_notes', (n) => n && artIds.has(Number(n.article_id)) && userIds.has(Number(n.user_id)));
+    filterFk('comments', (c) => c && artIds.has(Number(c.article_id)) && userIds.has(Number(c.user_id)));
+    filterFk('review_ratings', (rt) => rt && artIds.has(Number(rt.article_id)) && userIds.has(Number(rt.user_id)));
+    filterFk('orphaned_file_queue', (o) => o && PN_CONFIG.ENUMS.ORPHAN_STATUS.includes(o.status));
+
+    repaired._meta = { schema_version: PN_CONFIG.SCHEMA_VERSION, updated_at: PN_UTILS.nowIso() };
+    scrubPlaintextPasswords(repaired);
+    const recheck = validateState(repaired);
+    return { ok: recheck.valid, state: repaired, actions, remainingErrors: recheck.errors };
+  }
+
   function persist() {
     if (!state) return;
+    scrubPlaintextPasswords(state);
+    state._meta = {
+      schema_version: PN_CONFIG.SCHEMA_VERSION,
+      updated_at: PN_UTILS.nowIso(),
+    };
     try {
       localStorage.setItem(PN_CONFIG.STORAGE_KEY, JSON.stringify(state));
     } catch (e) {
@@ -21,7 +296,7 @@ window.PN_STORE = (() => {
   }
 
   async function loadSeedData() {
-    // Attempt standard Fetch API from data/*.json first (mirrors future Django JSON API)
+    let loaded = null;
     try {
       const results = await Promise.all(
         PN_CONFIG.DATA_TABLES.map(async (table) => {
@@ -32,31 +307,91 @@ window.PN_STORE = (() => {
           return [table, await res.json()];
         })
       );
-      const loaded = {};
+      loaded = {};
       for (const [k, v] of results) loaded[k] = v;
-      return loaded;
     } catch {
-      // Fallback for file:// protocol when opened directly without a local HTTP server
       if (window.PN_SEED_FALLBACK) {
-        return clone(window.PN_SEED_FALLBACK);
+        loaded = clone(window.PN_SEED_FALLBACK);
+      } else {
+        throw new Error('امکان بارگذاری داده‌های نمونه وجود ندارد.');
       }
-      throw new Error('امکان بارگذاری داده‌های نمونه وجود ندارد.');
     }
+    loaded._meta = {
+      schema_version: PN_CONFIG.SCHEMA_VERSION,
+      updated_at: PN_UTILS.nowIso(),
+    };
+    scrubPlaintextPasswords(loaded);
+    return loaded;
   }
 
   async function init() {
     if (initialized && state) return state;
+    lastRecoveryReport = null;
     const saved = localStorage.getItem(PN_CONFIG.STORAGE_KEY);
     if (saved) {
       try {
         const parsed = JSON.parse(saved);
-        if (parsed && Array.isArray(parsed.users) && Array.isArray(parsed.articles)) {
+        const check = validateState(parsed);
+        if (check.valid) {
+          const scrubbed = scrubPlaintextPasswords(parsed);
           state = parsed;
+          if (!state._meta || scrubbed) {
+            persist();
+          }
           initialized = true;
           return state;
         }
-      } catch {
+        // Attempt controlled partial repair if non-critical
+        const seedData = await loadSeedData();
+        if (!check.critical) {
+          const repaired = attemptControlledRepair(parsed, seedData);
+          if (repaired.ok) {
+            state = repaired.state;
+            lastRecoveryReport = {
+              status: 'repaired',
+              message: 'برخی رکوردها یا جداول ناقص در حافظه محلی شناسایی و به‌صورت کنترل‌شده بازیابی شدند (داده‌های معتبر شما حفظ شد).',
+              errors: check.errors,
+              actions: repaired.actions,
+              timestamp: PN_UTILS.nowIso(),
+            };
+            console.warn('[PN_STORE] Controlled recovery applied:', lastRecoveryReport);
+            persist();
+            initialized = true;
+            return state;
+          }
+        }
+        // Unrecoverable corruption: quarantine raw payload and restore verified seed
+        try {
+          localStorage.setItem(PN_CONFIG.CORRUPT_BACKUP_KEY, saved);
+        } catch { /* ignore quota */ }
         localStorage.removeItem(PN_CONFIG.STORAGE_KEY);
+        state = seedData;
+        lastRecoveryReport = {
+          status: 'reset_to_seed',
+          message: 'ساختار داده‌های ذخیره شده در مرورگر دچار خرابی غیرقابل بازیابی بود؛ نسخه خراب قرنطینه و داده‌های سالم پایه بارگذاری شد.',
+          errors: check.errors,
+          timestamp: PN_UTILS.nowIso(),
+        };
+        console.error('[PN_STORE] Corrupt state quarantined & reset to seed:', lastRecoveryReport);
+        persist();
+        initialized = true;
+        return state;
+      } catch (parseErr) {
+        try {
+          localStorage.setItem(PN_CONFIG.CORRUPT_BACKUP_KEY, saved);
+        } catch { /* ignore quota */ }
+        localStorage.removeItem(PN_CONFIG.STORAGE_KEY);
+        state = await loadSeedData();
+        lastRecoveryReport = {
+          status: 'reset_to_seed',
+          message: 'داده ذخیره شده در حافظه مرورگر JSON معتبر نبود؛ داده‌های سالم پایه بازیابی شد.',
+          errors: [String(parseErr && parseErr.message ? parseErr.message : parseErr)],
+          timestamp: PN_UTILS.nowIso(),
+        };
+        console.error('[PN_STORE] JSON parse failure in localStorage:', lastRecoveryReport);
+        persist();
+        initialized = true;
+        return state;
       }
     }
     state = await loadSeedData();
@@ -65,8 +400,13 @@ window.PN_STORE = (() => {
     return state;
   }
 
+  function getLastRecoveryReport() {
+    return lastRecoveryReport;
+  }
+
   async function resetToSeed() {
     localStorage.removeItem(PN_CONFIG.STORAGE_KEY);
+    lastRecoveryReport = null;
     state = await loadSeedData();
     persist();
     initialized = true;
@@ -98,7 +438,7 @@ window.PN_STORE = (() => {
     });
   }
 
-  // ==================== USERS & AUTH ====================
+  // ==================== USERS & DEMO AUTH (PHASE 2 CLIENT-ONLY) ====================
 
   function getUserById(id) {
     return state.users.find((u) => u.id === Number(id)) || null;
@@ -122,12 +462,10 @@ window.PN_STORE = (() => {
     if (!user.is_active) {
       return {
         ok: false,
-        error: 'حساب کاربری شما غیرفعال شده است. لطفاً با مدیر سامانه تماس بگیرید. (BR-05)',
+        error: 'حساب کاربری شما غیرفعال شده است. لطفاً با مدیر سامانه تماس بگیرید. (BR-04/05)',
       };
     }
-    // Demo passwords: Pass1234 for seeded accounts, or custom demo_password for newly registered accounts
-    const validPwd = user._demo_password ? password === user._demo_password : password === 'Pass1234';
-    if (!validPwd) {
+    if (!verifyDemoPassword(user, password)) {
       return { ok: false, error: 'نام کاربری/ایمیل یا رمز عبور نادرست است.' };
     }
     return { ok: true, user };
@@ -161,8 +499,8 @@ window.PN_STORE = (() => {
       id: nextId('users'),
       username: uClean,
       email: eClean,
-      password: `pbkdf2_sha256$600000$demo$${PN_UTILS.generateUuid().slice(0, 12)}`,
-      _demo_password: password,
+      // Demo-only client verifier (never stores plaintext password; Phase 3 uses Django server-side PBKDF2/Argon2)
+      password: createDemoVerifier(uClean, password),
       display_name: dClean,
       role: 'researcher', // BR-03: default role
       is_active: true,
@@ -196,15 +534,14 @@ window.PN_STORE = (() => {
   function changePassword(userId, currentPwd, newPwd) {
     const user = getUserById(userId);
     if (!user) return { ok: false, error: 'کاربر یافت نشد.' };
-    const expected = user._demo_password || 'Pass1234';
-    if (currentPwd !== expected) {
+    if (!verifyDemoPassword(user, currentPwd)) {
       return { ok: false, error: 'رمز عبور فعلی نادرست است.' };
     }
     if (!PN_UTILS.isValidPassword(newPwd)) {
       return { ok: false, error: 'رمز عبور جدید باید حداقل ۸ کاراکتر و شامل حرف و عدد باشد. (BR-02)' };
     }
-    user._demo_password = newPwd;
-    user.password = `pbkdf2_sha256$600000$demo$${PN_UTILS.generateUuid().slice(0, 12)}`;
+    user.password = createDemoVerifier(user.username, newPwd);
+    delete user._demo_password;
     persist();
     return { ok: true };
   }
@@ -1121,6 +1458,8 @@ window.PN_STORE = (() => {
   }
 
   return {
+    validateState,
+    getLastRecoveryReport,
     init,
     resetToSeed,
     getState,

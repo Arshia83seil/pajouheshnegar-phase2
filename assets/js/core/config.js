@@ -3,7 +3,10 @@
  * No frameworks; Vanilla JS (ES6+) ready for Django MVT + Fetch API integration.
  */
 window.PN_CONFIG = {
+  SCHEMA_VERSION: '1.0.0',
   STORAGE_KEY: 'pajouheshnegar_phase2_state_v1',
+  CORRUPT_BACKUP_KEY: 'pajouheshnegar_phase2_corrupt_backup_v1',
+  DEMO_VERIFIER_PREFIX: 'demo_client_only_v1$',
   SESSION_KEY: 'pajouheshnegar_phase2_session_v1',
   THEME_KEY: 'pajouheshnegar_theme_v1',
   PAGE_SIZE: 10, // NFR: 10 records per page
