@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ثبت‌نام پژوهشگر | پژوهش‌نگار</title>
+  <script>(function(){try{var t=localStorage.getItem('pajouheshnegar_theme_v1');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}})();</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -18,56 +19,87 @@
     <div id="pn-header"></div>
 
     <main class="auth-page">
-      <div class="glass-card auth-card">
-        <div style="text-align:center;margin-bottom:1.35rem;">
-          <span class="badge badge-accent" style="margin-bottom:0.5rem;">UC-01 · FR-01 · BR-01..03</span>
-          <h1 style="font-size:1.45rem;margin-bottom:0.35rem;">ثبت‌نام پژوهشگر جدید</h1>
-          <p class="soft" style="font-size:0.86rem;">حساب جدید به‌صورت خودکار با نقش «پژوهشگر» و وضعیت فعال ایجاد می‌شود.</p>
-        </div>
-
-        <div id="register-alert"></div>
-
-        <form id="register-form" novalidate>
-          <div class="form-group">
-            <label class="form-label" for="reg-display-name">نام نمایشی (فارسی یا انگلیسی) <span class="req">*</span></label>
-            <input class="form-control" type="text" id="reg-display-name" name="display_name" placeholder="مثلاً: علی محمدی" required>
+      <div class="auth-split">
+        <!-- Spatial Brand Showcase Pane -->
+        <aside class="auth-visual-pane" aria-label="قوانین ثبت‌نام در پژوهش‌نگار">
+          <div>
+            <span class="hero-pill">ایجاد حساب پژوهشگر · UC-01</span>
+            <h2>ساخت میز کار علمی اختصاصی در چند ثانیه</h2>
+            <p>
+              طبق قوانین مصوب فاز اول (BR-01 تا BR-03)، حساب‌های جدید به‌صورت خودکار با نقش «پژوهشگر» و وضعیت فعال ایجاد می‌شوند تا بلافاصله ثبت و تحلیل مقالات را آغاز کنید.
+            </p>
           </div>
 
-          <div class="form-group">
-            <label class="form-label" for="reg-username">نام کاربری یکتا <span class="req">*</span></label>
-            <input class="form-control ltr" type="text" id="reg-username" name="username" placeholder="ali_mohammadi" required>
-            <div class="form-hint">حداقل ۳ کاراکتر انگلیسی، غیرحساس به حروف بزرگ/کوچک (BR-01).</div>
+          <ul class="auth-feature-list">
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>نام کاربری و ایمیل یکتا (غیرحساس به حروف بزرگ و کوچک — BR-01)</span>
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <span>رمز عبور ایمن با حداقل ۸ کاراکتر شامل حروف و اعداد (BR-02)</span>
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/></svg>
+              <span>دسترسی کامل به ثبت مقاله، خلاصه‌نویسی، یادداشت خصوصی و اشتراک‌گذاری</span>
+            </li>
+          </ul>
+        </aside>
+
+        <!-- Spatial Glass Registration Form Pane -->
+        <section class="glass-card auth-card">
+          <div style="margin-bottom:1.25rem;">
+            <span class="badge badge-accent" style="margin-bottom:0.55rem;">UC-01 · FR-01 · BR-01..03</span>
+            <h1 style="font-size:1.5rem;margin-bottom:0.3rem;">ثبت‌نام پژوهشگر جدید</h1>
+            <p class="soft" style="font-size:0.86rem;margin-bottom:0;">اطلاعات حساب پژوهشگری خود را وارد کنید.</p>
           </div>
 
-          <div class="form-group">
-            <label class="form-label" for="reg-email">نشانی ایمیل یکتا <span class="req">*</span></label>
-            <input class="form-control ltr" type="email" id="reg-email" name="email" placeholder="ali@uni.ac.ir" required>
-          </div>
+          <div id="register-alert"></div>
 
-          <div class="form-row">
+          <form id="register-form" novalidate>
             <div class="form-group">
-              <label class="form-label" for="reg-password">رمز عبور <span class="req">*</span></label>
-              <input class="form-control ltr" type="password" id="reg-password" name="password" placeholder="حداقل ۸ کاراکتر" required>
-            <button type="button" class="btn btn-ghost btn-sm" style="margin-top:0.3rem;font-size:0.76rem;" data-toggle-pwd="reg-password">👁️ نمایش / مخفی‌سازی رمز عبور</button>
+              <label class="form-label" for="reg-display-name">نام نمایشی (فارسی یا انگلیسی) <span class="req">*</span></label>
+              <input class="form-control" type="text" id="reg-display-name" name="display_name" placeholder="مثلاً: علی محمدی" required>
             </div>
+
             <div class="form-group">
-              <label class="form-label" for="reg-password2">تکرار رمز عبور <span class="req">*</span></label>
-              <input class="form-control ltr" type="password" id="reg-password2" name="password2" placeholder="تکرار رمز عبور" required>
+              <label class="form-label" for="reg-username">نام کاربری یکتا <span class="req">*</span></label>
+              <input class="form-control ltr" type="text" id="reg-username" name="username" placeholder="ali_mohammadi" required>
+              <div class="form-hint">حداقل ۳ کاراکتر انگلیسی، غیرحساس به حروف بزرگ/کوچک (BR-01).</div>
             </div>
-          </div>
-          <div class="form-hint" style="margin-top:-0.5rem;margin-bottom:0.9rem;">
-            قانون BR-02: رمز عبور باید حداقل ۸ کاراکتر و شامل حداقل یک حرف و یک عدد باشد.
-          </div>
 
-          <button type="submit" class="btn btn-primary" style="width:100%;">
-            ایجاد حساب پژوهشگر
-          </button>
-        </form>
+            <div class="form-group">
+              <label class="form-label" for="reg-email">نشانی ایمیل یکتا <span class="req">*</span></label>
+              <input class="form-control ltr" type="email" id="reg-email" name="email" placeholder="ali@uni.ac.ir" required>
+            </div>
 
-        <div style="text-align:center;margin-top:1rem;font-size:0.86rem;">
-          قبلاً ثبت‌نام کرده‌اید؟
-          <a href="login.html" style="font-weight:700;">ورود به سامانه</a>
-        </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="reg-password">رمز عبور <span class="req">*</span></label>
+                <input class="form-control ltr" type="password" id="reg-password" name="password" placeholder="حداقل ۸ کاراکتر" required>
+                <button type="button" class="btn btn-ghost btn-sm" style="margin-top:0.4rem;" data-toggle-pwd="reg-password">
+                  نمایش / مخفی‌سازی رمز
+                </button>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="reg-password2">تکرار رمز عبور <span class="req">*</span></label>
+                <input class="form-control ltr" type="password" id="reg-password2" name="password2" placeholder="تکرار رمز عبور" required>
+              </div>
+            </div>
+            <div class="form-hint" style="margin-top:-0.45rem;margin-bottom:1rem;">
+              قانون BR-02: رمز عبور باید حداقل ۸ کاراکتر و شامل حداقل یک حرف و یک عدد باشد.
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg" style="width:100%;">
+              ایجاد حساب پژوهشگر
+            </button>
+          </form>
+
+          <div style="text-align:center;margin-top:1.05rem;font-size:0.86rem;">
+            قبلاً ثبت‌نام کرده‌اید؟
+            <a href="login.html" style="font-weight:800;">ورود به سامانه</a>
+          </div>
+        </section>
       </div>
     </main>
 

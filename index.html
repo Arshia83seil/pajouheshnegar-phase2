@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>پژوهش‌نگار | سامانه مطالعه، خلاصه‌نویسی و ارزیابی مقالات علمی</title>
+  <script>(function(){try{var t=localStorage.getItem('pajouheshnegar_theme_v1');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}})();</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -17,12 +18,14 @@
   <div class="app-shell">
     <div id="pn-header"></div>
 
-    <main class="container" style="flex:1;padding-top:1.75rem;padding-bottom:3rem;">
+    <main class="container" style="flex:1;padding-top:1.5rem;padding-bottom:3.25rem;">
+      <!-- Curved 3D Spatial Hero -->
       <section class="hero-surface">
         <div class="hero-grid">
           <div>
-            <span class="badge" style="background:rgba(255,255,255,0.16);color:#fff;margin-bottom:0.9rem;">
-              نسخه فاز دوم · رابط کاربری HTML5 / CSS3 / Vanilla JS
+            <span class="hero-pill">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              نسخه فاز دوم · رابط کاربری شیشه‌ای فضایی (HTML5 / CSS3 / Vanilla JS)
             </span>
             <h1 class="hero-title">
               میز کار علمی متمرکز برای مطالعه، خلاصه‌نویسی و ارزیابی دقیق مقالات
@@ -31,16 +34,16 @@
               «پژوهش‌نگار» محیطی ساختاریافته برای پژوهشگران است تا مقالات علمی خود را ثبت کنند، وضعیت و بازه زمانی مطالعه را پیگیری نمایند، خلاصه‌های مستند همراه با پیوست و یادداشت‌های کاملاً خصوصی بنویسند، نقد چهارمعیاره ثبت کنند و مقالات را با کنترل دقیق سطح دسترسی به اشتراک بگذارند.
             </p>
             <div class="hero-cta-row">
-              <a class="btn btn-lg" style="background:#fff;color:#17324D;" href="auth/register.html">
+              <a class="btn btn-lg hero-btn-light" href="auth/register.html">
                 شروع به‌عنوان پژوهشگر
               </a>
-              <a class="btn btn-lg" style="background:rgba(255,255,255,0.15);color:#fff;border:1px solid rgba(255,255,255,0.28);" href="auth/login.html">
+              <a class="btn btn-lg hero-btn-glass" href="auth/login.html">
                 ورود به حساب کاربری
               </a>
-              <button type="button" class="btn btn-lg" style="background:rgba(58,141,157,0.35);color:#fff;border:1px solid rgba(255,255,255,0.24);" id="btn-quick-researcher">
+              <button type="button" class="btn btn-lg hero-btn-teal" id="btn-quick-researcher">
                 مشاهده دمو (پژوهشگر)
               </button>
-              <button type="button" class="btn btn-lg" style="background:rgba(23,50,77,0.55);color:#fff;border:1px solid rgba(255,255,255,0.22);" id="btn-quick-admin">
+              <button type="button" class="btn btn-lg hero-btn-glass" id="btn-quick-admin">
                 مشاهده پنل ادمین
               </button>
             </div>
@@ -48,37 +51,43 @@
 
           <div class="hero-3d-panel" aria-label="پیش‌نمایش ساختار سامانه">
             <div class="hero-3d-card">
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem;">
-                <strong style="font-size:0.95rem;">چرخه مطالعه مقاله (BR-25/26)</strong>
-                <span class="badge" style="background:rgba(58,141,157,0.32);color:#E6F7FA;">۳ وضعیت مصوب</span>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.8rem;">
+                <strong style="font-size:0.95rem;color:#FFFFFF;">چرخه مطالعه مقاله (BR-25/26)</strong>
+                <span class="badge" style="background:rgba(58,141,157,0.38);color:#EBFBFF;border-color:rgba(164,232,245,0.34);">۳ وضعیت مصوب</span>
               </div>
               <div style="display:flex;gap:0.45rem;flex-wrap:wrap;margin-bottom:0.9rem;">
-                <span class="badge" style="background:rgba(255,255,255,0.18);color:#fff;">در صف مطالعه</span>
-                <span class="badge" style="background:rgba(47,102,144,0.65);color:#fff;">در حال مطالعه</span>
-                <span class="badge" style="background:rgba(30,126,108,0.75);color:#fff;">تکمیل‌شده</span>
+                <span class="badge" style="background:rgba(255,255,255,0.18);color:#FFFFFF;">در صف مطالعه</span>
+                <span class="badge" style="background:rgba(47,102,144,0.72);color:#FFFFFF;">در حال مطالعه</span>
+                <span class="badge" style="background:rgba(22,114,91,0.82);color:#FFFFFF;">تکمیل‌شده</span>
               </div>
-              <div style="font-size:0.82rem;opacity:0.88;line-height:1.7;">
-                ثبت خودکار <span class="ltr">started_at</span> در نخستین شروع مطالعه و محاسبه دقیق میانگین روزهای مطالعه در گزارش تحلیلی <span class="ltr">R-02</span>.
+              <div style="font-size:0.82rem;color:rgba(236,245,252,0.9);line-height:1.75;">
+                ثبت خودکار زمان شروع مطالعه (<span class="ltr">started_at</span>) در نخستین تغییر وضعیت و محاسبه دقیق میانگین روزهای مطالعه در گزارش تحلیلی <span class="ltr">R-02</span>.
               </div>
             </div>
 
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;margin-top:0.75rem;">
-              <div class="hero-3d-card" style="padding:0.95rem;">
-                <div style="font-size:0.78rem;opacity:0.8;">ارزیابی ۴ معیاره (FR-22)</div>
-                <div style="font-size:1.45rem;font-weight:900;margin-top:0.2rem;">۴.۷۵ / ۵</div>
-                <div style="font-size:0.75rem;opacity:0.78;">نوآوری · روش · وضوح · ارتباط</div>
+            <div class="hero-3d-subgrid">
+              <div class="hero-3d-card" style="padding:1rem;">
+                <div style="font-size:0.78rem;color:rgba(225,240,250,0.84);">ارزیابی ۴ معیاره (FR-22)</div>
+                <div style="font-size:1.55rem;font-weight:900;color:#FFFFFF;margin-top:0.2rem;">۴.۷۵ / ۵</div>
+                <div style="font-size:0.75rem;color:rgba(225,240,250,0.82);">نوآوری · روش · وضوح · ارتباط</div>
               </div>
-              <div class="hero-3d-card" style="padding:0.95rem;">
-                <div style="font-size:0.78rem;opacity:0.8;">ذخیره‌سازی خصوصی (FR-28)</div>
-                <div style="font-size:1.05rem;font-weight:800;margin-top:0.35rem;" class="ltr">PRIVATE_MEDIA</div>
-                <div style="font-size:0.75rem;opacity:0.78;">کنترل دسترسی شیءمحور</div>
+              <div class="hero-3d-card" style="padding:1rem;">
+                <div style="font-size:0.78rem;color:rgba(225,240,250,0.84);">حفاظت اسناد علمی (FR-28)</div>
+                <div style="font-size:1.05rem;font-weight:900;color:#FFFFFF;margin-top:0.35rem;">ذخیره‌سازی خصوصی</div>
+                <div style="font-size:0.75rem;color:rgba(225,240,250,0.82);margin-top:0.15rem;">کنترل دسترسی شیءمحور</div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <section style="margin-top:2.2rem;">
+      <!-- Subtle Architectural Wave Divider -->
+      <svg class="wave-divider" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,24 C280,62 620,-10 1200,32 L1200,60 L0,60 Z" fill="currentColor" opacity="0.35"></path>
+      </svg>
+
+      <!-- Core Capabilities -->
+      <section style="margin-top:1.4rem;">
         <div class="page-head">
           <div>
             <h2>امکانات کلیدی منطبق بر قرارداد فاز اول</h2>
@@ -88,61 +97,106 @@
 
         <div class="feature-grid">
           <article class="glass-card feature-card">
-            <div class="feature-icon">📚</div>
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            </div>
             <h3>مدیریت مقالات و کنترل تکراری (BR-08)</h3>
-            <p class="soft" style="font-size:0.88rem;">
+            <p class="soft" style="font-size:0.88rem;margin-bottom:0;">
               ثبت مقاله با فایل PDF خصوصی یا لینک منبع معتبر، نرمال‌سازی خودکار DOI و عنوان فارسی/انگلیسی برای جلوگیری از ثبت تکراری و حذف آبشاری امن با نمایش آمار وابستگی‌ها.
             </p>
           </article>
 
           <article class="glass-card feature-card">
-            <div class="feature-icon">📝</div>
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            </div>
             <h3>خلاصه مستند، پیوست و یادداشت خصوصی</h3>
-            <p class="soft" style="font-size:0.88rem;">
+            <p class="soft" style="font-size:0.88rem;margin-bottom:0;">
               نگارش خلاصه تا ۵۰۰۰ کاراکتر همراه با حداکثر ۳ فایل پیوست (۵ مگابایت)، کنترل اشتراک‌گذاری خلاصه مالک و ثبت یادداشت‌های کاملاً خصوصی و تفکیک‌شده از دیدگاه‌ها.
             </p>
           </article>
 
           <article class="glass-card feature-card">
-            <div class="feature-icon">🤝</div>
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+            </div>
             <h3>اشتراک‌گذاری کنترل‌شده و پیگیری پیشرفت</h3>
-            <p class="soft" style="font-size:0.88rem;">
+            <p class="soft" style="font-size:0.88rem;margin-bottom:0;">
               اشتراک مقاله با پژوهشگران فعال در دو سطح <span class="ltr">view_only</span> و <span class="ltr">view_feedback</span>، مشاهده وضعیت مطالعه گیرندگان و حفظ سوابق شخصی پس از لغو اشتراک (BR-32).
             </p>
           </article>
 
           <article class="glass-card feature-card">
-            <div class="feature-icon">⭐</div>
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
             <h3>دیدگاه‌های ساختاریافته و نقد چهارمعیاره</h3>
-            <p class="soft" style="font-size:0.88rem;">
+            <p class="soft" style="font-size:0.88rem;margin-bottom:0;">
               ثبت دیدگاه با ارجاع به عنوان بخش، شماره صفحه و متن نقل‌قول (FR-21) به همراه امتیازدهی ۱ تا ۵ در چهار معیار نوآوری، روش‌شناسی، وضوح و ارتباط.
             </p>
           </article>
 
           <article class="glass-card feature-card">
-            <div class="feature-icon">📊</div>
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            </div>
             <h3>۴ گزارش تحلیلی مدیریتی (R-01 تا R-04)</h3>
-            <p class="soft" style="font-size:0.88rem;">
+            <p class="soft" style="font-size:0.88rem;margin-bottom:0;">
               داشبورد اختصاصی ادمین شامل توزیع دسته‌بندی‌ها، نرخ تکمیل و میانگین روزهای مطالعه، کارنامه فعالیت کاربران و ۱۰ مقاله پرتعامل بدون نقض حریم خصوصی محتوا.
             </p>
           </article>
 
           <article class="glass-card feature-card">
-            <div class="feature-icon">🛡️</div>
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
             <h3>معماری آماده اتصال به Django MVT</h3>
-            <p class="soft" style="font-size:0.88rem;">
+            <p class="soft" style="font-size:0.88rem;margin-bottom:0;">
               ساختار ماژولار HTML5/CSS3/Vanilla JS با قرارداد JSON ثابت برای ۱۱ جدول پایگاه داده PostgreSQL، آماده تبدیل به قالب‌های Django و ارتباط با Fetch API.
             </p>
           </article>
         </div>
       </section>
 
-      <section class="glass-card" style="margin-top:2rem;">
-        <h3 style="margin-bottom:0.5rem;">آمار لحظه‌ای داده‌های نمونه بارگذاری‌شده (۱۱ جدول JSON)</h3>
-        <p class="soft" style="font-size:0.86rem;margin-bottom:1rem;">
+      <!-- 4-Step Research Workflow -->
+      <section style="margin-top:2.25rem;">
+        <div class="page-head">
+          <div>
+            <h2>جریان کار پژوهشی در پژوهش‌نگار</h2>
+            <p class="soft">چهار گام ساختاریافته از ثبت مقاله تا تحلیل و هم‌اندیشی علمی</p>
+          </div>
+        </div>
+        <div class="workflow-grid">
+          <div class="workflow-step">
+            <div class="workflow-num">۱</div>
+            <h3>ثبت و کنترل تکراری</h3>
+            <p class="soft" style="font-size:0.84rem;margin:0;">بارگذاری فایل PDF خصوصی یا لینک منبع به همراه بررسی خودکار DOI و عنوان تکراری.</p>
+          </div>
+          <div class="workflow-step">
+            <div class="workflow-num">۲</div>
+            <h3>پیگیری وضعیت مطالعه</h3>
+            <p class="soft" style="font-size:0.84rem;margin:0;">مدیریت صف مطالعه با ثبت خودکار تاریخ شروع و تکمیل برای پایش دقیق پیشرفت.</p>
+          </div>
+          <div class="workflow-step">
+            <div class="workflow-num">۳</div>
+            <h3>خلاصه‌نویسی و یادداشت</h3>
+            <p class="soft" style="font-size:0.84rem;margin:0;">ثبت خلاصه ساختاریافته، پیوست‌های پژوهشی و یادداشت‌های کاملاً خصوصی.</p>
+          </div>
+          <div class="workflow-step">
+            <div class="workflow-num">۴</div>
+            <h3>اشتراک‌گذاری و نقد</h3>
+            <p class="soft" style="font-size:0.84rem;margin:0;">اشتراک امن با همکاران، ثبت دیدگاه ارجاع‌دار به صفحه و امتیازدهی چهارمعیاره.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Live JSON Data Stats -->
+      <section class="glass-card" style="margin-top:2.25rem;">
+        <h3 style="margin-bottom:0.45rem;">آمار لحظه‌ای داده‌های نمونه بارگذاری‌شده (۱۱ جدول JSON)</h3>
+        <p class="soft" style="font-size:0.86rem;margin-bottom:1.1rem;">
           این آمار مستقیماً از قرارداد داده JSON پروژه محاسبه می‌شود. می‌توانید از نوار بالا نقش کاربری را تغییر دهید یا داده‌ها را بازنشانی کنید.
         </p>
-        <div class="kpi-grid" id="landing-live-stats"></div>
+        <div class="kpi-grid" id="landing-live-stats" style="margin-bottom:0;"></div>
       </section>
     </main>
 
