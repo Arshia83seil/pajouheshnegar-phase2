@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-depth="0">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>۴۰۳ - دسترسی غیرمجاز | پژوهش‌نگار</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div id="pn-header"></div>
+    <main class="error-page">
+      <div class="glass-card" style="max-width:520px;width:100%;">
+        <div class="error-code">403</div>
+        <h1 style="font-size:1.45rem;margin:0.5rem 0;">دسترسی غیرمجاز (BR-21)</h1>
+        <p class="soft" style="margin-bottom:1.3rem;">
+          شما مجوز لازم برای انجام این عملیات یا مشاهده این بخش را ندارید (مثلاً ورود کاربر غیر ادمین به پنل مدیریت، یا تلاش گیرنده اشتراک برای ویرایش مقاله).
+        </p>
+        <div style="display:flex;gap:0.6rem;justify-content:center;flex-wrap:wrap;">
+          <a class="btn btn-primary" href="dashboard.html">بازگشت به داشبورد</a>
+          <a class="btn btn-secondary" href="index.html">صفحه معرفی</a>
+        </div>
+      </div>
+    </main>
+    <div id="pn-footer"></div>
+  </div>
+  <script src="assets/js/core/config.js"></script>
+  <script src="assets/js/core/seed-fallback.js"></script>
+  <script src="assets/js/core/utils.js"></script>
+  <script src="assets/js/core/store.js"></script>
+  <script src="assets/js/core/auth.js"></script>
+  <script src="assets/js/core/ui.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      await PN_STORE.init();
+      PN_UI.renderShell({ showSidebar: false });
+    });
+  </script>
+</body>
+</html>
