@@ -16,11 +16,12 @@
   <link rel="stylesheet" href="../assets/css/pages.css">
 </head>
 <body>
+  <a href="#main-content" class="skip-link">رفتن به محتوای اصلی</a>
   <div class="app-shell">
     <div id="pn-header"></div>
     <div class="app-body">
       <div id="pn-sidebar"></div>
-      <main class="main-content">
+      <main id="main-content" tabindex="-1" class="main-content">
         <div id="pn-breadcrumbs"></div>
 
         <div class="page-head">
@@ -31,7 +32,9 @@
         </div>
 
         <section class="glass-card" style="margin-bottom:1.1rem;">
-          <input class="form-control" type="search" id="mod-cmt-search" placeholder="جستجو در متن دیدگاه، نویسنده یا عنوان مقاله...">
+          <label class="form-label" for="mod-cmt-search">جست‌وجوی دیدگاه‌ها</label>
+          <input class="form-control" type="search" id="mod-cmt-search" aria-describedby="mod-cmt-search-hint" placeholder="جستجو در متن دیدگاه، نویسنده یا عنوان مقاله...">
+          <span class="form-hint" id="mod-cmt-search-hint">فیلتر لحظه‌ای بر اساس متن دیدگاه، نام نویسنده یا عنوان مقاله بدون نیاز به بارگذاری مجدد</span>
         </section>
 
         <section class="glass-card">

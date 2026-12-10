@@ -194,26 +194,43 @@ window.PN_SPATIAL = (() => {
     });
   }
 
-  /** 4. Scroll-driven reveal using IntersectionObserver (never locks scroll) */
+  /** 4. Progressive Scroll-driven reveal across all pages via single IntersectionObserver */
+  let sharedRevealObserver = null;
   function initScrollReveal() {
-    const els = document.querySelectorAll('.reveal');
-    if (!els.length) return;
     if (prefersReduced() || !('IntersectionObserver' in window)) {
-      els.forEach((el) => el.classList.add('is-visible'));
+      document.documentElement.classList.remove('js-reveal-ready');
+      document.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-visible'));
       return;
     }
-    const obs = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            obs.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.06, rootMargin: '0px 0px -20px 0px' }
-    );
-    els.forEach((el) => obs.observe(el));
+    document.documentElement.classList.add('js-reveal-ready');
+    // Auto-enhance major cards/panels across inner pages without hiding above-the-fold content
+    const vh = window.innerHeight || 900;
+    document.querySelectorAll('main .kpi-card, main .glass-card, main .article-card, main .feature-card').forEach((el, idx) => {
+      if (el.dataset.revealInit) return;
+      el.dataset.revealInit = '1';
+      el.classList.add('reveal');
+      const rect = el.getBoundingClientRect();
+      if (rect.top < vh * 0.95) {
+        el.classList.add('is-visible');
+      } else {
+        el.style.transitionDelay = `${Math.min((idx % 4) * 45, 135)}ms`;
+      }
+    });
+
+    if (!sharedRevealObserver) {
+      sharedRevealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              sharedRevealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.05, rootMargin: '0px 0px -16px 0px' }
+      );
+    }
+    document.querySelectorAll('.reveal:not(.is-visible)').forEach((el) => sharedRevealObserver.observe(el));
   }
 
   /** 5. Smoothly animates pure numeric KPI values from 0 -> target */
@@ -248,6 +265,7 @@ window.PN_SPATIAL = (() => {
     setTimeout(() => {
       animateCounters(document);
       initInteractive3DCards();
+      initScrollReveal();
     }, 140);
   }
 

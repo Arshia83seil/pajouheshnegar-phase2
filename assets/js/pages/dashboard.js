@@ -111,7 +111,7 @@ document.addEventListener('DOMContentLoaded', async () => {
           </div>
           <div class="article-footer">
             <span class="soft" style="font-size:0.8rem;">
-              ⭐ ${stats.overall !== null ? `${stats.overall} (${stats.count})` : 'بدون ارزیابی'}
+              <span aria-label="${stats.overall !== null ? `امتیاز ${stats.overall} از ۵ با ${stats.count} رأی` : 'بدون ارزیابی'}">${PN_UI.icon('star')} ${stats.overall !== null ? `${stats.overall} (${stats.count})` : 'بدون ارزیابی'}</span>
             </span>
             <a class="btn btn-secondary btn-sm" href="articles/detail.html?id=${a.id}">مشاهده مقاله</a>
           </div>

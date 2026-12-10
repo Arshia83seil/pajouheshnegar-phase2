@@ -190,7 +190,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 <td>${r.comments_count}</td>
                 <td>${r.ratings_count}</td>
                 <td><strong>${r.interaction_score}</strong></td>
-                <td>${r.overall_average !== null ? `⭐ ${r.overall_average.toFixed(2)}` : '<span class="soft">بدون ارزیابی</span>'}</td>
+                <td>${r.overall_average !== null ? `<span aria-label="امتیاز ${r.overall_average.toFixed(2)} از ۵">${PN_UI.icon('star')} ${r.overall_average.toFixed(2)}</span>` : '<span class="soft">بدون ارزیابی</span>'}</td>
               </tr>`
               )
               .join('')}

@@ -236,7 +236,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     box.innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem;">
         <h3 style="font-size:1rem;margin:0;">میانگین ارزیابی</h3>
-        <span class="badge badge-primary">⭐ ${stats.overall} / ۵ (${stats.count} رأی)</span>
+        <span class="badge badge-primary" aria-label="میانگین امتیاز ${stats.overall} از ۵ بر اساس ${stats.count} رأی">${PN_UI.icon('star')} ${stats.overall} / ۵ (${stats.count} رأی)</span>
       </div>
       <div style="display:flex;flex-direction:column;gap:0.55rem;">
         ${rows
