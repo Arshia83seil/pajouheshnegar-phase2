@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-depth="1">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ورود به سامانه | پژوهش‌نگار</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div id="pn-header"></div>
+
+    <main class="auth-page">
+      <div class="glass-card auth-card">
+        <div style="text-align:center;margin-bottom:1.35rem;">
+          <span class="badge badge-primary" style="margin-bottom:0.5rem;">UC-02 · FR-02</span>
+          <h1 style="font-size:1.45rem;margin-bottom:0.35rem;">ورود به سامانه پژوهش‌نگار</h1>
+          <p class="soft" style="font-size:0.86rem;">با نام کاربری یا نشانی ایمیل و رمز عبور وارد شوید.</p>
+        </div>
+
+        <div id="login-alert"></div>
+
+        <form id="login-form" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="login-identifier">نام کاربری یا ایمیل <span class="req">*</span></label>
+            <input class="form-control ltr" type="text" id="login-identifier" name="identifier" placeholder="arshia_s" autocomplete="username" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="login-password">رمز عبور <span class="req">*</span></label>
+            <input class="form-control ltr" type="password" id="login-password" name="password" placeholder="••••••••" autocomplete="current-password" required>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width:100%;margin-top:0.35rem;">
+            ورود به حساب کاربری
+          </button>
+        </form>
+
+        <div style="text-align:center;margin-top:1rem;font-size:0.86rem;">
+          حساب کاربری ندارید؟
+          <a href="register.html" style="font-weight:700;">ثبت‌نام پژوهشگر جدید</a>
+        </div>
+
+        <div class="alert alert-info" style="margin-top:1.35rem;margin-bottom:0;">
+          <div style="font-weight:800;margin-bottom:0.45rem;">حساب‌های دمو آماده آزمایش (رمز عبور همه: <code class="ltr">Pass1234</code>)</div>
+          <div style="display:flex;flex-wrap:wrap;gap:0.4rem;">
+            <button type="button" class="btn btn-secondary btn-sm" data-fill-login="arshia_s">پژوهشگر اصلی (arshia_s)</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-fill-login="sara_m">پژوهشگر همکار (sara_m)</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-fill-login="reza_k">گیرنده سابق (reza_k)</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-fill-login="admin_pn">مدیر سیستم (admin_pn)</button>
+            <button type="button" class="btn btn-ghost btn-sm" data-fill-login="mahdi_r">کاربر غیرفعال (BR-05)</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <div id="pn-footer"></div>
+  </div>
+
+  <script src="../assets/js/core/config.js"></script>
+  <script src="../assets/js/core/seed-fallback.js"></script>
+  <script src="../assets/js/core/utils.js"></script>
+  <script src="../assets/js/core/store.js"></script>
+  <script src="../assets/js/core/auth.js"></script>
+  <script src="../assets/js/core/ui.js"></script>
+  <script src="../assets/js/pages/auth-pages.js"></script>
+</body>
+</html>

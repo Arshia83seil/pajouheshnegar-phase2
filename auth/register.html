@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-depth="1">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ثبت‌نام پژوهشگر | پژوهش‌نگار</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div id="pn-header"></div>
+
+    <main class="auth-page">
+      <div class="glass-card auth-card">
+        <div style="text-align:center;margin-bottom:1.35rem;">
+          <span class="badge badge-accent" style="margin-bottom:0.5rem;">UC-01 · FR-01 · BR-01..03</span>
+          <h1 style="font-size:1.45rem;margin-bottom:0.35rem;">ثبت‌نام پژوهشگر جدید</h1>
+          <p class="soft" style="font-size:0.86rem;">حساب جدید به‌صورت خودکار با نقش «پژوهشگر» و وضعیت فعال ایجاد می‌شود.</p>
+        </div>
+
+        <div id="register-alert"></div>
+
+        <form id="register-form" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="reg-display-name">نام نمایشی (فارسی یا انگلیسی) <span class="req">*</span></label>
+            <input class="form-control" type="text" id="reg-display-name" name="display_name" placeholder="مثلاً: علی محمدی" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="reg-username">نام کاربری یکتا <span class="req">*</span></label>
+            <input class="form-control ltr" type="text" id="reg-username" name="username" placeholder="ali_mohammadi" required>
+            <div class="form-hint">حداقل ۳ کاراکتر انگلیسی، غیرحساس به حروف بزرگ/کوچک (BR-01).</div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="reg-email">نشانی ایمیل یکتا <span class="req">*</span></label>
+            <input class="form-control ltr" type="email" id="reg-email" name="email" placeholder="ali@uni.ac.ir" required>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="reg-password">رمز عبور <span class="req">*</span></label>
+              <input class="form-control ltr" type="password" id="reg-password" name="password" placeholder="حداقل ۸ کاراکتر" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="reg-password2">تکرار رمز عبور <span class="req">*</span></label>
+              <input class="form-control ltr" type="password" id="reg-password2" name="password2" placeholder="تکرار رمز عبور" required>
+            </div>
+          </div>
+          <div class="form-hint" style="margin-top:-0.5rem;margin-bottom:0.9rem;">
+            قانون BR-02: رمز عبور باید حداقل ۸ کاراکتر و شامل حداقل یک حرف و یک عدد باشد.
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width:100%;">
+            ایجاد حساب پژوهشگر
+          </button>
+        </form>
+
+        <div style="text-align:center;margin-top:1rem;font-size:0.86rem;">
+          قبلاً ثبت‌نام کرده‌اید؟
+          <a href="login.html" style="font-weight:700;">ورود به سامانه</a>
+        </div>
+      </div>
+    </main>
+
+    <div id="pn-footer"></div>
+  </div>
+
+  <script src="../assets/js/core/config.js"></script>
+  <script src="../assets/js/core/seed-fallback.js"></script>
+  <script src="../assets/js/core/utils.js"></script>
+  <script src="../assets/js/core/store.js"></script>
+  <script src="../assets/js/core/auth.js"></script>
+  <script src="../assets/js/core/ui.js"></script>
+  <script src="../assets/js/pages/auth-pages.js"></script>
+</body>
+</html>

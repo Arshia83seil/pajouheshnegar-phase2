@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-depth="0">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>پژوهش‌نگار | سامانه مطالعه، خلاصه‌نویسی و ارزیابی مقالات علمی</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div id="pn-header"></div>
+
+    <main class="container" style="flex:1;padding-top:1.75rem;padding-bottom:3rem;">
+      <section class="hero-surface">
+        <div class="hero-grid">
+          <div>
+            <span class="badge" style="background:rgba(255,255,255,0.16);color:#fff;margin-bottom:0.9rem;">
+              نسخه فاز دوم · رابط کاربری HTML5 / CSS3 / Vanilla JS
+            </span>
+            <h1 class="hero-title">
+              میز کار علمی متمرکز برای مطالعه، خلاصه‌نویسی و ارزیابی دقیق مقالات
+            </h1>
+            <p class="hero-desc">
+              «پژوهش‌نگار» محیطی ساختاریافته برای پژوهشگران است تا مقالات علمی خود را ثبت کنند، وضعیت و بازه زمانی مطالعه را پیگیری نمایند، خلاصه‌های مستند همراه با پیوست و یادداشت‌های کاملاً خصوصی بنویسند، نقد چهارمعیاره ثبت کنند و مقالات را با کنترل دقیق سطح دسترسی به اشتراک بگذارند.
+            </p>
+            <div class="hero-cta-row">
+              <a class="btn btn-lg" style="background:#fff;color:#17324D;" href="auth/register.html">
+                شروع به‌عنوان پژوهشگر
+              </a>
+              <a class="btn btn-lg" style="background:rgba(255,255,255,0.15);color:#fff;border:1px solid rgba(255,255,255,0.28);" href="auth/login.html">
+                ورود به حساب کاربری
+              </a>
+              <button type="button" class="btn btn-lg" style="background:rgba(58,141,157,0.35);color:#fff;border:1px solid rgba(255,255,255,0.24);" id="btn-quick-researcher">
+                مشاهده دمو (پژوهشگر)
+              </button>
+              <button type="button" class="btn btn-lg" style="background:rgba(23,50,77,0.55);color:#fff;border:1px solid rgba(255,255,255,0.22);" id="btn-quick-admin">
+                مشاهده پنل ادمین
+              </button>
+            </div>
+          </div>
+
+          <div class="hero-3d-panel" aria-label="پیش‌نمایش ساختار سامانه">
+            <div class="hero-3d-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem;">
+                <strong style="font-size:0.95rem;">چرخه مطالعه مقاله (BR-25/26)</strong>
+                <span class="badge" style="background:rgba(58,141,157,0.32);color:#E6F7FA;">۳ وضعیت مصوب</span>
+              </div>
+              <div style="display:flex;gap:0.45rem;flex-wrap:wrap;margin-bottom:0.9rem;">
+                <span class="badge" style="background:rgba(255,255,255,0.18);color:#fff;">در صف مطالعه</span>
+                <span class="badge" style="background:rgba(47,102,144,0.65);color:#fff;">در حال مطالعه</span>
+                <span class="badge" style="background:rgba(30,126,108,0.75);color:#fff;">تکمیل‌شده</span>
+              </div>
+              <div style="font-size:0.82rem;opacity:0.88;line-height:1.7;">
+                ثبت خودکار <span class="ltr">started_at</span> در نخستین شروع مطالعه و محاسبه دقیق میانگین روزهای مطالعه در گزارش تحلیلی <span class="ltr">R-02</span>.
+              </div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;margin-top:0.75rem;">
+              <div class="hero-3d-card" style="padding:0.95rem;">
+                <div style="font-size:0.78rem;opacity:0.8;">ارزیابی ۴ معیاره (FR-22)</div>
+                <div style="font-size:1.45rem;font-weight:900;margin-top:0.2rem;">۴.۷۵ / ۵</div>
+                <div style="font-size:0.75rem;opacity:0.78;">نوآوری · روش · وضوح · ارتباط</div>
+              </div>
+              <div class="hero-3d-card" style="padding:0.95rem;">
+                <div style="font-size:0.78rem;opacity:0.8;">ذخیره‌سازی خصوصی (FR-28)</div>
+                <div style="font-size:1.05rem;font-weight:800;margin-top:0.35rem;" class="ltr">PRIVATE_MEDIA</div>
+                <div style="font-size:0.75rem;opacity:0.78;">کنترل دسترسی شیءمحور</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section style="margin-top:2.2rem;">
+        <div class="page-head">
+          <div>
+            <h2>امکانات کلیدی منطبق بر قرارداد فاز اول</h2>
+            <p class="soft">تمام ۲۸ نیازمندی کارکردی، ۳۴ قانون کسب‌وکار و ۱۱ جدول داده بدون کوچک‌ترین انحراف از سند مصوب.</p>
+          </div>
+        </div>
+
+        <div class="feature-grid">
+          <article class="glass-card feature-card">
+            <div class="feature-icon">📚</div>
+            <h3>مدیریت مقالات و کنترل تکراری (BR-08)</h3>
+            <p class="soft" style="font-size:0.88rem;">
+              ثبت مقاله با فایل PDF خصوصی یا لینک منبع معتبر، نرمال‌سازی خودکار DOI و عنوان فارسی/انگلیسی برای جلوگیری از ثبت تکراری و حذف آبشاری امن با نمایش آمار وابستگی‌ها.
+            </p>
+          </article>
+
+          <article class="glass-card feature-card">
+            <div class="feature-icon">📝</div>
+            <h3>خلاصه مستند، پیوست و یادداشت خصوصی</h3>
+            <p class="soft" style="font-size:0.88rem;">
+              نگارش خلاصه تا ۵۰۰۰ کاراکتر همراه با حداکثر ۳ فایل پیوست (۵ مگابایت)، کنترل اشتراک‌گذاری خلاصه مالک و ثبت یادداشت‌های کاملاً خصوصی و تفکیک‌شده از دیدگاه‌ها.
+            </p>
+          </article>
+
+          <article class="glass-card feature-card">
+            <div class="feature-icon">🤝</div>
+            <h3>اشتراک‌گذاری کنترل‌شده و پیگیری پیشرفت</h3>
+            <p class="soft" style="font-size:0.88rem;">
+              اشتراک مقاله با پژوهشگران فعال در دو سطح <span class="ltr">view_only</span> و <span class="ltr">view_feedback</span>، مشاهده وضعیت مطالعه گیرندگان و حفظ سوابق شخصی پس از لغو اشتراک (BR-32).
+            </p>
+          </article>
+
+          <article class="glass-card feature-card">
+            <div class="feature-icon">⭐</div>
+            <h3>دیدگاه‌های ساختاریافته و نقد چهارمعیاره</h3>
+            <p class="soft" style="font-size:0.88rem;">
+              ثبت دیدگاه با ارجاع به عنوان بخش، شماره صفحه و متن نقل‌قول (FR-21) به همراه امتیازدهی ۱ تا ۵ در چهار معیار نوآوری، روش‌شناسی، وضوح و ارتباط.
+            </p>
+          </article>
+
+          <article class="glass-card feature-card">
+            <div class="feature-icon">📊</div>
+            <h3>۴ گزارش تحلیلی مدیریتی (R-01 تا R-04)</h3>
+            <p class="soft" style="font-size:0.88rem;">
+              داشبورد اختصاصی ادمین شامل توزیع دسته‌بندی‌ها، نرخ تکمیل و میانگین روزهای مطالعه، کارنامه فعالیت کاربران و ۱۰ مقاله پرتعامل بدون نقض حریم خصوصی محتوا.
+            </p>
+          </article>
+
+          <article class="glass-card feature-card">
+            <div class="feature-icon">🛡️</div>
+            <h3>معماری آماده اتصال به Django MVT</h3>
+            <p class="soft" style="font-size:0.88rem;">
+              ساختار ماژولار HTML5/CSS3/Vanilla JS با قرارداد JSON ثابت برای ۱۱ جدول پایگاه داده PostgreSQL، آماده تبدیل به قالب‌های Django و ارتباط با Fetch API.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="glass-card" style="margin-top:2rem;">
+        <h3 style="margin-bottom:0.5rem;">آمار لحظه‌ای داده‌های نمونه بارگذاری‌شده (۱۱ جدول JSON)</h3>
+        <p class="soft" style="font-size:0.86rem;margin-bottom:1rem;">
+          این آمار مستقیماً از قرارداد داده JSON پروژه محاسبه می‌شود. می‌توانید از نوار بالا نقش کاربری را تغییر دهید یا داده‌ها را بازنشانی کنید.
+        </p>
+        <div class="kpi-grid" id="landing-live-stats"></div>
+      </section>
+    </main>
+
+    <div id="pn-footer"></div>
+  </div>
+
+  <script src="assets/js/core/config.js"></script>
+  <script src="assets/js/core/seed-fallback.js"></script>
+  <script src="assets/js/core/utils.js"></script>
+  <script src="assets/js/core/store.js"></script>
+  <script src="assets/js/core/auth.js"></script>
+  <script src="assets/js/core/ui.js"></script>
+  <script src="assets/js/pages/landing.js"></script>
+</body>
+</html>
