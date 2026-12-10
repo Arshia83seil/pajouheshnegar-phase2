@@ -73,9 +73,9 @@ document.addEventListener('DOMContentLoaded', async () => {
           ${
             isOwner
               ? `
-                <a class="btn btn-secondary btn-sm" href="edit.html?id=${article.id}">✏️ ویرایش</a>
-                <a class="btn btn-accent btn-sm" href="shares.html?id=${article.id}">🤝 مدیریت اشتراک‌ها</a>
-                <button type="button" class="btn btn-danger btn-sm" id="btn-delete-article">🗑️ حذف مقاله</button>
+                <a class="btn btn-secondary btn-sm" href="edit.html?id=${article.id}">${PN_UI.icon('edit')} ویرایش</a>
+                <a class="btn btn-accent btn-sm" href="shares.html?id=${article.id}">${PN_UI.icon('share')} مدیریت اشتراک‌ها</a>
+                <button type="button" class="btn btn-danger btn-sm" id="btn-delete-article">${PN_UI.icon('trash')} حذف مقاله</button>
               `
               : `<button type="button" class="btn btn-danger btn-sm" id="btn-leave-share">خروج از اشتراک (FR-15)</button>`
           }
@@ -152,13 +152,13 @@ document.addEventListener('DOMContentLoaded', async () => {
       <div style="display:flex;flex-direction:column;gap:0.65rem;">
         ${
           article.pdf_file
-            ? `<button type="button" class="btn btn-primary btn-sm" id="btn-download-pdf">📄 دریافت کنترل‌شده PDF</button>
+            ? `<button type="button" class="btn btn-primary btn-sm" id="btn-download-pdf">${PN_UI.icon('file')} دریافت کنترل‌شده PDF</button>
                <div class="soft ltr" style="font-size:0.75rem;word-break:break-all;">${PN_UTILS.escapeHtml(article.pdf_file.split('/').pop())}</div>`
             : '<div class="soft" style="font-size:0.84rem;">فایل PDF بارگذاری نشده است.</div>'
         }
         ${
-          article.source_url
-            ? `<a class="btn btn-secondary btn-sm" href="${PN_UTILS.escapeHtml(article.source_url)}" target="_blank" rel="noopener noreferrer">🌐 باز کردن لینک منبع آنلاین</a>`
+          (article.source_url && PN_UTILS.isValidHttpUrl(article.source_url))
+            ? `<a class="btn btn-secondary btn-sm" href="${PN_UTILS.escapeHtml(article.source_url)}" target="_blank" rel="noopener noreferrer">${PN_UI.icon('globe')} باز کردن لینک منبع آنلاین</a>`
             : ''
         }
       </div>
@@ -273,7 +273,7 @@ document.addEventListener('DOMContentLoaded', async () => {
               ? `<div style="display:flex;gap:0.45rem;flex-wrap:wrap;">${ownerAtts
                   .map(
                     (a) =>
-                      `<button type="button" class="btn btn-secondary btn-sm" data-dl-att="${a.id}">📎 ${PN_UTILS.escapeHtml(a.original_filename)}</button>`
+                      `<button type="button" class="btn btn-secondary btn-sm" data-dl-att="${a.id}">${PN_UI.icon('paperclip')} ${PN_UTILS.escapeHtml(a.original_filename)}</button>`
                   )
                   .join('')}</div>`
               : ''
@@ -312,7 +312,7 @@ document.addEventListener('DOMContentLoaded', async () => {
           ${
             mySummary && myAtts.length < 3
               ? `<label class="btn btn-secondary btn-sm" style="cursor:pointer;">
-                  ➕ افزودن پیوست
+                  ${PN_UI.icon('plus')} افزودن پیوست
                   <input type="file" id="att-file-input" accept=".pdf,.png,.jpg,.jpeg,.docx,.txt" style="display:none;">
                 </label>`
               : !mySummary
@@ -328,7 +328,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                     (a) => `
                   <div style="display:flex;justify-content:space-between;align-items:center;gap:0.6rem;padding:0.55rem 0.75rem;border:1px solid var(--pn-border);border-radius:10px;background:var(--pn-surface-solid);">
                     <div>
-                      <strong style="font-size:0.85rem;">📎 ${PN_UTILS.escapeHtml(a.original_filename)}</strong>
+                      <strong style="font-size:0.85rem;">${PN_UI.icon('paperclip')} ${PN_UTILS.escapeHtml(a.original_filename)}</strong>
                       <span class="soft" style="font-size:0.78rem;"> (${PN_UTILS.formatBytes(a.file_size)})</span>
                     </div>
                     <div style="display:flex;gap:0.35rem;">
@@ -412,7 +412,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     document.getElementById('panel-notes').innerHTML = `
       <div class="alert alert-info">
-        🔒 یادداشت‌های شخصی (FR-20) کاملاً خصوصی هستند و برای مالک مقاله، گیرندگان دیگر و حتی مدیر سامانه قابل مشاهده نیستند.
+        ${PN_UI.icon('lock')} یادداشت‌های شخصی (FR-20) کاملاً خصوصی هستند و برای مالک مقاله، گیرندگان دیگر و حتی مدیر سامانه قابل مشاهده نیستند.
       </div>
       <form id="note-form" style="margin-bottom:1.1rem;">
         <div class="form-group">

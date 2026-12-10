@@ -17,7 +17,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   if (PN_STORE.canCreateArticle(user)) {
     document.getElementById('articles-head-actions').innerHTML =
-      '<a class="btn btn-primary" href="create.html">➕ ثبت مقاله جدید</a>';
+      `<a class="btn btn-primary" href="create.html">${PN_UI.icon('plus')} ثبت مقاله جدید</a>`;
   }
 
   const st = PN_STORE.getState();

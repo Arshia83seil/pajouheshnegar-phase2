@@ -16,7 +16,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   const actionsEl = document.getElementById('dash-actions');
   if (PN_STORE.canCreateArticle(user)) {
     actionsEl.innerHTML = `
-      <a class="btn btn-primary" href="articles/create.html">➕ ثبت مقاله جدید</a>
+      <a class="btn btn-primary" href="articles/create.html">${PN_UI.icon('plus')} ثبت مقاله جدید</a>
       <a class="btn btn-secondary" href="reading-list.html">فهرست مطالعه</a>
     `;
   } else {

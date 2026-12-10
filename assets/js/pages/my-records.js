@@ -61,7 +61,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                         .map(
                           (att) => `
                         <div style="display:inline-flex;align-items:center;gap:0.35rem;padding:0.25rem 0.55rem;border:1px solid var(--pn-border);border-radius:8px;font-size:0.78rem;">
-                          <span>📎 ${PN_UTILS.escapeHtml(att.original_filename)}</span>
+                          <span>${PN_UI.icon('paperclip')} ${PN_UTILS.escapeHtml(att.original_filename)}</span>
                           <button type="button" class="btn btn-ghost btn-sm" style="padding:0.15rem 0.4rem;" data-dl-att="${att.id}">دانلود</button>
                           <button type="button" class="btn btn-danger btn-sm" style="padding:0.15rem 0.4rem;" data-del-att="${att.id}">✕</button>
                         </div>`
