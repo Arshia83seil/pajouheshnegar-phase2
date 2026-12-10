@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-depth="0">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>داشبورد پژوهشی | پژوهش‌نگار</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div id="pn-header"></div>
+    <div class="app-body">
+      <div id="pn-sidebar"></div>
+      <main class="main-content">
+        <div id="pn-breadcrumbs"></div>
+
+        <div class="page-head">
+          <div>
+            <h1 id="dash-greeting">داشبورد پژوهشی</h1>
+            <p class="soft" id="dash-subtitle">نمای کلی کتابخانه علمی، وضعیت مطالعه و فعالیت‌های اخیر شما</p>
+          </div>
+          <div style="display:flex;gap:0.6rem;flex-wrap:wrap;" id="dash-actions"></div>
+        </div>
+
+        <div id="dash-role-notice"></div>
+
+        <section class="kpi-grid" id="dash-kpis" style="margin-bottom:1.35rem;"></section>
+
+        <section class="grid-2" style="margin-bottom:1.35rem;">
+          <div class="glass-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.85rem;">
+              <h2 style="font-size:1.05rem;margin:0;">توزیع وضعیت مطالعه من</h2>
+              <a class="btn btn-ghost btn-sm" href="reading-list.html">فهرست مطالعه ←</a>
+            </div>
+            <div class="chart-box" id="dash-status-chart"></div>
+          </div>
+
+          <div class="glass-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.85rem;">
+              <h2 style="font-size:1.05rem;margin:0;">پراکندگی دسته‌بندی مقالات قابل دسترس</h2>
+              <a class="btn btn-ghost btn-sm" href="articles/index.html">مشاهده همه ←</a>
+            </div>
+            <div class="chart-box" id="dash-category-chart"></div>
+          </div>
+        </section>
+
+        <section class="glass-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;flex-wrap:wrap;gap:0.6rem;">
+            <div>
+              <h2 style="font-size:1.08rem;margin:0;">آخرین مقالات در دسترس شما</h2>
+              <p class="soft" style="font-size:0.82rem;margin:0.15rem 0 0;">شامل مقالات ثبت‌شده توسط شما و مقالات اشتراک‌گذاری‌شده فعال</p>
+            </div>
+            <a class="btn btn-secondary btn-sm" href="articles/index.html">جستجو و فیلتر پیشرفته</a>
+          </div>
+          <div class="article-grid" id="dash-recent-articles"></div>
+        </section>
+      </main>
+    </div>
+    <div id="pn-footer"></div>
+  </div>
+
+  <script src="assets/js/core/config.js"></script>
+  <script src="assets/js/core/seed-fallback.js"></script>
+  <script src="assets/js/core/utils.js"></script>
+  <script src="assets/js/core/charts.js"></script>
+  <script src="assets/js/core/store.js"></script>
+  <script src="assets/js/core/auth.js"></script>
+  <script src="assets/js/core/ui.js"></script>
+  <script src="assets/js/pages/dashboard.js"></script>
+</body>
+</html>
