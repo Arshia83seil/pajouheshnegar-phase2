@@ -619,3 +619,118 @@
   background: var(--brand-teal);
   box-shadow: 0 0 0 3px var(--color-surface);
 }
+
+/* v4 Immersive Spatial Ambient Stage & Floating Curved Shell */
+.pn-ambient-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.pn-ambient-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(rgba(47, 102, 144, 0.14) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 20%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 20%, #000 35%, transparent 100%);
+  opacity: 0.55;
+}
+
+[data-theme="dark"] .pn-ambient-grid {
+  background-image: radial-gradient(rgba(125, 206, 222, 0.14) 1px, transparent 1px);
+  opacity: 0.45;
+}
+
+.pn-orb {
+  position: absolute;
+  border-radius: 58% 42% 62% 38% / 44% 56% 44% 56%;
+  filter: blur(68px);
+  will-change: transform;
+  transition: transform 180ms linear;
+}
+
+.pn-orb-1 {
+  width: 520px;
+  height: 460px;
+  top: -140px;
+  right: -120px;
+  background: radial-gradient(circle, rgba(58, 141, 157, 0.32), rgba(47, 102, 144, 0.12) 60%, transparent 75%);
+}
+
+.pn-orb-2 {
+  width: 480px;
+  height: 420px;
+  bottom: -120px;
+  left: -100px;
+  background: radial-gradient(circle, rgba(47, 102, 144, 0.28), rgba(23, 50, 77, 0.12) 60%, transparent 75%);
+}
+
+.pn-orb-3 {
+  width: 360px;
+  height: 360px;
+  top: 42%;
+  left: 34%;
+  background: radial-gradient(circle, rgba(58, 141, 157, 0.16), transparent 72%);
+}
+
+[data-theme="dark"] .pn-orb-1 {
+  background: radial-gradient(circle, rgba(58, 141, 157, 0.34), rgba(47, 102, 144, 0.18) 55%, transparent 75%);
+}
+
+[data-theme="dark"] .pn-orb-2 {
+  background: radial-gradient(circle, rgba(47, 102, 144, 0.34), rgba(23, 50, 77, 0.18) 55%, transparent 75%);
+}
+
+[data-theme="dark"] .pn-orb-3 {
+  background: radial-gradient(circle, rgba(72, 164, 181, 0.18), transparent 72%);
+}
+
+.app-shell {
+  position: relative;
+  z-index: 1;
+}
+
+/* Floating Curved Island Header (Desktop & Tablet) */
+@media (min-width: 769px) {
+  .app-header {
+    margin: 0.75rem 1.15rem 0;
+    border-radius: 22px;
+    border: 1px solid var(--color-border-glass);
+    box-shadow: var(--shadow-level-3), inset 0 1px 0 var(--color-rim-highlight);
+    backdrop-filter: blur(22px) saturate(185%);
+    -webkit-backdrop-filter: blur(22px) saturate(185%);
+  }
+
+  .app-sidebar {
+    border-radius: 26px 18px 26px 18px;
+    border: 1px solid var(--color-border-glass);
+    box-shadow: var(--shadow-level-3), inset 0 1px 0 var(--color-rim-highlight);
+    backdrop-filter: blur(22px) saturate(175%);
+    -webkit-backdrop-filter: blur(22px) saturate(175%);
+  }
+}
+
+/* Smooth Cinematic Page Entrance */
+main {
+  animation: pnPageIn 420ms var(--ease-spatial) both;
+}
+
+@keyframes pnPageIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main { animation: none; }
+  .pn-orb { transition: none; }
+}

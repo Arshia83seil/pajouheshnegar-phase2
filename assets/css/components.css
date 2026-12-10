@@ -646,3 +646,165 @@ select.form-control option {
 .toast.success { border-right-color: var(--color-success); }
 .toast.danger  { border-right-color: var(--color-danger); }
 .toast.warning { border-right-color: var(--color-warning); }
+
+/* v4 Interactive Specular Spotlight, Soft Neumorphic Depth & Chart Motion */
+.glass-card,
+.kpi-card,
+.feature-card,
+.article-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px 16px 22px 16px;
+  backdrop-filter: blur(20px) saturate(170%);
+  -webkit-backdrop-filter: blur(20px) saturate(170%);
+  box-shadow: var(--shadow-level-2), inset 0 1px 0 var(--color-rim-highlight);
+}
+
+.glass-card::after,
+.kpi-card::after,
+.feature-card::after,
+.article-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 240ms ease;
+  background: radial-gradient(
+    320px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(58, 141, 157, 0.16),
+    transparent 65%
+  );
+}
+
+[data-theme="dark"] .glass-card::after,
+[data-theme="dark"] .kpi-card::after,
+[data-theme="dark"] .feature-card::after,
+[data-theme="dark"] .article-card::after {
+  background: radial-gradient(
+    340px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(92, 196, 214, 0.18),
+    transparent 65%
+  );
+}
+
+.glass-card:hover::after,
+.kpi-card:hover::after,
+.feature-card:hover::after,
+.article-card:hover::after {
+  opacity: 1;
+}
+
+.kpi-card {
+  transform-style: preserve-3d;
+  transition: transform 240ms var(--ease-spatial), box-shadow 240ms var(--ease-spatial), border-color 220ms ease;
+}
+
+.kpi-card:hover {
+  border-color: var(--brand-teal);
+  box-shadow: var(--shadow-level-4), inset 0 1px 0 var(--color-rim-highlight);
+}
+
+/* Soft Neumorphic Recessed Inputs & Pills */
+.form-control,
+.form-select,
+textarea.form-control {
+  box-shadow: inset 0 2px 5px rgba(23, 50, 77, 0.06), 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+[data-theme="dark"] .form-control,
+[data-theme="dark"] .form-select,
+[data-theme="dark"] textarea.form-control {
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.34), 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+/* Button Sheen & Tactile Micro-Interaction */
+.btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.975);
+}
+
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 75%;
+  height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.26), transparent);
+  transition: left 480ms var(--ease-spatial);
+  pointer-events: none;
+}
+
+.btn-primary:hover::after {
+  left: 140%;
+}
+
+/* Animated SVG Donut & RTL Bar Charts */
+.pn-donut-svg {
+  filter: drop-shadow(0 8px 18px rgba(15, 35, 55, 0.22));
+}
+
+.donut-slice {
+  transition: stroke-width 220ms var(--ease-spatial), opacity 220ms ease;
+  cursor: pointer;
+}
+
+.donut-slice:hover {
+  stroke-width: 28;
+}
+
+.chart-legend-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  font-size: 0.83rem;
+  padding: 0.26rem 0.45rem;
+  border-radius: 10px;
+  transition: background-color 180ms ease;
+}
+
+.chart-legend-row:hover {
+  background: var(--color-primary-soft);
+}
+
+.meter-fill-animated {
+  transform-origin: right center;
+  animation: pnBarGrow 640ms var(--ease-spatial) both;
+}
+
+@keyframes pnBarGrow {
+  from { transform: scaleX(0); opacity: 0.45; }
+  to { transform: scaleX(1); opacity: 1; }
+}
+
+/* Professional Shimmer Loading Skeletons */
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--color-surface-subtle);
+}
+
+.skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(58, 141, 157, 0.16), transparent);
+  animation: pnShimmer 1.4s infinite;
+}
+
+@keyframes pnShimmer {
+  100% { transform: translateX(100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .meter-fill-animated,
+  .skeleton::after { animation: none; }
+}
