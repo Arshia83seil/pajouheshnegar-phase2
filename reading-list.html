@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-depth="0">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>فهرست مطالعه من | پژوهش‌نگار</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div id="pn-header"></div>
+    <div class="app-body">
+      <div id="pn-sidebar"></div>
+      <main class="main-content">
+        <div id="pn-breadcrumbs"></div>
+
+        <div class="page-head">
+          <div>
+            <h1>فهرست مطالعه شخصی من</h1>
+            <p class="soft">مدیریت وضعیت مطالعه مقالات (در صف مطالعه، در حال مطالعه، تکمیل‌شده) با ثبت دقیق تاریخ شروع و پایان (BR-25/26).</p>
+          </div>
+          <a class="btn btn-secondary" href="articles/index.html">مرور همه مقالات</a>
+        </div>
+
+        <section class="glass-card" style="margin-bottom:1.25rem;">
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;" id="rl-filter-pills">
+            <button type="button" class="btn btn-primary btn-sm" data-rl-filter="all">همه</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-rl-filter="queued">در صف مطالعه</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-rl-filter="reading">در حال مطالعه</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-rl-filter="completed">تکمیل‌شده</button>
+          </div>
+        </section>
+
+        <section class="glass-card">
+          <div class="table-wrap" id="reading-list-table"></div>
+        </section>
+      </main>
+    </div>
+    <div id="pn-footer"></div>
+  </div>
+
+  <script src="assets/js/core/config.js"></script>
+  <script src="assets/js/core/seed-fallback.js"></script>
+  <script src="assets/js/core/utils.js"></script>
+  <script src="assets/js/core/store.js"></script>
+  <script src="assets/js/core/auth.js"></script>
+  <script src="assets/js/core/ui.js"></script>
+  <script src="assets/js/pages/reading-list.js"></script>
+</body>
+</html>

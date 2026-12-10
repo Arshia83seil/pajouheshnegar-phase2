@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-depth="1">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مدیریت اشتراک‌گذاری و پیشرفت گیرندگان | پژوهش‌نگار</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div id="pn-header"></div>
+    <div class="app-body">
+      <div id="pn-sidebar"></div>
+      <main class="main-content">
+        <div id="pn-breadcrumbs"></div>
+
+        <div class="page-head">
+          <div>
+            <h1 id="shares-page-title">مدیریت اشتراک‌گذاری مقاله</h1>
+            <p class="soft">فقط پژوهشگران فعال قابل انتخاب هستند (BR-15). وضعیت مطالعه گیرندگان نیز از اینجا پیگیری می‌شود (BR-24).</p>
+          </div>
+          <a class="btn btn-secondary" id="shares-back-link" href="index.html">بازگشت به صفحه مقاله</a>
+        </div>
+
+        <section class="glass-card" style="margin-bottom:1.25rem;">
+          <h2 style="font-size:1.05rem;margin-bottom:0.75rem;">افزودن گیرنده اشتراک جدید (FR-10)</h2>
+          <div id="share-form-alert"></div>
+          <form id="share-add-form" class="filter-bar">
+            <div style="flex:2;min-width:220px;">
+              <label class="form-label" for="share-recipient">نام کاربری یا ایمیل پژوهشگر فعال <span class="req">*</span></label>
+              <input class="form-control ltr" type="text" id="share-recipient" placeholder="sara_m یا reza_k" list="active-researchers-list" required>
+              <datalist id="active-researchers-list"></datalist>
+            </div>
+            <div>
+              <label class="form-label" for="share-permission">سطح دسترسی</label>
+              <select class="form-control" id="share-permission">
+                <option value="view_feedback">مشاهده و ثبت بازخورد (view_feedback)</option>
+                <option value="view_only">فقط مشاهده (view_only)</option>
+              </select>
+            </div>
+            <div style="flex:0 0 auto;">
+              <button type="submit" class="btn btn-primary">ایجاد اشتراک فعال</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="glass-card" style="margin-bottom:1.25rem;">
+          <h2 style="font-size:1.05rem;margin-bottom:0.85rem;">گیرندگان فعال و وضعیت مطالعه آن‌ها (FR-11, FR-12, FR-13, BR-24)</h2>
+          <div class="table-wrap" id="active-shares-table"></div>
+        </section>
+
+        <section class="glass-card">
+          <h2 style="font-size:1.05rem;margin-bottom:0.85rem;">تاریخچه اشتراک‌های لغوشده (BR-16)</h2>
+          <div class="table-wrap" id="revoked-shares-table"></div>
+        </section>
+      </main>
+    </div>
+    <div id="pn-footer"></div>
+  </div>
+
+  <script src="../assets/js/core/config.js"></script>
+  <script src="../assets/js/core/seed-fallback.js"></script>
+  <script src="../assets/js/core/utils.js"></script>
+  <script src="../assets/js/core/store.js"></script>
+  <script src="../assets/js/core/auth.js"></script>
+  <script src="../assets/js/core/ui.js"></script>
+  <script src="../assets/js/pages/article-shares.js"></script>
+</body>
+</html>
