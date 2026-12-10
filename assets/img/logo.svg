@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="pnGradBg" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#17324D"/>
+      <stop offset="55%" stop-color="#2F6690"/>
+      <stop offset="100%" stop-color="#3A8D9D"/>
+    </linearGradient>
+    <linearGradient id="pnGradGlow" x1="32" y1="8" x2="32" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.98"/>
+      <stop offset="100%" stop-color="#BBEAF2" stop-opacity="0.88"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="18" fill="url(#pnGradBg)"/>
+  <rect x="3" y="3" width="58" height="58" rx="17" stroke="#FFFFFF" stroke-opacity="0.24" stroke-width="1.5"/>
+  <!-- Open Research Manuscript / Pages -->
+  <path d="M16 24.5C16 22.8 17.4 21.5 19.1 21.7C23.8 22.2 28.4 23.8 32 26.5C35.6 23.8 40.2 22.2 44.9 21.7C46.6 21.5 48 22.8 48 24.5V43.2C48 44.7 46.8 46 45.3 46.1C40.5 46.6 35.8 48.1 32 50.5C28.2 48.1 23.5 46.6 18.7 46.1C17.2 46 16 44.7 16 43.2V24.5Z" fill="url(#pnGradGlow)" fill-opacity="0.18" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M32 26.5V50.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+  <path d="M21 31H27.5M21 37H27.5M36.5 31H43M36.5 37H43" stroke="#DDF7FB" stroke-width="1.9" stroke-linecap="round"/>
+  <!-- Compass Star of Discovery -->
+  <path d="M32 10L34.3 15.7L40 18L34.3 20.3L32 26L29.7 20.3L24 18L29.7 15.7L32 10Z" fill="#FFFFFF"/>
+</svg>

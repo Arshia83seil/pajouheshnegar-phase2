@@ -119,4 +119,60 @@ document.addEventListener('DOMContentLoaded', async () => {
       `;
     })
     .join('');
+  // Activity Timeline derived strictly from Mock JSON tables (PART 16)
+  const tlEl = document.getElementById('dash-timeline');
+  if (tlEl) {
+    const events = [];
+    myRecords.forEach((r) => {
+      const art = PN_STORE.getArticleById(r.article_id);
+      if (!art) return;
+      const ts = r.finished_at || r.started_at || r.added_at;
+      events.push({
+        ts,
+        text: `وضعیت مطالعه «${art.title}»: ${PN_CONFIG.LABELS.READING_STATUS[r.status] || r.status}`,
+        href: `articles/detail.html?id=${art.id}`,
+      });
+    });
+    st.summaries
+      .filter((s) => s.author_id === user.id)
+      .forEach((s) => {
+        const art = PN_STORE.getArticleById(s.article_id);
+        if (!art) return;
+        events.push({
+          ts: s.updated_at,
+          text: `به‌روزرسانی خلاصه اختصاصی برای «${art.title}»`,
+          href: `articles/detail.html?id=${art.id}`,
+        });
+      });
+    st.review_ratings
+      .filter((rr) => rr.author_id === user.id)
+      .forEach((rr) => {
+        const art = PN_STORE.getArticleById(rr.article_id);
+        if (!art) return;
+        const avg = ((rr.novelty + rr.methodology + rr.clarity + rr.relevance) / 4).toFixed(2);
+        events.push({
+          ts: rr.updated_at,
+          text: `ثبت ارزیابی چهارمعیاره (${avg} / ۵) برای «${art.title}»`,
+          href: `articles/detail.html?id=${art.id}`,
+        });
+      });
+
+    events.sort((a, b) => new Date(b.ts) - new Date(a.ts));
+    const topEvents = events.slice(0, 6);
+    tlEl.innerHTML = topEvents.length
+      ? topEvents
+          .map(
+            (ev) => `
+          <div class="timeline-item">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div style="display:flex;justify-content:space-between;gap:0.75rem;flex-wrap:wrap;align-items:center;">
+              <a href="${ev.href}" style="font-weight:700;color:var(--color-text-primary);">${PN_UTILS.escapeHtml(ev.text)}</a>
+              <span class="soft" style="font-size:0.76rem;">${PN_UTILS.formatDate(ev.ts)}</span>
+            </div>
+          </div>`
+          )
+          .join('')
+      : '<div class="empty-state">هنوز فعالیتی ثبت نشده است.</div>';
+  }
+
 });

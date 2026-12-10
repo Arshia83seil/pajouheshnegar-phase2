@@ -1,8 +1,16 @@
 /**
- * PajouheshNegar (پژوهش‌نگار) — Shared App Shell, SVG Icons, Navigation, Theme,
- * 3D Spatial Tilt, Modal & Toast Manager
+ * PajouheshNegar (پژوهش‌نگار) — Shared App Shell, Custom SVG Brand Identity,
+ * Collapsible Sidebar, Notification Center, User Profile Menu, Theme, 3D Tilt, Modal & Toast
  */
 window.PN_UI = (() => {
+  const SIDEBAR_KEY = 'pajouheshnegar_sidebar_collapsed_v1';
+
+  const LOGO_SVG = `<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+    <path d="M16 24.5C16 22.8 17.4 21.5 19.1 21.7C23.8 22.2 28.4 23.8 32 26.5C35.6 23.8 40.2 22.2 44.9 21.7C46.6 21.5 48 22.8 48 24.5V43.2C48 44.7 46.8 46 45.3 46.1C40.5 46.6 35.8 48.1 32 50.5C28.2 48.1 23.5 46.6 18.7 46.1C17.2 46 16 44.7 16 43.2V24.5Z" fill="#FFFFFF" fill-opacity="0.2" stroke="#FFFFFF" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="M32 26.5V50.5" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M32 10L34.4 15.6L40 18L34.4 20.4L32 26L29.6 20.4L24 18L29.6 15.6L32 10Z" fill="#FFFFFF"/>
+  </svg>`;
+
   const ICONS = {
     home: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9 21v-6h6v6"/></svg>',
     login: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>',
@@ -23,6 +31,8 @@ window.PN_UI = (() => {
     reset: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>',
     menu: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>',
     logout: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>',
+    bell: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>',
+    chevron: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>',
   };
 
   function applySavedTheme() {
@@ -62,6 +72,54 @@ window.PN_UI = (() => {
         card.style.transform = '';
       });
     });
+  }
+
+  function buildUserNotifications(user) {
+    if (!user || !window.PN_STORE) return [];
+    const st = PN_STORE.getState();
+    const list = [];
+    if (user.role === 'admin') {
+      const pendingOrphans = (st.orphaned_file_queue || []).filter((o) => o.status === 'PENDING').length;
+      const inactiveUsers = (st.users || []).filter((u) => !u.is_active).length;
+      list.push({
+        text: `صف پاک‌سازی فایل‌های یتیم: ${pendingOrphans} مورد در انتظار بررسی`,
+        href: 'admin-panel/reports.html',
+      });
+      list.push({
+        text: `تعداد حساب‌های غیرفعال سامانه: ${inactiveUsers} کاربر`,
+        href: 'admin-panel/users.html',
+      });
+      list.push({
+        text: `کل دیدگاه‌های قابل نظارت: ${(st.comments || []).length} دیدگاه`,
+        href: 'admin-panel/comments.html',
+      });
+    } else {
+      const activeShares = (st.article_shares || []).filter((s) => s.recipient_id === user.id && s.is_active);
+      activeShares.slice(0, 2).forEach((s) => {
+        const art = PN_STORE.getArticleById(s.article_id);
+        if (art) {
+          list.push({
+            text: `مقاله اشتراکی فعال: «${art.title.slice(0, 42)}...»`,
+            href: `articles/detail.html?id=${art.id}`,
+          });
+        }
+      });
+      const readingCount = (st.reading_records || []).filter((r) => r.user_id === user.id && r.status === 'reading').length;
+      if (readingCount > 0) {
+        list.push({
+          text: `${readingCount} مقاله در وضعیت «در حال مطالعه» دارید`,
+          href: 'reading-list.html',
+        });
+      }
+      const revokedShares = (st.article_shares || []).filter((s) => s.recipient_id === user.id && !s.is_active).length;
+      if (revokedShares > 0) {
+        list.push({
+          text: `سوابق شخصی شما از ${revokedShares} اشتراک قبلی در دسترس است (BR-32)`,
+          href: 'my-records.html',
+        });
+      }
+    }
+    return list;
   }
 
   function ensureToastStack() {
@@ -177,8 +235,8 @@ window.PN_UI = (() => {
   }
 
   /**
-   * Renders the shared Header, Sidebar (for authenticated pages), Breadcrumb,
-   * Demo Role Switcher, Theme Toggle, Reset Data button, and Footer.
+   * Renders the shared Header, Collapsible Sidebar, Notification Center,
+   * User Profile Menu, Breadcrumb, Demo Role Switcher, Theme Toggle & Footer.
    */
   function renderShell({ activeNav = '', breadcrumbs = [], showSidebar = true } = {}) {
     applySavedTheme();
@@ -194,6 +252,7 @@ window.PN_UI = (() => {
           ? 'admin-panel/reports.html'
           : 'dashboard.html'
         : 'index.html';
+      const notifs = buildUserNotifications(user);
 
       headerMount.innerHTML = `
         <header class="app-header">
@@ -205,7 +264,7 @@ window.PN_UI = (() => {
                   : ''
               }
               <a class="brand" href="${PN_UTILS.resolveUrl(brandHref)}">
-                <span class="brand-mark" aria-hidden="true">پ</span>
+                <span class="brand-mark" aria-hidden="true">${LOGO_SVG}</span>
                 <span class="brand-text">
                   <span class="brand-title">پژوهش‌نگار</span>
                   <span class="brand-sub">PajouheshNegar · فاز دوم</span>
@@ -227,6 +286,33 @@ window.PN_UI = (() => {
                 </select>
               </div>
 
+              ${
+                user
+                  ? `<div class="popover-wrap">
+                      <button type="button" class="btn btn-secondary btn-sm" id="pn-notif-btn" aria-label="مرکز اعلان‌ها" aria-expanded="false" style="position:relative;">
+                        ${ICONS.bell}
+                        ${notifs.length ? '<span class="notif-dot" aria-hidden="true"></span>' : ''}
+                      </button>
+                      <div class="header-popover" id="pn-notif-popover" role="region" aria-label="اعلان‌های سامانه">
+                        <div class="header-popover-title">
+                          <span>مرکز اعلان‌ها</span>
+                          <span class="badge badge-accent">${notifs.length} مورد</span>
+                        </div>
+                        ${
+                          notifs.length
+                            ? notifs
+                                .map(
+                                  (n) =>
+                                    `<a class="notif-item" href="${PN_UTILS.resolveUrl(n.href)}">${PN_UTILS.escapeHtml(n.text)}</a>`
+                                )
+                                .join('')
+                            : '<div class="soft" style="font-size:0.8rem;padding:0.4rem 0;">اعلان جدیدی ثبت نشده است.</div>'
+                        }
+                      </div>
+                    </div>`
+                  : ''
+              }
+
               <button type="button" class="btn btn-secondary btn-sm" id="pn-theme-toggle" aria-pressed="${isDark}">
                 ${themeButtonHtml(isDark)}
               </button>
@@ -237,7 +323,23 @@ window.PN_UI = (() => {
 
               ${
                 user
-                  ? `<button type="button" class="btn btn-ghost btn-sm" id="pn-logout-btn">${ICONS.logout}<span>خروج</span></button>`
+                  ? `<div class="popover-wrap">
+                      <button type="button" class="btn btn-secondary btn-sm" id="pn-user-menu-btn" aria-expanded="false">
+                        ${ICONS.user}<span>${PN_UTILS.escapeHtml(user.display_name.split(' ')[0])}</span>
+                      </button>
+                      <div class="header-popover" id="pn-user-popover" style="width:230px;">
+                        <div class="header-popover-title">
+                          <span>${PN_UTILS.escapeHtml(user.display_name)}</span>
+                        </div>
+                        <div class="user-menu-links">
+                          <a class="notif-item" href="${PN_UTILS.resolveUrl('profile.html')}">پروفایل و امنیت حساب</a>
+                          <a class="notif-item" href="${PN_UTILS.resolveUrl('my-records.html')}">سوابق شخصی من</a>
+                          <button type="button" class="btn btn-danger btn-sm" id="pn-logout-btn" style="width:100%;margin-top:0.35rem;">
+                            ${ICONS.logout}<span>خروج از حساب</span>
+                          </button>
+                        </div>
+                      </div>
+                    </div>`
                   : `<a class="btn btn-primary btn-sm" href="${PN_UTILS.resolveUrl('auth/login.html')}">ورود / ثبت‌نام</a>`
               }
             </div>
@@ -247,6 +349,27 @@ window.PN_UI = (() => {
 
       document.getElementById('pn-theme-toggle')?.addEventListener('click', toggleTheme);
       document.getElementById('pn-logout-btn')?.addEventListener('click', () => PN_AUTH.logout());
+
+      // Popover toggles (Notification Center & User Profile Menu)
+      const bindPopover = (btnId, popId, otherPopId) => {
+        const btn = document.getElementById(btnId);
+        const pop = document.getElementById(popId);
+        if (!btn || !pop) return;
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const willOpen = !pop.classList.contains('open');
+          document.getElementById(otherPopId)?.classList.remove('open');
+          pop.classList.toggle('open', willOpen);
+          btn.setAttribute('aria-expanded', String(willOpen));
+        });
+      };
+      bindPopover('pn-notif-btn', 'pn-notif-popover', 'pn-user-popover');
+      bindPopover('pn-user-menu-btn', 'pn-user-popover', 'pn-notif-popover');
+      document.addEventListener('click', () => {
+        document.getElementById('pn-notif-popover')?.classList.remove('open');
+        document.getElementById('pn-user-popover')?.classList.remove('open');
+      });
+
       document.getElementById('pn-reset-demo')?.addEventListener('click', async () => {
         const ok = await confirmModal({
           title: 'بازنشانی داده‌های نمونه',
@@ -279,9 +402,16 @@ window.PN_UI = (() => {
     const sidebarMount = document.getElementById('pn-sidebar');
     if (sidebarMount && showSidebar && user) {
       const items = getNavItems(user);
+      const isCollapsed = localStorage.getItem(SIDEBAR_KEY) === '1';
       sidebarMount.innerHTML = `
         <div class="sidebar-backdrop" id="pn-sidebar-backdrop"></div>
-        <aside class="app-sidebar" id="pn-sidebar-drawer" aria-label="منوی اصلی سامانه">
+        <aside class="app-sidebar ${isCollapsed ? 'collapsed' : ''}" id="pn-sidebar-drawer" aria-label="منوی اصلی سامانه">
+          <div class="sidebar-top-row">
+            <span class="sidebar-brand-label soft" style="font-size:0.75rem;font-weight:800;">ناوبری سامانه</span>
+            <button type="button" class="btn btn-ghost btn-sm sidebar-collapse-btn" id="pn-sidebar-collapse" title="جمع یا باز کردن منوی کناری" aria-label="جمع یا باز کردن منوی کناری">
+              ${ICONS.chevron}
+            </button>
+          </div>
           <div class="sidebar-profile">
             <div class="sidebar-profile-name">${PN_UTILS.escapeHtml(user.display_name)}</div>
             <div class="sidebar-profile-handle ltr">@${PN_UTILS.escapeHtml(user.username)}</div>
@@ -298,9 +428,9 @@ window.PN_UI = (() => {
                   return `<div class="sidebar-section-title">${PN_UTILS.escapeHtml(it.section)}</div>`;
                 }
                 const active = it.key === activeNav ? 'active' : '';
-                return `<a class="nav-link ${active}" href="${PN_UTILS.resolveUrl(it.href)}">
+                return `<a class="nav-link ${active}" href="${PN_UTILS.resolveUrl(it.href)}" title="${PN_UTILS.escapeHtml(it.label)}">
                   <span class="nav-ico" aria-hidden="true">${it.icon}</span>
-                  <span>${PN_UTILS.escapeHtml(it.label)}</span>
+                  <span class="nav-label">${PN_UTILS.escapeHtml(it.label)}</span>
                 </a>`;
               })
               .join('')}
@@ -311,12 +441,20 @@ window.PN_UI = (() => {
       const drawer = document.getElementById('pn-sidebar-drawer');
       const backdrop = document.getElementById('pn-sidebar-backdrop');
       const openBtn = document.getElementById('pn-mobile-menu-btn');
+      const collapseBtn = document.getElementById('pn-sidebar-collapse');
+
       const toggleDrawer = (open) => {
         drawer?.classList.toggle('open', open);
         backdrop?.classList.toggle('open', open);
       };
       openBtn?.addEventListener('click', () => toggleDrawer(!drawer.classList.contains('open')));
       backdrop?.addEventListener('click', () => toggleDrawer(false));
+
+      collapseBtn?.addEventListener('click', () => {
+        const next = !drawer.classList.contains('collapsed');
+        drawer.classList.toggle('collapsed', next);
+        localStorage.setItem(SIDEBAR_KEY, next ? '1' : '0');
+      });
     }
 
     const bcMount = document.getElementById('pn-breadcrumbs');
@@ -347,6 +485,7 @@ window.PN_UI = (() => {
     }
 
     initSpatialTilt();
+    if (window.PN_SPATIAL) window.PN_SPATIAL.initAll();
   }
 
   function statusBadge(status) {
