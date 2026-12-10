@@ -1,21 +1,60 @@
 {
-  "timestamp_utc": "2026-12-10T21:39:23.403349+00:00",
+  "timestamp_utc": "2026-12-10T22:40:17.017303+00:00",
+  "test_environment": {
+    "http_server_started": "http://127.0.0.1:56813",
+    "browser_http_allowed": false,
+    "browser_protocol_used": "file:// fallback (sandbox Chromium URLBlocklist blocked http://localhost)",
+    "wait_strategy": "Selenium WebDriverWait (explicit waits)"
+  },
   "static_and_json_contract": {
-    "tables_checked": 11,
     "html_pages_checked": 19,
+    "css_files_checked": 5,
+    "js_modules_checked": 23,
+    "json_tables_checked": 11,
+    "fk_relations_checked": 115,
     "issues": [],
     "passed": true
   },
-  "browser_matrix_114": {
-    "total_renders": 114,
-    "passed_renders": 114,
+  "fetch_api_real_http": {
+    "status": "NOT_RUN_SANDBOX_POLICY",
+    "reason": "Container Chromium URLBlocklist blocks http://localhost navigation; live localhost HTTP 200 serving of all 11 JSON files verified via urllib, while browser Fetch API Same-Origin test must be run on unrestricted Chrome.",
+    "localhost_http_200_probe_all_11": true,
+    "data_source": "seed_fallback_due_to_sandbox_policy",
+    "all_11_fetched_via_http": null
+  },
+  "wcag_contrast_audit": {
+    "elements_checked": 980,
+    "failure_count": 0,
+    "failures": [],
+    "passed": true
+  },
+  "responsive_matrix_380": {
+    "widths_tested": [
+      1920,
+      1600,
+      1440,
+      1366,
+      1280,
+      1024,
+      768,
+      430,
+      390,
+      360
+    ],
+    "themes_tested": [
+      "dark",
+      "light"
+    ],
+    "total_renders": 380,
+    "passed_renders": 380,
     "failed_renders": 0,
     "failures": [],
-    "live_unlabeled_controls": []
+    "live_unlabeled_controls": [],
+    "landmark_issues": []
   },
-  "e2e_security_a11y": {
-    "total": 22,
-    "passed": 22,
+  "functional_security_a11y_perf": {
+    "total": 29,
+    "passed": 29,
     "failed": 0,
     "results": {
       "sec_xss_note_and_comment_blocked": true,
@@ -28,19 +67,26 @@
       "br04_inactive_user_blocked": true,
       "br07_missing_pdf_and_url_blocked": true,
       "br08_duplicate_doi_normalized_blocked": true,
+      "br09_pdf_size_and_mime_validation": true,
       "br11_create_article_auto_queued_record": true,
+      "br15_self_share_blocked": true,
+      "br27_summary_and_note_length_limits": true,
+      "br28_attachment_mime_and_size_limits": true,
+      "br29_comment_length_limit": true,
+      "br30_duplicate_rating_prevented": true,
       "br25_26_reading_status_transitions": true,
       "rbac_researcher_admin_403": true,
       "privacy_admin_private_article_404": true,
       "privacy_revoked_user_article_404": true,
       "br17_revoked_user_my_records_visible": true,
-      "br05_admin_self_deactivate_disabled": true,
+      "br05_admin_self_and_last_admin_protected": true,
       "br13_category_with_articles_delete_blocked": true,
       "reports_r01_to_r04_rendered": true,
       "store_partial_corruption_repaired_preserving_data": true,
       "store_critical_corruption_quarantined_and_reset": true,
-      "a11y_modal_focus_trap_aria_inert_escape_restore": true
+      "a11y_modal_real_tab_shifttab_trap_inert_escape_restore": true,
+      "perf_canvas_pauses_offscreen_and_uses_resize_observer": true
     }
   },
-  "all_passed": true
+  "all_executed_passed": true
 }
