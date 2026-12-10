@@ -54,7 +54,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                   <td><span class="badge badge-muted">${PN_UTILS.escapeHtml(cat ? cat.name : '—')}</span></td>
                   <td>${PN_UI.statusBadge(r.status)}</td>
                   <td>
-                    <select class="form-control" style="min-width:155px;padding:0.35rem 0.6rem;font-size:0.82rem;" data-rl-status="${a.id}">
+                    <select aria-label="انتخاب وضعیت یا سطح دسترسی" class="form-control" style="min-width:155px;padding:0.35rem 0.6rem;font-size:0.82rem;" data-rl-status="${a.id}">
                       <option value="queued" ${r.status === 'queued' ? 'selected' : ''}>در صف مطالعه</option>
                       <option value="reading" ${r.status === 'reading' ? 'selected' : ''}>در حال مطالعه</option>
                       <option value="completed" ${r.status === 'completed' ? 'selected' : ''}>تکمیل‌شده</option>

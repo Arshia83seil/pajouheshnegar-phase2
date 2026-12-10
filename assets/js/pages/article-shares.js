@@ -74,7 +74,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                       <div class="soft ltr" style="font-size:0.76rem;">@${PN_UTILS.escapeHtml(recUser ? recUser.username : '')}</div>
                     </td>
                     <td>
-                      <select class="form-control" style="min-width:170px;padding:0.35rem 0.6rem;font-size:0.82rem;" data-perm-select="${s.id}">
+                      <select aria-label="انتخاب وضعیت یا سطح دسترسی" class="form-control" style="min-width:170px;padding:0.35rem 0.6rem;font-size:0.82rem;" data-perm-select="${s.id}">
                         <option value="view_feedback" ${s.permission_level === 'view_feedback' ? 'selected' : ''}>مشاهده و ثبت بازخورد</option>
                         <option value="view_only" ${s.permission_level === 'view_only' ? 'selected' : ''}>فقط مشاهده</option>
                       </select>

@@ -17,15 +17,15 @@ window.PN_STORE = (() => {
 
   const REQUIRED_FIELDS = {
     users: ['id', 'username', 'email', 'password', 'display_name', 'role', 'is_active', 'date_joined'],
-    categories: ['id', 'name', 'slug', 'created_at'],
-    articles: ['id', 'owner_id', 'title', 'authors', 'publication_year', 'created_at', 'updated_at'],
+    categories: ['id', 'name', 'is_active', 'created_at'],
+    articles: ['id', 'owner_id', 'title', 'authors', 'publication_year', 'created_at'],
     reading_records: ['id', 'user_id', 'article_id', 'status', 'added_at'],
-    article_shares: ['id', 'article_id', 'shared_with_id', 'shared_by_id', 'permission_level', 'created_at'],
-    summaries: ['id', 'article_id', 'user_id', 'content', 'is_shared', 'created_at', 'updated_at'],
-    summary_attachments: ['id', 'summary_id', 'original_filename', 'file_size', 'mime_type', 'uploaded_at'],
-    personal_notes: ['id', 'article_id', 'user_id', 'content', 'created_at', 'updated_at'],
-    comments: ['id', 'article_id', 'user_id', 'content', 'is_deleted', 'created_at', 'updated_at'],
-    review_ratings: ['id', 'article_id', 'user_id', 'scientific_quality', 'innovation', 'writing_clarity', 'methodology', 'overall_score', 'created_at', 'updated_at'],
+    article_shares: ['id', 'article_id', 'recipient_id', 'permission_level', 'is_active', 'shared_at'],
+    summaries: ['id', 'author_id', 'article_id', 'content', 'is_shared_with_recipients', 'updated_at'],
+    summary_attachments: ['id', 'summary_id', 'file_path', 'original_filename', 'mime_type', 'file_size', 'uploaded_at'],
+    personal_notes: ['id', 'author_id', 'article_id', 'content', 'created_at', 'updated_at'],
+    comments: ['id', 'author_id', 'article_id', 'content', 'is_edited', 'created_at'],
+    review_ratings: ['id', 'author_id', 'article_id', 'novelty', 'methodology', 'clarity', 'relevance', 'updated_at'],
     orphaned_file_queue: ['id', 'file_path', 'reason', 'status', 'retry_count', 'max_retries', 'created_at'],
   };
 
@@ -168,7 +168,7 @@ window.PN_STORE = (() => {
     });
     candidate.review_ratings.forEach((rt) => {
       if (!rt) return;
-      for (const k of ['scientific_quality', 'innovation', 'writing_clarity', 'methodology']) {
+      for (const k of ['novelty', 'methodology', 'clarity', 'relevance']) {
         const v = Number(rt[k]);
         if (!Number.isFinite(v) || v < 1 || v > 5) {
           errors.push(`امتیاز خارج از بازه ۱ تا ۵ در فیلد «${k}» رکورد ${rt.id}.`);
@@ -197,13 +197,13 @@ window.PN_STORE = (() => {
     });
     candidate.article_shares.forEach((s) => {
       if (!s) return;
-      if (!artIds.has(Number(s.article_id)) || !userIds.has(Number(s.shared_with_id)) || !userIds.has(Number(s.shared_by_id))) {
+      if (!artIds.has(Number(s.article_id)) || !userIds.has(Number(s.recipient_id))) {
         errors.push(`کلید خارجی نامعتبر در article_shares#${s.id}.`);
       }
     });
     candidate.summaries.forEach((s) => {
       if (!s) return;
-      if (!artIds.has(Number(s.article_id)) || !userIds.has(Number(s.user_id))) {
+      if (!artIds.has(Number(s.article_id)) || !userIds.has(Number(s.author_id))) {
         errors.push(`کلید خارجی نامعتبر در summaries#${s.id}.`);
       }
     });
@@ -215,19 +215,19 @@ window.PN_STORE = (() => {
     });
     candidate.personal_notes.forEach((n) => {
       if (!n) return;
-      if (!artIds.has(Number(n.article_id)) || !userIds.has(Number(n.user_id))) {
+      if (!artIds.has(Number(n.article_id)) || !userIds.has(Number(n.author_id))) {
         errors.push(`کلید خارجی نامعتبر در personal_notes#${n.id}.`);
       }
     });
     candidate.comments.forEach((c) => {
       if (!c) return;
-      if (!artIds.has(Number(c.article_id)) || !userIds.has(Number(c.user_id))) {
+      if (!artIds.has(Number(c.article_id)) || !userIds.has(Number(c.author_id))) {
         errors.push(`کلید خارجی نامعتبر در comments#${c.id}.`);
       }
     });
     candidate.review_ratings.forEach((rt) => {
       if (!rt) return;
-      if (!artIds.has(Number(rt.article_id)) || !userIds.has(Number(rt.user_id))) {
+      if (!artIds.has(Number(rt.article_id)) || !userIds.has(Number(rt.author_id))) {
         errors.push(`کلید خارجی نامعتبر در review_ratings#${rt.id}.`);
       }
     });
@@ -266,13 +266,13 @@ window.PN_STORE = (() => {
       }
     };
     filterFk('reading_records', (r) => r && userIds.has(Number(r.user_id)) && artIds.has(Number(r.article_id)) && PN_CONFIG.ENUMS.READING_STATUS.includes(r.status));
-    filterFk('article_shares', (s) => s && artIds.has(Number(s.article_id)) && userIds.has(Number(s.shared_with_id)) && userIds.has(Number(s.shared_by_id)) && PN_CONFIG.ENUMS.SHARE_PERMISSIONS.includes(s.permission_level));
-    filterFk('summaries', (s) => s && artIds.has(Number(s.article_id)) && userIds.has(Number(s.user_id)));
+    filterFk('article_shares', (s) => s && artIds.has(Number(s.article_id)) && userIds.has(Number(s.recipient_id)) && PN_CONFIG.ENUMS.SHARE_PERMISSIONS.includes(s.permission_level));
+    filterFk('summaries', (s) => s && artIds.has(Number(s.article_id)) && userIds.has(Number(s.author_id)));
     const sumIds = new Set(repaired.summaries.map((s) => Number(s.id)));
     filterFk('summary_attachments', (att) => att && sumIds.has(Number(att.summary_id)));
-    filterFk('personal_notes', (n) => n && artIds.has(Number(n.article_id)) && userIds.has(Number(n.user_id)));
-    filterFk('comments', (c) => c && artIds.has(Number(c.article_id)) && userIds.has(Number(c.user_id)));
-    filterFk('review_ratings', (rt) => rt && artIds.has(Number(rt.article_id)) && userIds.has(Number(rt.user_id)));
+    filterFk('personal_notes', (n) => n && artIds.has(Number(n.article_id)) && userIds.has(Number(n.author_id)));
+    filterFk('comments', (c) => c && artIds.has(Number(c.article_id)) && userIds.has(Number(c.author_id)));
+    filterFk('review_ratings', (rt) => rt && artIds.has(Number(rt.article_id)) && userIds.has(Number(rt.author_id)));
     filterFk('orphaned_file_queue', (o) => o && PN_CONFIG.ENUMS.ORPHAN_STATUS.includes(o.status));
 
     repaired._meta = { schema_version: PN_CONFIG.SCHEMA_VERSION, updated_at: PN_UTILS.nowIso() };
