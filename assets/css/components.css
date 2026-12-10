@@ -140,14 +140,14 @@
 }
 
 [data-theme="dark"] .btn-primary {
-  background: linear-gradient(135deg, #275A82 0%, #3A8D9D 100%);
+  background: linear-gradient(135deg, #1A4971 0%, #246878 100%);
   color: #FFFFFF;
-  border-color: rgba(164, 224, 240, 0.28);
+  border-color: rgba(164, 224, 240, 0.30);
   box-shadow: 0 8px 22px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.25);
 }
 
 [data-theme="dark"] .btn-primary:hover {
-  background: linear-gradient(135deg, #316D9C 0%, #48A4B5 100%);
+  background: linear-gradient(135deg, #215886 0%, #2B7789 100%);
   color: #FFFFFF;
 }
 
@@ -179,16 +179,16 @@
   border-color: var(--color-border-strong);
 }
 
-/* Accent Button */
+/* Accent Button (WCAG 2.2 AA >= 5.9:1 vs #FFFFFF) */
 .btn-accent {
-  background: linear-gradient(135deg, var(--brand-teal) 0%, #266F7E 100%);
+  background: linear-gradient(135deg, #1E6B7B 0%, #175260 100%);
   color: #FFFFFF;
-  border-color: rgba(255, 255, 255, 0.16);
-  box-shadow: 0 8px 18px rgba(58, 141, 157, 0.28);
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow: 0 8px 18px rgba(23, 82, 96, 0.28);
 }
 
 .btn-accent:hover {
-  background: linear-gradient(135deg, var(--brand-teal-bright) 0%, var(--brand-teal) 100%);
+  background: linear-gradient(135deg, #237889 0%, #1C6070 100%);
   color: #FFFFFF;
 }
 
@@ -326,9 +326,15 @@ select.form-control option {
 }
 
 .badge-accent {
-  background: var(--color-accent-soft);
-  color: var(--color-accent-teal);
-  border-color: rgba(58, 141, 157, 0.28);
+  background: rgba(20, 86, 100, 0.12);
+  color: #145664;
+  border-color: rgba(20, 86, 100, 0.28);
+}
+
+[data-theme="dark"] .badge-accent {
+  background: rgba(75, 176, 194, 0.20);
+  color: #9CE8F5;
+  border-color: rgba(125, 224, 240, 0.36);
 }
 
 .badge-muted {
@@ -438,7 +444,7 @@ select.form-control option {
 }
 
 [data-theme="dark"] .tab-btn.active {
-  background: linear-gradient(135deg, #275A82, #3A8D9D);
+  background: linear-gradient(135deg, #1A4971, #246878);
   color: #FFFFFF;
 }
 

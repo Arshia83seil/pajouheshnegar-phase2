@@ -1,16 +1,31 @@
 /**
- * PajouheshNegar (پژوهش‌نگار) — Immersive 3D Spatial & Motion FX Engine (v4)
- * Features:
- * 1. Global Cinematic Spatial Ambient Stage (3 organic light orbs + subtle scroll parallax)
- * 2. 3D Perspective Knowledge Constellation Canvas for Hero & Auth panes
- * 3. Pointer-Tracking Specular Glass Spotlight (--spot-x / --spot-y) + Real CSS 3D Tilt
- * 4. Scroll-Driven Reveal via IntersectionObserver (Zero scroll-lock)
- * 5. Smooth Animated KPI Counters
- * Strictly respects prefers-reduced-motion and falls back gracefully to CSS.
+ * PajouheshNegar (پژوهش‌نگار) — Performance-Hardened Spatial & Motion FX Engine
+ * Uses HTML5 Canvas 2D perspective math (not WebGL), CSS 3D transforms, and IntersectionObserver.
+ *
+ * Performance & Accessibility Safeguards:
+ * 1. Pauses Canvas 2D requestAnimationFrame automatically when scrolled off-screen (IntersectionObserver)
+ *    OR when the browser tab is hidden (visibilitychange) OR when prefers-reduced-motion is active.
+ * 2. Uses ResizeObserver (with window.resize fallback) without duplicate listeners.
+ * 3. Uses Pointer Events and disables 3D tilt on touch/coarse-pointer devices so scrolling/tapping is never janky.
+ * 4. Progressive Scroll-Driven Reveal: content stays visible if JS is disabled (html.js-reveal-ready gate).
+ * 5. Exposes PN_SPATIAL.getPerfState() for automated performance/motion verification.
  */
 window.PN_SPATIAL = (() => {
   const prefersReduced = () =>
-    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  const isCoarsePointer = () =>
+    Boolean(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+
+  const perfState = {
+    ambientScrollBound: false,
+    constellationsMounted: 0,
+    activeRafCount: 0,
+    pausedOffscreenCount: 0,
+    touchTiltDisabled: isCoarsePointer(),
+    reducedMotion: prefersReduced(),
+    resizeObserverUsed: typeof ResizeObserver !== 'undefined',
+  };
 
   /** 1. Mount Global Spatial Ambient Stage behind app-shell on every page */
   function mountAmbientStage() {
@@ -27,7 +42,8 @@ window.PN_SPATIAL = (() => {
     `;
     document.body.insertBefore(stage, document.body.firstChild);
 
-    if (!prefersReduced()) {
+    if (!prefersReduced() && !perfState.ambientScrollBound) {
+      perfState.ambientScrollBound = true;
       let ticking = false;
       const orbs = stage.querySelectorAll('.pn-orb');
       const onScroll = () => {
@@ -46,7 +62,7 @@ window.PN_SPATIAL = (() => {
     }
   }
 
-  /** 2. 3D Perspective Particle & Knowledge Constellation Canvas */
+  /** 2. 2D Canvas Perspective Particle Constellation (pauses offscreen, hidden tab, & reduced motion) */
   function mountConstellation(container) {
     if (!container || container.querySelector('.spatial-canvas')) return;
     const canvas = document.createElement('canvas');
@@ -57,136 +73,194 @@ window.PN_SPATIAL = (() => {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
+    perfState.constellationsMounted += 1;
     let width = 0;
     let height = 0;
     let pointerX = 0;
     let pointerY = 0;
-    const NODE_COUNT = 30;
-    const nodes = [];
+    let isVisibleInViewport = true;
+    let rafId = null;
+
+    // Adaptive particle budget for lower-end / mobile devices
+    const isSmall = (window.innerWidth || 1280) < 768;
+    const nodeCount = isSmall ? 18 : 34;
+    const nodes = Array.from({ length: nodeCount }, () => ({
+      x: (Math.random() - 0.5) * 900,
+      y: (Math.random() - 0.5) * 520,
+      z: Math.random() * 620 + 120,
+      vx: (Math.random() - 0.5) * 0.24,
+      vy: (Math.random() - 0.5) * 0.22,
+      vz: (Math.random() - 0.5) * 0.35,
+      r: Math.random() * 1.8 + 1.1,
+    }));
 
     function resize() {
       const rect = container.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = Math.max(rect.width, 300);
-      height = Math.max(rect.height, 260);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      width = Math.max(1, Math.floor(rect.width));
+      height = Math.max(1, Math.floor(rect.height));
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
 
-    for (let i = 0; i < NODE_COUNT; i++) {
-      nodes.push({
-        x: (Math.random() - 0.5) * 2.2,
-        y: (Math.random() - 0.5) * 1.6,
-        z: Math.random() * 1.6 + 0.4,
-        vx: (Math.random() - 0.5) * 0.0018,
-        vy: (Math.random() - 0.5) * 0.0015,
-        r: Math.random() * 2.2 + 1.5,
-      });
+    if (typeof ResizeObserver !== 'undefined') {
+      const ro = new ResizeObserver(() => resize());
+      ro.observe(container);
+    } else {
+      window.addEventListener('resize', resize, { passive: true });
     }
 
-    container.addEventListener('mousemove', (e) => {
-      const rect = container.getBoundingClientRect();
-      pointerX = ((e.clientX - rect.left) / rect.width - 0.5) * 0.22;
-      pointerY = ((e.clientY - rect.top) / rect.height - 0.5) * 0.22;
-    });
-    container.addEventListener('mouseleave', () => {
-      pointerX = 0;
-      pointerY = 0;
-    });
+    if (!isCoarsePointer()) {
+      container.addEventListener(
+        'pointermove',
+        (e) => {
+          if (e.pointerType === 'touch') return;
+          const rect = container.getBoundingClientRect();
+          pointerX = ((e.clientX - rect.left) / Math.max(1, rect.width) - 0.5) * 28;
+          pointerY = ((e.clientY - rect.top) / Math.max(1, rect.height) - 0.5) * 20;
+        },
+        { passive: true }
+      );
+    }
 
     function drawFrame(animate) {
       ctx.clearRect(0, 0, width, height);
-      const projected = [];
+      const isDark = document.documentElement.dataset.theme !== 'light';
+      const dotColor = isDark ? 'rgba(94, 211, 226, 0.55)' : 'rgba(23, 50, 77, 0.32)';
+      const lineBase = isDark ? 'rgba(94, 211, 226,' : 'rgba(47, 102, 144,';
 
+      const fov = 480;
+      const projected = [];
       for (const n of nodes) {
         if (animate) {
           n.x += n.vx;
           n.y += n.vy;
-          if (n.x > 1.2 || n.x < -1.2) n.vx *= -1;
-          if (n.y > 0.9 || n.y < -0.9) n.vy *= -1;
+          n.z += n.vz;
+          if (n.x < -480 || n.x > 480) n.vx *= -1;
+          if (n.y < -280 || n.y > 280) n.vy *= -1;
+          if (n.z < 120 || n.z > 740) n.vz *= -1;
         }
-        const depth = 1.65 / (n.z + 0.52);
-        const sx = width * 0.5 + (n.x + pointerX * (2 - n.z)) * width * 0.42 * depth;
-        const sy = height * 0.5 + (n.y + pointerY * (2 - n.z)) * height * 0.42 * depth;
-        projected.push({ sx, sy, r: n.r * depth, alpha: Math.min(0.75, 0.28 * depth) });
+        const scale = fov / (fov + n.z);
+        const sx = width / 2 + (n.x + pointerX * 2) * scale;
+        const sy = height / 2 + (n.y + pointerY * 2) * scale;
+        projected.push({ sx, sy, scale, r: n.r * scale });
       }
 
-      ctx.lineWidth = 1;
+      ctx.lineWidth = 0.8;
       for (let i = 0; i < projected.length; i++) {
+        const a = projected[i];
         for (let j = i + 1; j < projected.length; j++) {
-          const dx = projected[i].sx - projected[j].sx;
-          const dy = projected[i].sy - projected[j].sy;
+          const b = projected[j];
+          const dx = a.sx - b.sx;
+          const dy = a.sy - b.sy;
           const dist = Math.hypot(dx, dy);
-          if (dist < 155) {
-            const op = (1 - dist / 155) * 0.26;
-            ctx.strokeStyle = `rgba(148, 224, 240, ${op.toFixed(3)})`;
+          if (dist < 130) {
+            const alpha = ((1 - dist / 130) * (isDark ? 0.22 : 0.14)).toFixed(3);
+            ctx.strokeStyle = `${lineBase} ${alpha})`;
             ctx.beginPath();
-            ctx.moveTo(projected[i].sx, projected[i].sy);
-            ctx.lineTo(projected[j].sx, projected[j].sy);
+            ctx.moveTo(a.sx, a.sy);
+            ctx.lineTo(b.sx, b.sy);
             ctx.stroke();
           }
         }
       }
 
+      ctx.fillStyle = dotColor;
       for (const p of projected) {
-        ctx.fillStyle = `rgba(218, 248, 255, ${p.alpha.toFixed(3)})`;
         ctx.beginPath();
-        ctx.arc(p.sx, p.sy, p.r, 0, Math.PI * 2);
+        ctx.arc(p.sx, p.sy, Math.max(0.8, p.r), 0, Math.PI * 2);
         ctx.fill();
       }
     }
 
-    resize();
-    window.addEventListener('resize', resize, { passive: true });
+    function startLoop() {
+      if (rafId || prefersReduced() || document.hidden || !isVisibleInViewport) return;
+      perfState.activeRafCount += 1;
+      const loop = () => {
+        if (document.hidden || !isVisibleInViewport || prefersReduced()) {
+          stopLoop();
+          return;
+        }
+        drawFrame(true);
+        rafId = window.requestAnimationFrame(loop);
+      };
+      rafId = window.requestAnimationFrame(loop);
+    }
 
+    function stopLoop() {
+      if (!rafId) return;
+      cancelAnimationFrame(rafId);
+      rafId = null;
+      perfState.activeRafCount = Math.max(0, perfState.activeRafCount - 1);
+    }
+
+    resize();
     if (prefersReduced()) {
       drawFrame(false);
       return;
     }
 
-    let rafId = null;
-    const loop = () => {
-      drawFrame(true);
-      rafId = window.requestAnimationFrame(loop);
-    };
-    loop();
+    if ('IntersectionObserver' in window) {
+      const visObs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            isVisibleInViewport = entry.isIntersecting;
+            if (isVisibleInViewport && !document.hidden) {
+              startLoop();
+            } else {
+              if (rafId) perfState.pausedOffscreenCount += 1;
+              stopLoop();
+            }
+          });
+        },
+        { threshold: 0.01 }
+      );
+      visObs.observe(container);
+    }
 
     document.addEventListener('visibilitychange', () => {
-      if (document.hidden && rafId) {
-        cancelAnimationFrame(rafId);
-        rafId = null;
-      } else if (!document.hidden && !rafId) {
-        loop();
-      }
+      if (document.hidden) stopLoop();
+      else if (isVisibleInViewport) startLoop();
     });
+
+    startLoop();
   }
 
-  /** 3. Interactive Pointer-Tracking Specular Spotlight + Subtle 3D Tilt */
+  /** 3. Interactive Pointer-Tracking Specular Spotlight + Touch-Safe Subtle 3D Tilt */
   function initInteractive3DCards() {
     if (prefersReduced()) return;
+    const coarse = isCoarsePointer();
+    perfState.touchTiltDisabled = coarse;
     const tiltSelectors = '.kpi-card, .feature-card, .hero-3d-card';
     const spotlightSelectors = '.glass-card, .kpi-card, .feature-card, .hero-3d-card, .article-card, .card';
 
     document.querySelectorAll(spotlightSelectors).forEach((card) => {
       if (card.dataset.spatialBound) return;
       card.dataset.spatialBound = '1';
-      const allowTilt = card.matches(tiltSelectors);
+      const allowTilt = !coarse && card.matches(tiltSelectors);
 
-      card.addEventListener('mousemove', (e) => {
-        const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        card.style.setProperty('--spot-x', `${x.toFixed(1)}px`);
-        card.style.setProperty('--spot-y', `${y.toFixed(1)}px`);
-        if (allowTilt) {
-          const rx = (((y / rect.height) - 0.5) * -7).toFixed(2);
-          const ry = (((x / rect.width) - 0.5) * 7).toFixed(2);
-          card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-5px)`;
-        }
-      });
+      card.addEventListener(
+        'pointermove',
+        (e) => {
+          if (e.pointerType === 'touch') return;
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          card.style.setProperty('--spot-x', `${x.toFixed(1)}px`);
+          card.style.setProperty('--spot-y', `${y.toFixed(1)}px`);
+          if (allowTilt) {
+            const rx = (((y / Math.max(1, rect.height)) - 0.5) * -6).toFixed(2);
+            const ry = (((x / Math.max(1, rect.width)) - 0.5) * 6).toFixed(2);
+            card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`;
+          }
+        },
+        { passive: true }
+      );
 
-      card.addEventListener('mouseleave', () => {
+      card.addEventListener('pointerleave', () => {
         if (allowTilt) {
           card.style.transform = '';
         }
@@ -203,7 +277,6 @@ window.PN_SPATIAL = (() => {
       return;
     }
     document.documentElement.classList.add('js-reveal-ready');
-    // Auto-enhance major cards/panels across inner pages without hiding above-the-fold content
     const vh = window.innerHeight || 900;
     document.querySelectorAll('main .kpi-card, main .glass-card, main .article-card, main .feature-card').forEach((el, idx) => {
       if (el.dataset.revealInit) return;
@@ -243,7 +316,7 @@ window.PN_SPATIAL = (() => {
       el.dataset.counted = '1';
       const target = Number(raw);
       const isFloat = raw.includes('.');
-      const duration = 580;
+      const duration = 520;
       const start = performance.now();
       const step = (now) => {
         const p = Math.min(1, (now - start) / duration);
@@ -257,17 +330,22 @@ window.PN_SPATIAL = (() => {
     });
   }
 
+  function getPerfState() {
+    return { ...perfState };
+  }
+
   function initAll() {
+    perfState.reducedMotion = prefersReduced();
     mountAmbientStage();
     document.querySelectorAll('.hero-surface, .auth-visual-pane').forEach(mountConstellation);
     initInteractive3DCards();
     initScrollReveal();
-    setTimeout(() => {
+    window.requestAnimationFrame(() => {
       animateCounters(document);
       initInteractive3DCards();
       initScrollReveal();
-    }, 140);
+    });
   }
 
-  return { initAll, animateCounters, mountConstellation, initScrollReveal, initInteractive3DCards };
+  return { initAll, animateCounters, mountConstellation, initScrollReveal, initInteractive3DCards, getPerfState };
 })();

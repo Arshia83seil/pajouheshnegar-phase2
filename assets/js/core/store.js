@@ -14,6 +14,7 @@ window.PN_STORE = (() => {
   let state = null;
   let initialized = false;
   let lastRecoveryReport = null;
+  let lastDataSource = 'uninitialized';
 
   const REQUIRED_FIELDS = {
     users: ['id', 'username', 'email', 'password', 'display_name', 'role', 'is_active', 'date_joined'],
@@ -309,9 +310,11 @@ window.PN_STORE = (() => {
       );
       loaded = {};
       for (const [k, v] of results) loaded[k] = v;
+      lastDataSource = 'fetch_json';
     } catch {
       if (window.PN_SEED_FALLBACK) {
         loaded = clone(window.PN_SEED_FALLBACK);
+        lastDataSource = 'seed_fallback';
       } else {
         throw new Error('امکان بارگذاری داده‌های نمونه وجود ندارد.');
       }
@@ -335,6 +338,7 @@ window.PN_STORE = (() => {
         if (check.valid) {
           const scrubbed = scrubPlaintextPasswords(parsed);
           state = parsed;
+          lastDataSource = 'localStorage';
           if (!state._meta || scrubbed) {
             persist();
           }
@@ -402,6 +406,10 @@ window.PN_STORE = (() => {
 
   function getLastRecoveryReport() {
     return lastRecoveryReport;
+  }
+
+  function getDataSource() {
+    return lastDataSource;
   }
 
   async function resetToSeed() {
@@ -642,6 +650,21 @@ window.PN_STORE = (() => {
     }
     if (sourceUrl && !PN_UTILS.isValidHttpUrl(sourceUrl)) {
       return { ok: false, error: 'لینک منبع باید با http:// یا https:// شروع شود. (BR-07)' };
+    }
+    if (pdfFile && !/\.pdf$/i.test(pdfFile)) {
+      return { ok: false, error: 'فایل مقاله باید با پسوند .pdf باشد. (BR-09)' };
+    }
+    if (payload.pdf_meta) {
+      const pm = payload.pdf_meta;
+      const pmName = String(pm.name || '').trim();
+      const pmType = String(pm.type || '').trim().toLowerCase();
+      const pmSize = Number(pm.size || 0);
+      if (!/\.pdf$/i.test(pmName) || (pmType && pmType !== 'application/pdf')) {
+        return { ok: false, error: 'فرمت فایل مقاله فقط PDF (application/pdf) مجاز است. (BR-09)' };
+      }
+      if (pmSize > PN_CONFIG.LIMITS.PDF_MAX_BYTES) {
+        return { ok: false, error: 'حداکثر حجم مجاز فایل PDF مقاله ۱۰ مگابایت است. (BR-09)' };
+      }
     }
     if (doi && doi.length > PN_CONFIG.LIMITS.DOI_MAX) {
       return { ok: false, error: 'شناسه DOI حداکثر ۱۵۰ کاراکتر است.' };
@@ -1460,6 +1483,7 @@ window.PN_STORE = (() => {
   return {
     validateState,
     getLastRecoveryReport,
+    getDataSource,
     init,
     resetToSeed,
     getState,
