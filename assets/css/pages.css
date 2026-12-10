@@ -484,3 +484,44 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Charter v1.0 Curved Organic & Ambient Lighting */
+.hero-surface {
+  border-radius: 38px 24px 48px 24px;
+}
+
+.hero-surface::before {
+  content: '';
+  position: absolute;
+  inset: auto auto -110px -80px;
+  width: 340px;
+  height: 340px;
+  border-radius: 58% 42% 62% 38% / 44% 56% 44% 56%;
+  background: radial-gradient(circle, rgba(58, 141, 157, 0.34), transparent 68%);
+  filter: blur(8px);
+  pointer-events: none;
+  animation: pnFloatOrb 11s ease-in-out infinite alternate;
+}
+
+.hero-3d-card {
+  border-radius: 26px 18px 26px 18px;
+}
+
+.feature-card {
+  border-radius: 24px 16px 24px 16px;
+  box-shadow: var(--shadow-level-2), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.feature-card:hover {
+  transform: translateY(-6px) rotateX(2deg);
+  box-shadow: var(--shadow-level-4), inset 0 1px 0 rgba(164, 232, 245, 0.32);
+}
+
+@keyframes pnFloatOrb {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(18px, -16px, 0) scale(1.08); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-surface::before { animation: none; }
+}
