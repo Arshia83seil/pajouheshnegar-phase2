@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-depth="1">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>گزارش‌های تحلیلی ادمین (R-01 تا R-04) | پژوهش‌نگار</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div id="pn-header"></div>
+    <div class="app-body">
+      <div id="pn-sidebar"></div>
+      <main class="main-content">
+        <div id="pn-breadcrumbs"></div>
+
+        <div class="page-head">
+          <div>
+            <h1>داشبورد گزارش‌های تحلیلی مدیر سامانه (FR-27)</h1>
+            <p class="soft">۴ گزارش رسمی مصوب فاز اول (R-01 تا R-04) با محاسبه زنده روی ۱۱ جدول JSON و رعایت کامل حریم خصوصی محتوا (BR-33).</p>
+          </div>
+          <label style="display:inline-flex;align-items:center;gap:0.45rem;font-size:0.84rem;background:var(--pn-surface);padding:0.45rem 0.85rem;border-radius:999px;border:1px solid var(--pn-border);cursor:pointer;">
+            <input type="checkbox" id="rep-include-inactive" checked>
+            <span>نمایش دسته‌بندی‌های غیرفعال در R-01 و R-02</span>
+          </label>
+        </div>
+
+        <section class="kpi-grid" id="rep-kpis" style="margin-bottom:1.35rem;"></section>
+
+        <section class="grid-2" style="margin-bottom:1.35rem;">
+          <div class="glass-card">
+            <h2 style="font-size:1.06rem;margin-bottom:0.3rem;">R-01: توزیع مقالات به تفکیک دسته‌بندی</h2>
+            <p class="soft" style="font-size:0.8rem;margin-bottom:0.85rem;">شامل دسته‌بندی‌های دارای ۰ مقاله (LEFT OUTER JOIN)</p>
+            <div class="chart-box" id="r01-chart" style="margin-bottom:0.9rem;"></div>
+            <div class="table-wrap" id="r01-table"></div>
+          </div>
+
+          <div class="glass-card">
+            <h2 style="font-size:1.06rem;margin-bottom:0.3rem;">R-02: نرخ تکمیل و میانگین روزهای مطالعه</h2>
+            <p class="soft" style="font-size:0.8rem;margin-bottom:0.85rem;">در صورت صفر بودن تکمیل‌شده‌ها: «قابل محاسبه نیست»</p>
+            <div class="chart-box" id="r02-chart" style="margin-bottom:0.9rem;"></div>
+            <div class="table-wrap" id="r02-table"></div>
+          </div>
+        </section>
+
+        <section class="glass-card" style="margin-bottom:1.35rem;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.65rem;margin-bottom:0.85rem;">
+            <div>
+              <h2 style="font-size:1.08rem;margin:0;">R-03: کارنامه فعالیت کاربران سامانه</h2>
+              <p class="soft" style="font-size:0.8rem;margin:0.15rem 0 0;">فقط آمار کمی بدون افشای متن خلاصه‌ها یا یادداشت‌های شخصی (BR-33)</p>
+            </div>
+            <select class="form-control" id="r03-role-filter" style="width:auto;min-width:170px;">
+              <option value="all">همه نقش‌ها</option>
+              <option value="researcher">فقط پژوهشگران</option>
+              <option value="admin">فقط مدیران سیستم</option>
+            </select>
+          </div>
+          <div class="table-wrap" id="r03-table"></div>
+        </section>
+
+        <section class="glass-card" style="margin-bottom:1.35rem;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.65rem;margin-bottom:0.85rem;">
+            <div>
+              <h2 style="font-size:1.08rem;margin:0;">R-04: ۱۰ مقاله پرتعامل سامانه</h2>
+              <p class="soft" style="font-size:0.8rem;margin:0.15rem 0 0;">Interaction = ActiveShares + Comments + Ratings · تساوی‌شکنی ۴ مرحله‌ای</p>
+            </div>
+            <select class="form-control" id="r04-cat-filter" style="width:auto;min-width:190px;">
+              <option value="">همه دسته‌بندی‌ها</option>
+            </select>
+          </div>
+          <div class="table-wrap" id="r04-table"></div>
+        </section>
+
+        <section class="glass-card">
+          <h2 style="font-size:1.02rem;margin-bottom:0.35rem;">وضعیت صف پاک‌سازی فایل‌های یتیم (<span class="ltr">OrphanedFileQueue</span> — جدول ۱۱)</h2>
+          <p class="soft" style="font-size:0.8rem;margin-bottom:0.85rem;">نمای فنی صف پس‌زمینه برای همگام‌سازی فایل‌های حذف‌شده در <span class="ltr">PRIVATE_MEDIA_ROOT</span></p>
+          <div class="table-wrap" id="orphan-queue-table"></div>
+        </section>
+      </main>
+    </div>
+    <div id="pn-footer"></div>
+  </div>
+
+  <script src="../assets/js/core/config.js"></script>
+  <script src="../assets/js/core/seed-fallback.js"></script>
+  <script src="../assets/js/core/utils.js"></script>
+  <script src="../assets/js/core/charts.js"></script>
+  <script src="../assets/js/core/store.js"></script>
+  <script src="../assets/js/core/auth.js"></script>
+  <script src="../assets/js/core/ui.js"></script>
+  <script src="../assets/js/pages/admin-reports.js"></script>
+</body>
+</html>
