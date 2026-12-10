@@ -134,7 +134,7 @@ window.PN_UTILS = (() => {
       'سامانه پژوهش‌نگار (PajouheshNegar) — فایل نمونه دریافت‌شده از مسیر کنترل‌شده (شبیه‌سازی فاز دوم)',
       `نام فایل: ${filename}`,
       `نوع MIME: ${mimeType || 'application/octet-stream'}`,
-      `توضیح: ${metaNote || 'در فاز بک‌اند، این فایل پس از بررسی مجوز شیءمحور از PRIVATE_MEDIA_ROOT با FileResponse ارسال می‌شود.'}`,
+      `توضیح: ${metaNote || 'در فاز بک‌اند، این فایل پس از بررسی مجوز شیءمحور از مخزن خصوصی سرور پس از احراز مجوز ارسال می‌شود.'}`,
     ].join('\n');
     const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
     const url = URL.createObjectURL(blob);

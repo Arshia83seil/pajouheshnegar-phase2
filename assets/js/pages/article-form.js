@@ -85,7 +85,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     absEl.value = editingArticle.abstract || '';
     urlEl.value = editingArticle.source_url || '';
     if (editingArticle.pdf_file) {
-      pdfStatus.innerHTML = `فایل فعلی: <code class="ltr">${PN_UTILS.escapeHtml(editingArticle.pdf_file)}</code>`;
+      pdfStatus.innerHTML = `فایل فعلی (ذخیره‌سازی خصوصی): <code class="ltr">${PN_UTILS.escapeHtml(editingArticle.pdf_file.split('/').pop())}</code>`;
     }
   }
 

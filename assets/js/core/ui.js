@@ -1,10 +1,39 @@
 /**
- * PajouheshNegar (پژوهش‌نگار) — Shared App Shell, Navigation, Theme, Modal & Toast Manager
+ * PajouheshNegar (پژوهش‌نگار) — Shared App Shell, SVG Icons, Navigation, Theme,
+ * 3D Spatial Tilt, Modal & Toast Manager
  */
 window.PN_UI = (() => {
+  const ICONS = {
+    home: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9 21v-6h6v6"/></svg>',
+    login: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>',
+    register: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>',
+    dashboard: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>',
+    articles: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
+    plus: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>',
+    bookmark: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>',
+    share: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>',
+    archive: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5" rx="1"/><line x1="10" y1="12" x2="14" y2="12"/></svg>',
+    user: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
+    reports: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>',
+    users: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+    tag: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>',
+    comment: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
+    sun: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>',
+    moon: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',
+    reset: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>',
+    menu: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>',
+    logout: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>',
+  };
+
   function applySavedTheme() {
     const saved = localStorage.getItem(PN_CONFIG.THEME_KEY) || 'light';
     document.documentElement.dataset.theme = saved;
+  }
+
+  function themeButtonHtml(isDark) {
+    return isDark
+      ? `${ICONS.sun}<span>حالت روشن</span>`
+      : `${ICONS.moon}<span>حالت تاریک</span>`;
   }
 
   function toggleTheme() {
@@ -12,8 +41,27 @@ window.PN_UI = (() => {
     document.documentElement.dataset.theme = next;
     localStorage.setItem(PN_CONFIG.THEME_KEY, next);
     const btn = document.getElementById('pn-theme-toggle');
-    if (btn) btn.setAttribute('aria-pressed', String(next === 'dark'));
-    if (btn) btn.textContent = next === 'dark' ? '☀️ روشن' : '🌙 تاریک';
+    if (btn) {
+      btn.setAttribute('aria-pressed', String(next === 'dark'));
+      btn.innerHTML = themeButtonHtml(next === 'dark');
+    }
+  }
+
+  function initSpatialTilt() {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    document.querySelectorAll('.hero-3d-card, .feature-card').forEach((card) => {
+      if (card.dataset.tiltBound) return;
+      card.dataset.tiltBound = '1';
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        card.style.transform = `perspective(900px) rotateX(${(-y * 5).toFixed(2)}deg) rotateY(${(x * 5).toFixed(2)}deg) translateY(-4px)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+      });
+    });
   }
 
   function ensureToastStack() {
@@ -52,7 +100,7 @@ window.PN_UI = (() => {
       backdrop.innerHTML = `
         <div class="modal-card">
           <div class="modal-header">
-            <h3 style="margin:0;font-size:1.1rem;">${PN_UTILS.escapeHtml(title)}</h3>
+            <h3 style="margin:0;font-size:1.08rem;">${PN_UTILS.escapeHtml(title)}</h3>
             <button type="button" class="btn btn-ghost btn-sm" data-modal-cancel aria-label="بستن">✕</button>
           </div>
           <div class="modal-body" style="font-size:0.9rem;line-height:1.85;margin-bottom:1.15rem;">
@@ -90,9 +138,9 @@ window.PN_UI = (() => {
   function getNavItems(user) {
     if (!user) {
       return [
-        { key: 'landing', label: 'صفحه معرفی', href: 'index.html', icon: '🏛️' },
-        { key: 'login', label: 'ورود به سامانه', href: 'auth/login.html', icon: '🔐' },
-        { key: 'register', label: 'ثبت‌نام پژوهشگر', href: 'auth/register.html', icon: '✨' },
+        { key: 'landing', label: 'صفحه معرفی', href: 'index.html', icon: ICONS.home },
+        { key: 'login', label: 'ورود به سامانه', href: 'auth/login.html', icon: ICONS.login },
+        { key: 'register', label: 'ثبت‌نام پژوهشگر', href: 'auth/register.html', icon: ICONS.register },
       ];
     }
 
@@ -100,29 +148,29 @@ window.PN_UI = (() => {
     if (user.role === 'researcher') {
       items.push(
         { section: 'فضای پژوهشی' },
-        { key: 'dashboard', label: 'داشبورد', href: 'dashboard.html', icon: '📊' },
-        { key: 'articles', label: 'مقالات من', href: 'articles/index.html', icon: '📚' },
-        { key: 'create-article', label: 'ثبت مقاله جدید', href: 'articles/create.html', icon: '➕' },
-        { key: 'reading-list', label: 'فهرست مطالعه من', href: 'reading-list.html', icon: '🔖' },
-        { key: 'shared-with-me', label: 'مقالات اشتراکی با من', href: 'shared-with-me.html', icon: '🤝' },
-        { key: 'my-records', label: 'سوابق شخصی من', href: 'my-records.html', icon: '🗂️' },
+        { key: 'dashboard', label: 'داشبورد', href: 'dashboard.html', icon: ICONS.dashboard },
+        { key: 'articles', label: 'مقالات من', href: 'articles/index.html', icon: ICONS.articles },
+        { key: 'create-article', label: 'ثبت مقاله جدید', href: 'articles/create.html', icon: ICONS.plus },
+        { key: 'reading-list', label: 'فهرست مطالعه من', href: 'reading-list.html', icon: ICONS.bookmark },
+        { key: 'shared-with-me', label: 'مقالات اشتراکی با من', href: 'shared-with-me.html', icon: ICONS.share },
+        { key: 'my-records', label: 'سوابق شخصی من', href: 'my-records.html', icon: ICONS.archive },
         { section: 'حساب کاربری' },
-        { key: 'profile', label: 'پروفایل و امنیت', href: 'profile.html', icon: '👤' }
+        { key: 'profile', label: 'پروفایل و امنیت', href: 'profile.html', icon: ICONS.user }
       );
     } else if (user.role === 'admin') {
       items.push(
         { section: 'پنل مدیریت سامانه' },
-        { key: 'admin-reports', label: 'گزارش‌های تحلیلی (R-01..04)', href: 'admin-panel/reports.html', icon: '📈' },
-        { key: 'admin-users', label: 'مدیریت کاربران', href: 'admin-panel/users.html', icon: '👥' },
-        { key: 'admin-categories', label: 'مدیریت دسته‌بندی‌ها', href: 'admin-panel/categories.html', icon: '🏷️' },
-        { key: 'admin-comments', label: 'نظارت بر دیدگاه‌ها', href: 'admin-panel/comments.html', icon: '💬' },
+        { key: 'admin-reports', label: 'گزارش‌های تحلیلی (R-01..04)', href: 'admin-panel/reports.html', icon: ICONS.reports },
+        { key: 'admin-users', label: 'مدیریت کاربران', href: 'admin-panel/users.html', icon: ICONS.users },
+        { key: 'admin-categories', label: 'مدیریت دسته‌بندی‌ها', href: 'admin-panel/categories.html', icon: ICONS.tag },
+        { key: 'admin-comments', label: 'نظارت بر دیدگاه‌ها', href: 'admin-panel/comments.html', icon: ICONS.comment },
         { section: 'مقالات شخصی پیش از ارتقا' },
-        { key: 'dashboard', label: 'داشبورد مقالات من', href: 'dashboard.html', icon: '📊' },
-        { key: 'articles', label: 'مقالات ثبت‌شده من', href: 'articles/index.html', icon: '📚' },
-        { key: 'reading-list', label: 'فهرست مطالعه من', href: 'reading-list.html', icon: '🔖' },
-        { key: 'my-records', label: 'سوابق شخصی من', href: 'my-records.html', icon: '🗂️' },
+        { key: 'dashboard', label: 'داشبورد مقالات من', href: 'dashboard.html', icon: ICONS.dashboard },
+        { key: 'articles', label: 'مقالات ثبت‌شده من', href: 'articles/index.html', icon: ICONS.articles },
+        { key: 'reading-list', label: 'فهرست مطالعه من', href: 'reading-list.html', icon: ICONS.bookmark },
+        { key: 'my-records', label: 'سوابق شخصی من', href: 'my-records.html', icon: ICONS.archive },
         { section: 'حساب کاربری' },
-        { key: 'profile', label: 'پروفایل و امنیت', href: 'profile.html', icon: '👤' }
+        { key: 'profile', label: 'پروفایل و امنیت', href: 'profile.html', icon: ICONS.user }
       );
     }
     return items;
@@ -150,10 +198,10 @@ window.PN_UI = (() => {
       headerMount.innerHTML = `
         <header class="app-header">
           <div class="header-inner">
-            <div style="display:flex;align-items:center;gap:0.7rem;">
+            <div class="header-start">
               ${
                 showSidebar && user
-                  ? '<button type="button" class="btn btn-ghost btn-sm mobile-menu-btn" id="pn-mobile-menu-btn" aria-label="باز کردن منو">☰</button>'
+                  ? `<button type="button" class="btn btn-secondary btn-sm mobile-menu-btn" id="pn-mobile-menu-btn" aria-label="باز کردن منو">${ICONS.menu}</button>`
                   : ''
               }
               <a class="brand" href="${PN_UTILS.resolveUrl(brandHref)}">
@@ -180,16 +228,16 @@ window.PN_UI = (() => {
               </div>
 
               <button type="button" class="btn btn-secondary btn-sm" id="pn-theme-toggle" aria-pressed="${isDark}">
-                ${isDark ? '☀️ روشن' : '🌙 تاریک'}
+                ${themeButtonHtml(isDark)}
               </button>
 
               <button type="button" class="btn btn-ghost btn-sm" id="pn-reset-demo" title="بازنشانی داده‌های نمونه به حالت اولیه">
-                ↺ بازنشانی داده
+                ${ICONS.reset}<span>بازنشانی داده</span>
               </button>
 
               ${
                 user
-                  ? `<button type="button" class="btn btn-ghost btn-sm" id="pn-logout-btn">خروج</button>`
+                  ? `<button type="button" class="btn btn-ghost btn-sm" id="pn-logout-btn">${ICONS.logout}<span>خروج</span></button>`
                   : `<a class="btn btn-primary btn-sm" href="${PN_UTILS.resolveUrl('auth/login.html')}">ورود / ثبت‌نام</a>`
               }
             </div>
@@ -234,10 +282,10 @@ window.PN_UI = (() => {
       sidebarMount.innerHTML = `
         <div class="sidebar-backdrop" id="pn-sidebar-backdrop"></div>
         <aside class="app-sidebar" id="pn-sidebar-drawer" aria-label="منوی اصلی سامانه">
-          <div class="glass-card" style="padding:0.85rem 1rem;margin-bottom:0.85rem;">
-            <div style="font-weight:800;font-size:0.93rem;">${PN_UTILS.escapeHtml(user.display_name)}</div>
-            <div class="soft ltr" style="font-size:0.78rem;">@${PN_UTILS.escapeHtml(user.username)}</div>
-            <div style="margin-top:0.45rem;">
+          <div class="sidebar-profile">
+            <div class="sidebar-profile-name">${PN_UTILS.escapeHtml(user.display_name)}</div>
+            <div class="sidebar-profile-handle ltr">@${PN_UTILS.escapeHtml(user.username)}</div>
+            <div style="margin-top:0.5rem;">
               <span class="badge ${user.role === 'admin' ? 'badge-primary' : 'badge-accent'}">
                 ${PN_CONFIG.LABELS.ROLE[user.role]}
               </span>
@@ -251,7 +299,7 @@ window.PN_UI = (() => {
                 }
                 const active = it.key === activeNav ? 'active' : '';
                 return `<a class="nav-link ${active}" href="${PN_UTILS.resolveUrl(it.href)}">
-                  <span aria-hidden="true">${it.icon}</span>
+                  <span class="nav-ico" aria-hidden="true">${it.icon}</span>
                   <span>${PN_UTILS.escapeHtml(it.label)}</span>
                 </a>`;
               })
@@ -297,6 +345,8 @@ window.PN_UI = (() => {
         </footer>
       `;
     }
+
+    initSpatialTilt();
   }
 
   function statusBadge(status) {
@@ -332,5 +382,6 @@ window.PN_UI = (() => {
     renderShell,
     statusBadge,
     renderPagination,
+    initSpatialTilt,
   };
 })();

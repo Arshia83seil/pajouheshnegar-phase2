@@ -1,9 +1,9 @@
 /**
- * PajouheshNegar — Lightweight Vanilla SVG Chart Renderer
+ * PajouheshNegar — Lightweight Vanilla SVG Chart Renderer (Theme-Aware)
  * Zero external charting libraries; crisp vector charts for Dashboard & Reports R-01..R-04.
  */
 window.PN_CHARTS = (() => {
-  const PALETTE = ['#17324D', '#2F6690', '#3A8D9D', '#1E7E6C', '#5B8FB9', '#B7791F', '#7B8794'];
+  const PALETTE = ['#2F6690', '#3A8D9D', '#1E8E76', '#4E89B8', '#D18B26', '#6F8BA4', '#17324D'];
 
   /** Render Donut Chart with Legend */
   function renderDonut(container, items, centerLabel = '') {
@@ -39,23 +39,23 @@ window.PN_CHARTS = (() => {
       .map((it, idx) => {
         const color = it.color || PALETTE[idx % PALETTE.length];
         const pct = total ? ((it.value / total) * 100).toFixed(1) : '0.0';
-        return `<div style="display:flex;align-items:center;justify-content:space-between;gap:0.65rem;font-size:0.82rem;margin-bottom:0.4rem;">
-          <span style="display:inline-flex;align-items:center;gap:0.45rem;">
+        return `<div style="display:flex;align-items:center;justify-content:space-between;gap:0.65rem;font-size:0.83rem;margin-bottom:0.45rem;">
+          <span style="display:inline-flex;align-items:center;gap:0.5rem;color:var(--color-text-secondary);">
             <span style="width:11px;height:11px;border-radius:4px;background:${color};flex-shrink:0;"></span>
             <span>${PN_UTILS.escapeHtml(it.label)}</span>
           </span>
-          <strong>${it.value} <span class="soft">(${pct}%)</span></strong>
+          <strong style="color:var(--color-text-primary);">${it.value} <span class="soft">(${pct}%)</span></strong>
         </div>`;
       })
       .join('');
 
     container.innerHTML = `
-      <div style="display:flex;align-items:center;gap:1.4rem;flex-wrap:wrap;justify-content:center;width:100%;">
+      <div style="display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap;justify-content:center;width:100%;">
         <svg viewBox="0 0 180 180" style="width:176px;height:176px;flex-shrink:0;" aria-label="نمودار دایره‌ای">
-          <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--pn-border)" stroke-width="24"></circle>
+          <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--color-border)" stroke-width="24"></circle>
           ${slices}
-          <text x="${cx}" y="${cy - 4}" text-anchor="middle" fill="currentColor" font-size="22" font-weight="900">${total}</text>
-          <text x="${cx}" y="${cy + 16}" text-anchor="middle" fill="var(--pn-text-muted)" font-size="11">${PN_UTILS.escapeHtml(centerLabel)}</text>
+          <text x="${cx}" y="${cy - 4}" text-anchor="middle" fill="var(--color-text-primary)" font-size="22" font-weight="900">${total}</text>
+          <text x="${cx}" y="${cy + 16}" text-anchor="middle" fill="var(--color-text-muted)" font-size="11">${PN_UTILS.escapeHtml(centerLabel)}</text>
         </svg>
         <div style="flex:1;min-width:190px;">${legend}</div>
       </div>`;
@@ -69,14 +69,14 @@ window.PN_CHARTS = (() => {
       return;
     }
     const maxVal = Math.max(...items.map((i) => Number(i.value) || 0), 1);
-    container.innerHTML = `<div style="width:100%;display:flex;flex-direction:column;gap:0.7rem;">
+    container.innerHTML = `<div style="width:100%;display:flex;flex-direction:column;gap:0.75rem;">
       ${items
         .map((it, idx) => {
           const pct = Math.min(100, ((Number(it.value) || 0) / maxVal) * 100);
           const color = it.color || PALETTE[idx % PALETTE.length];
           return `<div>
-            <div style="display:flex;justify-content:space-between;font-size:0.83rem;margin-bottom:0.25rem;gap:0.5rem;">
-              <span style="font-weight:700;">${PN_UTILS.escapeHtml(it.label)}</span>
+            <div style="display:flex;justify-content:space-between;font-size:0.83rem;margin-bottom:0.28rem;gap:0.5rem;">
+              <span style="font-weight:700;color:var(--color-text-primary);">${PN_UTILS.escapeHtml(it.label)}</span>
               <span class="soft">${PN_UTILS.escapeHtml(it.displayValue ?? `${it.value}${unit}`)}</span>
             </div>
             <div class="meter-track">

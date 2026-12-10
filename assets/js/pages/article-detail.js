@@ -153,7 +153,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         ${
           article.pdf_file
             ? `<button type="button" class="btn btn-primary btn-sm" id="btn-download-pdf">📄 دریافت کنترل‌شده PDF</button>
-               <div class="soft ltr" style="font-size:0.74rem;font-family:var(--font-mono);word-break:break-all;">${PN_UTILS.escapeHtml(article.pdf_file)}</div>`
+               <div class="soft ltr" style="font-size:0.75rem;word-break:break-all;">${PN_UTILS.escapeHtml(article.pdf_file.split('/').pop())}</div>`
             : '<div class="soft" style="font-size:0.84rem;">فایل PDF بارگذاری نشده است.</div>'
         }
         ${
@@ -288,7 +288,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       ${ownerBlock}
       <form id="summary-form">
         <div class="form-group">
-          <label class="form-label" for="summary-content">خلاصه علمی شما (حداکثر ۵۰۰۰ کاراکتر — FR-19)</label>
+          <label class="form-label" for="summary-content">خلاصه علمی شما (حداکثر ۵۰۰۰ کاراکتر — FR-14)</label>
           <textarea class="form-control" id="summary-content" rows="6" maxlength="5000" placeholder="یافته‌های کلیدی، روش پژوهش و نتیجه‌گیری خود را بنویسید...">${mySummary ? PN_UTILS.escapeHtml(mySummary.content) : ''}</textarea>
           <div class="form-hint" id="summary-counter">${mySummary ? mySummary.content.length : 0} / 5000 کاراکتر</div>
         </div>
