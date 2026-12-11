@@ -1,92 +1,276 @@
 {
-  "timestamp_utc": "2026-12-10T22:40:17.017303+00:00",
-  "test_environment": {
-    "http_server_started": "http://127.0.0.1:56813",
+  "timestamp_utc": "2026-12-11T10:53:44.067409+00:00",
+  "policy": {
+    "file_protocol_fallback_allowed": false,
+    "disable_web_security_allowed": false,
+    "allow_file_access_from_files_allowed": false,
+    "same_origin_policy_required": true
+  },
+  "environment": {
+    "http_server_url": "http://127.0.0.1:34297",
+    "urllib_all_11_json_http_200": true,
+    "urllib_per_table": {
+      "users": true,
+      "categories": true,
+      "articles": true,
+      "reading_records": true,
+      "article_shares": true,
+      "summaries": true,
+      "summary_attachments": true,
+      "personal_notes": true,
+      "comments": true,
+      "review_ratings": true,
+      "orphaned_file_queue": true
+    },
     "browser_http_allowed": false,
-    "browser_protocol_used": "file:// fallback (sandbox Chromium URLBlocklist blocked http://localhost)",
-    "wait_strategy": "Selenium WebDriverWait (explicit waits)"
+    "browser_block_reason": "container_chromium_urlblocklist_blocks_localhost"
   },
-  "static_and_json_contract": {
-    "html_pages_checked": 19,
-    "css_files_checked": 5,
-    "js_modules_checked": 23,
-    "json_tables_checked": 11,
-    "fk_relations_checked": 115,
-    "issues": [],
-    "passed": true
+  "summary": {
+    "overall_status": "PARTIAL",
+    "total_checks": 51,
+    "passed_total": 41,
+    "pass_e2e": 0,
+    "pass_contract": 37,
+    "pass_static": 4,
+    "fail": 0,
+    "not_run": 10
   },
-  "fetch_api_real_http": {
-    "status": "NOT_RUN_SANDBOX_POLICY",
-    "reason": "Container Chromium URLBlocklist blocks http://localhost navigation; live localhost HTTP 200 serving of all 11 JSON files verified via urllib, while browser Fetch API Same-Origin test must be run on unrestricted Chrome.",
-    "localhost_http_200_probe_all_11": true,
-    "data_source": "seed_fallback_due_to_sandbox_policy",
-    "all_11_fetched_via_http": null
+  "contract_validation": {
+    "status": "PASS_CONTRACT",
+    "stats": {
+      "tables_checked": 11,
+      "rows_checked": 75,
+      "fields_checked": 622,
+      "fk_checks": 115,
+      "unique_checks": 79,
+      "html_pages_checked": 19,
+      "record_counts": {
+        "users": 7,
+        "categories": 7,
+        "articles": 14,
+        "reading_records": 17,
+        "article_shares": 8,
+        "summaries": 5,
+        "summary_attachments": 3,
+        "personal_notes": 4,
+        "comments": 4,
+        "review_ratings": 4,
+        "orphaned_file_queue": 2
+      }
+    },
+    "error_count": 0,
+    "errors": []
   },
-  "wcag_contrast_audit": {
-    "elements_checked": 980,
-    "failure_count": 0,
-    "failures": [],
-    "passed": true
-  },
-  "responsive_matrix_380": {
-    "widths_tested": [
-      1920,
-      1600,
-      1440,
-      1366,
-      1280,
-      1024,
-      768,
-      430,
-      390,
-      360
-    ],
-    "themes_tested": [
-      "dark",
-      "light"
-    ],
-    "total_renders": 380,
-    "passed_renders": 380,
-    "failed_renders": 0,
-    "failures": [],
-    "live_unlabeled_controls": [],
-    "landmark_issues": []
-  },
-  "functional_security_a11y_perf": {
-    "total": 29,
-    "passed": 29,
+  "business_rules_and_node_http_fetch": {
+    "status": "PASS_CONTRACT",
+    "total": 36,
+    "passed": 36,
     "failed": 0,
-    "results": {
-      "sec_xss_note_and_comment_blocked": true,
-      "sec_poisoned_js_url_blocked_at_render": true,
-      "br01_duplicate_username_blocked": true,
-      "br02_weak_password_blocked": true,
-      "br03_valid_register_researcher": true,
-      "sec_no_plaintext_password_in_localstorage": true,
-      "auth_login_with_demo_verifier_ok": true,
-      "br04_inactive_user_blocked": true,
-      "br07_missing_pdf_and_url_blocked": true,
-      "br08_duplicate_doi_normalized_blocked": true,
-      "br09_pdf_size_and_mime_validation": true,
-      "br11_create_article_auto_queued_record": true,
-      "br15_self_share_blocked": true,
-      "br27_summary_and_note_length_limits": true,
-      "br28_attachment_mime_and_size_limits": true,
-      "br29_comment_length_limit": true,
-      "br30_duplicate_rating_prevented": true,
-      "br25_26_reading_status_transitions": true,
-      "rbac_researcher_admin_403": true,
-      "privacy_admin_private_article_404": true,
-      "privacy_revoked_user_article_404": true,
-      "br17_revoked_user_my_records_visible": true,
-      "br05_admin_self_and_last_admin_protected": true,
-      "br13_category_with_articles_delete_blocked": true,
-      "reports_r01_to_r04_rendered": true,
-      "store_partial_corruption_repaired_preserving_data": true,
-      "store_critical_corruption_quarantined_and_reset": true,
-      "a11y_modal_real_tab_shifttab_trap_inert_escape_restore": true,
-      "perf_canvas_pauses_offscreen_and_uses_resize_observer": true
+    "tests": {
+      "node_http_fetch_all_11_json_tables": {
+        "status": "PASS_CONTRACT",
+        "details": "dataSource=fetch_json, tables_200=11/11"
+      },
+      "br01_unique_username_and_email": {
+        "status": "PASS_CONTRACT",
+        "details": "این نام کاربری قبلاً ثبت شده است. (BR-01)"
+      },
+      "br02_password_policy_enforced": {
+        "status": "PASS_CONTRACT",
+        "details": "رمز عبور باید حداقل ۸ کاراکتر و شامل حداقل یک حرف و یک عدد باشد. (BR-02)"
+      },
+      "br03_default_researcher_role_active": {
+        "status": "PASS_CONTRACT",
+        "details": ""
+      },
+      "sc03_no_plaintext_password_in_storage": {
+        "status": "PASS_CONTRACT",
+        "details": ""
+      },
+      "br04_inactive_blocked_admin_no_create_and_promotion_revokes_shares": {
+        "status": "PASS_CONTRACT",
+        "details": ""
+      },
+      "br05_self_and_last_active_admin_protected": {
+        "status": "PASS_CONTRACT",
+        "details": ""
+      },
+      "br06_title_and_doi_normalization": {
+        "status": "PASS_CONTRACT",
+        "details": ""
+      },
+      "br07_source_or_pdf_and_http_url_required": {
+        "status": "PASS_CONTRACT",
+        "details": ""
+      },
+      "br08_duplicate_doi_blocked": {
+        "status": "PASS_CONTRACT",
+        "details": ""
+      },
+      "br09_pdf_mime_and_10mb_limit": {
+        "status": "PASS_CONTRACT",
+        "details": ""
+      },
+      "br10_only_owner_can_edit_article": {
+        "status": "PASS_CONTRACT",
+        "details": ""
+      },
+      "br11_auto_queued_reading_record_on_create": {
+        "status": "PASS_CONTRACT",
+        "details": ""
+      },
+      "br12_cascade_delete_owner_only": {
+        "status": "PASS_CONTRACT",
+        "details": ""
+      },
+      "br34_orphaned_file_queue_enqueued": {
+        "status": "PASS_CONTRACT",
+        "details": ""
+      },
+      "br13_category_protect_delete_blocked": {
+        "status": "PASS_CONTRACT",
+        "details": ""
+      },
+      "br14_inactive_category_blocked_on_create": {
+        "status": "PASS_CONTRACT",
+        "details": ""
+      },
+      "br15_self_admin_inactive_share_blocked": {
+        "status": "PASS_CONTRACT",
+        "details": ""
+      },
+      "br18_strict_share_permission_enum_view_feedback": {
+        "status": "PASS_CONTRACT",
+        "details": ""
+      },
+      "br16_duplicate_active_share_blocked": {
+        "status": "PASS_CONTRACT",
+        "details": ""
+      },
+      "br19_recipient_voluntary_leave": {
+        "status": "PASS_CONTRACT",
+        "details": ""
+      },
+      "br17_br32_revoke_deletes_rr_preserves_personal_records": {
+        "status": "PASS_CONTRACT",
+        "details": ""
+      },
+      "br20_personal_notes_strictly_private": {
+        "status": "PASS_CONTRACT",
+        "details": ""
+      },
+      "br21_br33_rbac_403_and_admin_private_article_blocked": {
+        "status": "PASS_CONTRACT",
+        "details": ""
+      },
+      "br23_pagination_dataset_exceeds_10": {
+        "status": "PASS_CONTRACT",
+        "details": ""
+      },
+      "br24_active_recipient_without_reading_record": {
+        "status": "PASS_CONTRACT",
+        "details": ""
+      },
+      "br25_br26_reading_transitions_and_timestamps": {
+        "status": "PASS_CONTRACT",
+        "details": ""
+      },
+      "br27_summary_5000_and_note_2000_limits": {
+        "status": "PASS_CONTRACT",
+        "details": ""
+      },
+      "br28_attachment_ext_and_5mb_limit": {
+        "status": "PASS_CONTRACT",
+        "details": ""
+      },
+      "br29_comment_2000_char_limit": {
+        "status": "PASS_CONTRACT",
+        "details": ""
+      },
+      "br30_single_rating_per_user_article": {
+        "status": "PASS_CONTRACT",
+        "details": ""
+      },
+      "br31_rating_1_to_5_integer_and_1000_comment_limit": {
+        "status": "PASS_CONTRACT",
+        "details": ""
+      },
+      "reports_r01_to_r04_calculations_and_privacy": {
+        "status": "PASS_CONTRACT",
+        "details": ""
+      },
+      "sc01_sc02_xss_escape_and_http_url_guard": {
+        "status": "PASS_CONTRACT",
+        "details": ""
+      },
+      "store_partial_corruption_repaired": {
+        "status": "PASS_CONTRACT",
+        "details": ""
+      },
+      "store_critical_corruption_quarantined": {
+        "status": "PASS_CONTRACT",
+        "details": ""
+      }
     }
   },
-  "all_executed_passed": true
+  "static_checks": {
+    "static_locked_phase1_palette_present": {
+      "status": "PASS_STATIC",
+      "details": "checked 7 locked Phase 1 hex tokens"
+    },
+    "static_no_forbidden_frameworks_in_19_html": {
+      "status": "PASS_STATIC",
+      "details": "verified 19 HTML files contain zero React/Vue/Angular/Bootstrap/Next.js imports"
+    },
+    "static_spatial_fx_perf_and_reduced_motion_guards": {
+      "status": "PASS_STATIC",
+      "details": "IntersectionObserver=True, ResizeObserver=True, prefers-reduced-motion=True, visibilitychange=True"
+    },
+    "static_modal_wcag_focus_trap_implementation": {
+      "status": "PASS_STATIC",
+      "details": "verified Tab/Shift+Tab trap, Escape close, inert background & ARIA wiring in ui.js"
+    }
+  },
+  "browser_http_e2e_suite": {
+    "browser_http_fetch_all_11_tables": {
+      "status": "NOT_RUN",
+      "reason": "container_chromium_urlblocklist_blocks_localhost"
+    },
+    "browser_wcag_contrast_all_19_pages_dark_light": {
+      "status": "NOT_RUN",
+      "reason": "container_chromium_urlblocklist_blocks_localhost"
+    },
+    "browser_responsive_380_renders_and_layout": {
+      "status": "NOT_RUN",
+      "reason": "container_chromium_urlblocklist_blocks_localhost"
+    },
+    "browser_a11y_keyboard_focus_trap_escape_restore_landmarks_reduced_motion": {
+      "status": "NOT_RUN",
+      "reason": "container_chromium_urlblocklist_blocks_localhost"
+    },
+    "browser_e2e_auth_login_register_inactive": {
+      "status": "NOT_RUN",
+      "reason": "container_chromium_urlblocklist_blocks_localhost"
+    },
+    "browser_e2e_articles_create_duplicate_pdf_auto_queued": {
+      "status": "NOT_RUN",
+      "reason": "container_chromium_urlblocklist_blocks_localhost"
+    },
+    "browser_e2e_detail_summary_notes_comments_ratings_xss_url": {
+      "status": "NOT_RUN",
+      "reason": "container_chromium_urlblocklist_blocks_localhost"
+    },
+    "browser_e2e_rbac_403_privacy_404_revoked_my_records": {
+      "status": "NOT_RUN",
+      "reason": "container_chromium_urlblocklist_blocks_localhost"
+    },
+    "browser_e2e_admin_users_categories_reports_r01_r04": {
+      "status": "NOT_RUN",
+      "reason": "container_chromium_urlblocklist_blocks_localhost"
+    },
+    "browser_perf_canvas_2d_offscreen_pause_and_resize_observer": {
+      "status": "NOT_RUN",
+      "reason": "container_chromium_urlblocklist_blocks_localhost"
+    }
+  }
 }

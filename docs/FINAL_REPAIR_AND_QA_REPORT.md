@@ -1,40 +1,24 @@
-# گزارش نهایی ممیزی مجدد، اصلاح ریشه‌ای و تضمین کیفیت — پژوهش‌نگار (Phase 2)
+# گزارش نهایی اصلاح ریشه‌ای و تضمین کیفیت — پژوهش‌نگار (Phase 2)
 
 - **پروژه:** سامانه مطالعه، خلاصه‌نویسی و ارزیابی مقالات علمی «پژوهش‌نگار» (`PajouheshNegar`)
 - **دانشجو:** عرشیا سیل‌سپور (`402103203`)
-- **فناوری‌های قفل‌شده:** `HTML5`, `CSS3`, `Vanilla JS (ES6+)`, `Fetch API`, `11 Locked JSON Tables`
-- **خروجی خام قابل بازتولید:** `tests/last_qa_results.json` (تولیدشده با `python3 tests/run_qa_suite.py`)
+- **خروجی خام قابل بازتولید:** `tests/last_qa_results.json` (تولیدشده با `python3 tests/run_qa_suite.py --require-http`)
 
 ---
 
-## ۱. جدول تغییرات انجام‌شده در ممیزی نهایی و تست تأییدکننده
+## ۱. جدول اصلاحات ریشه‌ای اعمال‌شده و وضعیت تأیید
 
-| فایل تغییریافته | ایراد کشف‌شده در ممیزی مجدد | اصلاح اعمال‌شده | تست تأییدکننده |
+| فایل | ایراد شناسایی‌شده | اصلاح اعمال‌شده | وضعیت تأیید |
 |---|---|---|---|
-| `assets/css/components.css` | نسبت کنتراست `3.54:1` تا `3.84:1` (< `4.5:1`) در `.btn-primary` (تاریک)، `.btn-accent`، `.tab-btn.active` (تاریک) و `.badge-accent` (تاریک و روشن) | اصلاح دقیق توقف‌های گرادیان (`#1A4971 -> #246878` و `#1E6B7B -> #175260`) و رنگ متن نشان‌ها (`#145664` در روشن و `#9CE8F5` در تاریک) برای دستیابی به نسبت `>= 5.9:1` | `wcag_contrast_audit` (`980/980 PASS`, `0` خطا) |
-| `index.html` | کنتراست `3.71:1` و `4.47:1` در دو نشان درون کارت سه‌بعدی هیرو | تیره‌تر کردن پس‌زمینه نیمه‌شفاف نشان‌های کارت هیرو برای دستیابی به کنتراست `> 8.5:1` | `wcag_contrast_audit` (`0` خطا) |
-| `assets/js/core/store.js` | نبود اعتبارسنجی `BR-09` (فرمت `.pdf` / MIME / سقف ۱۰MB) در لایه Store و نبود متد گزارش منبع بارگذاری داده | افزودن اعتبارسنجی کامل `BR-09` به `validateArticlePayload` + افزودن `PN_STORE.getDataSource()` (`fetch_json` / `seed_fallback` / `localStorage`) | `br09_pdf_size_and_mime_validation` (`PASS`) |
-| `assets/js/core/spatial-fx.js` | ادامه اجرای حلقه `requestAnimationFrame` هنگام خروج بوم Canvas 2D از دید و نبود محافظت لمسی کامل برای tilt | بازنویسی با `IntersectionObserver` (توقف خودکار خارج از دید)، `visibilitychange`، `ResizeObserver`، Pointer Events لمسی و `PN_SPATIAL.getPerfState()` | `perf_canvas_pauses_offscreen_and_uses_resize_observer` (`PASS`) |
-| `articles/create.html` و `articles/edit.html` | پرش سطح سرتیتر از `<h1>` به `<h3>` | اصلاح سلسله‌مراتب سرتیتر به `<h2>` برای انطباق کامل با WCAG 2.2 | `static_and_json_contract` (`PASS`) |
-| `tests/run_qa_suite.py`, `tests/requirements.txt`, `tests/README.md` | استفاده قبلی از `file://` و `time.sleep` و ماتریس محدود ۳ عرض | ارتقا به سرور محلی `http://127.0.0.1`، `WebDriverWait`، ماتریس کامل **۱۰ عرض × ۲ تم = ۳۸۰ رندر**، ممیزی واقعی کنتراست **۹۸۰ عنصر**، تست واقعی `Tab`/`Shift+Tab` Focus Trap و **۲۹ سناریوی** E2E/امنیت/عملکرد | `all_executed_passed: true` |
-| `docs/BR_TEST_TRACEABILITY_MATRIX.md`, `docs/QA_REPORT.md`, `README.md` | تناقض عددی بین اسناد (۳ عرض / ۸ عرض / ۱۰ عرض) و نبود ماتریس ردیابی تست `BR-01..BR-34` | همگام‌سازی کامل تمام اسناد و ایجاد ماتریس ردیابی `BR-01..BR-34`، `SC-01..SC-11` و `R-01..R-04` | بررسی متقابل مستندات (`0` تناقض) |
+| `tests/run_qa_suite.py` | استفاده از `file://` fallback و پرچم‌های ناامن (`--disable-web-security`، `--allow-file-access-from-files`)؛ محاسبه `all_executed_passed: true` با وجود `NOT_RUN`؛ محدود بودن ممیزی کنتراست به ۵ صفحه | حذف کامل `file://` و پرچم‌های ناامن؛ الزام سرور HTTP واقعی (`127.0.0.1`) با Same-Origin Policy؛ تفکیک ۵ وضعیت (`PASS_E2E`, `PASS_CONTRACT`, `PASS_STATIC`, `FAIL`, `NOT_RUN`)؛ گزارش `PARTIAL` و کد خروج `2` با `--require-http`؛ گسترش ممیزی کنتراست به تمام ۱۹ صفحه × ۲ تم و ذخیره اسکرین‌شات در `tests/screenshots/` | ✅ `PASS_CONTRACT` / `PARTIAL` در کانتینر |
+| `scripts/validate_contract.mjs` | پوشش ناکافی فیلد به فیلد (طول رشته‌ها، بازه‌های عددی، ISO-8601، قیدهای یکتایی جزئی، کنترل مقدار منسوخ سطح اشتراک) | ارتقا به اعتبارسنجی کامل Field-Level و Entity-Level برای ۱۱ جدول JSON (`75` ردیف، `622` فیلد، `115` FK، `79` قید یکتایی)، `schema-manifest.json`، `seed-fallback.js` و ۱۹ صفحه HTML | ✅ `PASS_CONTRACT` (`0` خطا) |
+| `scripts/test_business_rules.mjs` | نبود تست خودکار واقعی برای قوانین `BR-06, BR-10, BR-12, BR-14, BR-16, BR-19, BR-20, BR-23, BR-24, BR-31, BR-32, BR-33, BR-34` | ایجاد سوئیت ۳۶ تستی روی کد واقعی `store.js`/`utils.js`/`auth.js` با سرور HTTP `127.0.0.1` و `fetch()` واقعی | ✅ `PASS_CONTRACT` (`36/36`) |
+| `assets/css/tokens.css`, `assets/css/components.css`, `index.html` | کنتراست زیر `4.5:1` در `--color-input-placeholder` روشن (`3.89:1`)، دکمه‌های گرادیان و نشان‌های هیرو | اصلاح دقیق مقادیر رنگ در `tokens.css` (`#596876` روشن و `#90ABC6` تاریک برای placeholder، `#FF8590` برای danger تاریک) و `components.css` با حفظ کامل پالت مصوب فاز اول | ✅ `PASS_STATIC` (اجرای زنده مرورگر: `NOT_RUN` در کانتینر) |
+| `docs/BR_TEST_TRACEABILITY_MATRIX.md` | تناقض Enum: درج اشتباه مقدار منسوخ سطح اشتراک به‌جای `view_feedback` | اصلاح کامل به `view_feedback` و افزودن گارد خودکار در `validate_contract.mjs` | ✅ `PASS_CONTRACT` (`0` مورد در کل پروژه) |
+| `README.md`, `docs/QA_REPORT.md`, `tests/README.md` | اختلاف اعداد سناریوهای تست (۲۸/۲۹) میان مستندات | استخراج یکپارچه تمام اعداد از `tests/last_qa_results.json` (`51` بررسی: `37` `PASS_CONTRACT`، `4` `PASS_STATIC`، `0` `PASS_E2E`، `0` `FAIL`، `10` `NOT_RUN`) | ✅ همگام‌سازی کامل |
 
 ---
 
-## ۲. خلاصه عددی نتایج آخرین اجرای واقعی (`tests/last_qa_results.json`)
-
-| بخش آزمون | تعداد بررسی | موفق (`PASS`) | ناموفق (`FAIL`) | اجرا نشده (`NOT RUN`) |
-|---|---:|---:|---:|---:|
-| قرارداد داده ۱۱ جدول JSON، `schema-manifest.json`، تطابق `seed-fallback.js` و لینک‌های ۱۹ صفحه | ۱۱۵ FK + ۱۹ صفحه | همه | ۰ | ۰ |
-| ماتریس رندر زنده واکنش‌گرایی (**۱۹ صفحه × ۱۰ عرض × ۲ تم**) | ۳۸۰ رندر | **۳۸۰** | ۰ | ۰ |
-| ممیزی واقعی کنتراست رنگی WCAG 2.2 AA (Dark & Light) | ۹۸۰ عنصر | **۹۸۰** | ۰ | ۰ |
-| تست‌های عملکردی، قوانین `BR`، امنیت، Focus Trap و عملکرد Canvas 2D | ۲۹ سناریو | **۲۹** | ۰ | ۰ |
-| سرو زنده ۱۱ فایل JSON از `http://127.0.0.1` (`urllib`) | ۱۱ فایل | **۱۱** | ۰ | ۰ |
-| تست Same-Origin `Fetch API` مرورگر روی `http://127.0.0.1` | ۱ سناریو | ۰ | ۰ | **۱** (`NOT_RUN_SANDBOX_POLICY`) |
-
----
-
-## ۳. شفافیت درباره مورد `NOT_RUN_SANDBOX_POLICY` و محدودیت‌های فاز دوم
-1. **سیاست شبکه کانتینر (`URLBlocklist`):** در محیط کانتینر ایزوله، مرورگر کرومیوم دسترسی به `http://127.0.0.1` را مسدود می‌کند؛ بنابراین تست Same-Origin مرورگر با عنوان دقیق `NOT_RUN_SANDBOX_POLICY` ثبت شده است. روی دستگاه شخصی دانشجو یا استاد، با اجرای `python3 tests/run_qa_suite.py` تمام تست‌ها به‌صورت خودکار از طریق سرور محلی `http://127.0.0.1` بدون `--disable-web-security` اجرا می‌شوند.
-2. **ماهیت گرافیک سه‌بعدی:** انیمیشن پس‌زمینه با **Canvas 2D** و پرسپکتیو ریاضی سه‌بعدی پیاده‌سازی شده است (نه WebGL) و برای کارایی بهینه هنگام خروج از کادر دید یا مخفی شدن تب متوقف می‌شود.
-3. **امنیت سمت کلاینت در فاز دوم:** `demo_client_only_v1$` و `localStorage` صرفاً جهت نمایش و جلوگیری از ذخیره رمز خام در دموی فرانت‌اند است و امنیت واقعی (هش `PBKDF2`/`Argon2`، نشست امن، `CSRF` و `RBAC` سرور) مربوط به فاز سوم (Django + PostgreSQL) خواهد بود.
+## ۲. محدودیت‌های شفاف فاز دوم (مربوط به فاز سوم)
+- عدم وجود Backend واقعی (Django)، پایگاه داده PostgreSQL، احراز هویت سمت سرور، نشست `HttpOnly`، حفاظت `CSRF` سمت سرور، `FileResponse` واقعی و تضمین امنیت فایل‌های خصوصی در مرورگر.
+- در محیط کانتینر ایزوله، به‌دلیل مسدود بودن `http://127.0.0.1` توسط `URLBlocklist` کرومیوم، پروژه در کانتینر در وضعیت **`PARTIAL`** قرار دارد و تکمیل ۱۰ تست `PASS_E2E` مستلزم اجرای `python3 tests/run_qa_suite.py --require-http` روی دستگاه شخصی دانشجو یا استاد است.

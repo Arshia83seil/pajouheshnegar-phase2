@@ -17,7 +17,7 @@
   --brand-navy: #17324D;
   --brand-navy-deep: #0F2337;
   --brand-blue: #2F6690;
-  --brand-blue-bright: #3B7CAD;
+  --brand-blue-bright: #2A628E;
   --brand-teal: #3A8D9D;
   --brand-teal-bright: #48A4B5;
 
@@ -84,7 +84,7 @@
   /* Input Surfaces */
   --color-input-bg: #FFFFFF;
   --color-input-border: #C5D1DC;
-  --color-input-placeholder: #738290;
+  --color-input-placeholder: #596876;
 
   /* Ambient Orbs (Light) */
   --ambient-orb-1: rgba(47, 102, 144, 0.14);
@@ -195,7 +195,7 @@
   --color-warning-bg: rgba(245, 184, 65, 0.16);
   --color-warning-border: rgba(245, 184, 65, 0.34);
 
-  --color-danger: #F26B78;
+  --color-danger: #FF8590;
   --color-danger-hover: #FF7F8B;
   --color-danger-bg: rgba(242, 107, 120, 0.16);
   --color-danger-border: rgba(242, 107, 120, 0.36);
@@ -212,7 +212,7 @@
 
   --color-input-bg: #0C1A2B;
   --color-input-border: rgba(145, 185, 222, 0.28);
-  --color-input-placeholder: #7E98B3;
+  --color-input-placeholder: #90ABC6;
 
   /* Ambient Orbs (Dark) */
   --ambient-orb-1: rgba(47, 102, 144, 0.28);
