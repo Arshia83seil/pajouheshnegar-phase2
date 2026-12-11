@@ -273,6 +273,21 @@
   box-shadow: 0 0 0 4px var(--color-focus-ring);
 }
 
+select.form-control option {
+  background-color: var(--color-bg-elevated, #102033);
+  color: var(--color-text-primary);
+}
+
+[data-theme="light"] select.form-control option {
+  background-color: #FFFFFF;
+  color: #17324D;
+}
+
+.form-control:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
 textarea.form-control {
   resize: vertical;
   min-height: 96px;

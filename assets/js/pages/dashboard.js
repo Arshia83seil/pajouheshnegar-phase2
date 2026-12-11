@@ -166,7 +166,7 @@ document.addEventListener('DOMContentLoaded', async () => {
           <div class="timeline-item">
             <span class="timeline-dot" aria-hidden="true"></span>
             <div style="display:flex;justify-content:space-between;gap:0.75rem;flex-wrap:wrap;align-items:center;">
-              <a href="${ev.href}" style="font-weight:700;color:var(--color-text-primary);">${PN_UTILS.escapeHtml(ev.text)}</a>
+              <a href="${PN_UTILS.escapeHtml(ev.href)}" style="font-weight:700;color:var(--color-text-primary);">${PN_UTILS.escapeHtml(ev.text)}</a>
               <span class="soft" style="font-size:0.76rem;">${PN_UTILS.formatDate(ev.ts)}</span>
             </div>
           </div>`
