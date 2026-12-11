@@ -3,12 +3,12 @@
 **پروژه:** سامانه مطالعه، خلاصه‌نویسی و ارزیابی مقالات علمی «پژوهش‌نگار» (`PajouheshNegar`) — فاز دوم  
 **دانشجو:** عرشیا سیل‌سپور (`402103203`)  
 **منبع الزام‌آور:** `Phase1_402103203_ArshiaSilsipour.pdf` و دستورالعمل رسمی فاز دوم  
-**خروجی آخرین اجرای تست:** `tests/last_qa_results.json` (وضعیت کلی در کانتینر: **`PASS`** — `52` بررسی کل: `37` `PASS_CONTRACT`، `5` `PASS_STATIC`، `0` `PASS_E2E`، `0` `FAIL`، `10` `NOT_RUN`؛ درصد تأییدشده واقعی: **`100.0%`**)
+**خروجی آخرین اجرای تست:** `tests/last_qa_results.json` (زمان اجرا: `2026-12-11` روی Chrome 158 ویندوز — وضعیت کلی: **`PASS`** — `52/52` (`100.0%`): `37` `PASS_CONTRACT`، `5` `PASS_STATIC`، `10` `PASS_E2E`، `0` `FAIL` و `0` `NOT_RUN`).
 
 > **توضیح وضعیت‌ها:**
 > - `PASS_CONTRACT`: اجرا و تأیید خودکار روی کد واقعی پروژه و ۱۱ جدول JSON از طریق `scripts/validate_contract.mjs` و `scripts/test_business_rules.mjs` (با سرور واقعی `http://127.0.0.1`).
 > - `PASS_STATIC`: تأیید خودکار ساختاری روی کدهای HTML/CSS/JS.
-> - `NOT_RUN`: تست زنده مرورگر روی `http://127.0.0.1` (مسدود توسط `URLBlocklist` کانتینر؛ آماده اجرا با `python3 tests/run_qa_suite.py --require-http` روی Chrome معمولی).
+> - `PASS_E2E`: تست زنده مرورگر Chrome 158 ویندوز روی `http://127.0.0.1` (`10/10 PASS_E2E`، `0 FAIL`، `0 NOT_RUN`).
 > - `PHASE3_BACKEND`: خارج از محدوده فرانت‌اند فاز دوم (مربوط به Django/PostgreSQL در فاز سوم).
 
 ---
@@ -60,4 +60,4 @@
 - **الزامات امنیتی (`SC-01` تا `SC-11`):**
   - `SC-01` (XSS)، `SC-02` (URL `javascript:`)، `SC-03` (نبود رمز خام در `localStorage`) و `SC-04` (گاردهای مسیر کلاینت): **`PASS_CONTRACT`**.
   - `SC-05` تا `SC-11` (هش سرور `PBKDF2`/`Argon2`، نشست `HttpOnly`، `CSRF` سمت سرور، Rate Limit، `FileResponse` واقعی و `PRIVATE_MEDIA_ROOT`): **`PHASE3_BACKEND`** (خارج از محدوده فاز ۲ فرانت‌اند).
-- **گزارش‌های `R-01` تا `R-04`:** تمام ۴ گزارش در `store.js` و `admin-panel/reports.html` پیاده‌سازی و محاسبات آن‌ها با **`PASS_CONTRACT`** تأیید شده است (رندر زنده مرورگر در کانتینر: `NOT_RUN`).
+- **گزارش‌های `R-01` تا `R-04`:** تمام ۴ گزارش در `store.js` و `admin-panel/reports.html` پیاده‌سازی و محاسبات آن‌ها با **`PASS_CONTRACT`** تأیید شده است (رندر زنده مرورگر روی Chrome 158 ویندوز: `PASS_E2E`).
