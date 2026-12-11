@@ -37,3 +37,8 @@ node scripts/test_business_rules.mjs
 
 ## ۳. خروجی تست
 نتیجه کامل آخرین اجرا در `tests/last_qa_results.json` ثبت می‌شود.
+
+## اجرای یک‌کلیکی روی ویندوز (Windows)
+برای اجرای خودکار نصب وابستگی‌ها، تست‌های قرارداد/قوانین و مجموعه کامل آزمون مرورگر Chrome (و تولید ۲۴ اسکرین‌شات در `tests/screenshots/`):
+- **CMD / دابل‌کلیک:** `tests\run_windows_qa.bat`
+- **PowerShell:** `.\tests\run_windows_qa.ps1`
