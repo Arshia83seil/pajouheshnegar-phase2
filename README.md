@@ -61,7 +61,7 @@ python -m http.server 8000
 - وضعیت فعلی `git remote -v`: **بدون Remote تنظیم‌شده** (`GITHUB_REPOSITORY_URL_REQUIRED`).
 - برای اتصال دستی به مخزن GitHub خودتان:
 ```bash
-git remote add origin https://github.com/<USERNAME>/<REPO_NAME>.git
+git remote add origin https://github.com/Arshia83seil/pajouheshnegar-phase2.git
 git push -u origin main
 ```
 

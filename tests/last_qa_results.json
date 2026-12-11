@@ -1,5 +1,5 @@
 {
-  "timestamp_utc": "2026-12-11T15:55:29.907621+00:00",
+  "timestamp_utc": "2026-12-11T17:23:52.969395+00:00",
   "policy": {
     "file_protocol_fallback_allowed": false,
     "disable_web_security_allowed": false,
@@ -8,7 +8,7 @@
     "hardcoded_pass_e2e_allowed": false
   },
   "environment": {
-    "http_server_url": "http://127.0.0.1:54814",
+    "http_server_url": "http://127.0.0.1:57260",
     "selenium_available": true,
     "urllib_all_11_json_http_200": true,
     "urllib_per_table": {
@@ -261,7 +261,7 @@
     "browser_wcag_contrast_all_19_pages_dark_light": {
       "status": "PASS_E2E",
       "pages_audited": 38,
-      "elements_checked": 2108,
+      "elements_checked": 2147,
       "failure_count": 0,
       "not_verified_count": 0,
       "failures": [],

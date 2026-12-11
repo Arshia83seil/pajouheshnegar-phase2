@@ -189,6 +189,9 @@ window.PN_STORE = (() => {
       if (a.category_id !== null && a.category_id !== undefined && !catIds.has(Number(a.category_id))) {
         errors.push(`کلید خارجی category_id=${a.category_id} در مقاله ${a.id} نامعتبر است.`);
       }
+      if (a.source_url && !PN_UTILS.isValidHttpUrl(a.source_url)) {
+        errors.push(`نشانی منبع نامعتبر در مقاله ${a.id} (تنها http/https مجاز است).`);
+      }
     });
     candidate.reading_records.forEach((r) => {
       if (!r) return;
@@ -256,6 +259,10 @@ window.PN_STORE = (() => {
       if (a.category_id !== null && a.category_id !== undefined && !catIds.has(Number(a.category_id))) {
         a.category_id = null;
         actions.push(`دسته‌بندی نامعتبر مقاله ${a.id} به null اصلاح شد.`);
+      }
+      if (a.source_url && !PN_UTILS.isValidHttpUrl(a.source_url)) {
+        a.source_url = null;
+        actions.push(`نشانی منبع غیرمجاز مقاله ${a.id} برای جلوگیری از XSS پاک‌سازی شد.`);
       }
     });
     const artIds = new Set(repaired.articles.map((a) => Number(a.id)));
