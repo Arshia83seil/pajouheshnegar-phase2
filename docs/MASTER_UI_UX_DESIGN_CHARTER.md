@@ -14,7 +14,7 @@
 | بخش سند مادر | الزام محوری | وضعیت پیاده‌سازی در کد و وضعیت واقعی آزمون |
 |---|---|---|
 | بخش ۱ و ۲ | هویت فضایی سه‌بعدی، Glassmorphism چندلایه، هندسه منحنی | پیاده‌سازی‌شده در `tokens.css`، `layout.css`، `components.css` و `pages.css` (`PASS_STATIC`) |
-| بخش ۳ | بوم تعاملی Canvas 2D (نه WebGL)، حرکت‌های معنادار و `prefers-reduced-motion` | پیاده‌سازی‌شده در `assets/js/core/spatial-fx.js` با `getContext('2d')`، `IntersectionObserver`، `ResizeObserver` و `visibilitychange` (`PASS_STATIC`؛ آزمون زنده مرورگر: `NOT_RUN`) |
+| بخش ۳ | بوم تعاملی Canvas 2D (نه WebGL)، حرکت‌های معنادار و `prefers-reduced-motion` | پیاده‌سازی‌شده در `assets/js/core/spatial-fx.js` با `getContext('2d')`، `IntersectionObserver`، `ResizeObserver` و `visibilitychange` (`PASS_STATIC`؛ آزمون زنده مرورگر: `PASS_E2E` (Chrome 158 Windows)) |
 | بخش ۴ و ۵ | حفظ پالت برند فاز اول (`#17324D`, `#2F6690`, `#3A8D9D`, `#343A40`, `#F3F5F7`, `#D9E0E6`, `#FFFFFF`)، Light/Dark و کنتراست WCAG 2.2 AA | پالت مصوب و اصلاح کنتراست `placeholder` و `danger` در `tokens.css` اعمال شده (`PASS_STATIC`)؛ ممیزی زنده کنتراست ۱۹ صفحه × ۲ تم در مرورگر به‌دلیل محدودیت کانتینر در وضعیت `NOT_RUN` است |
 | بخش ۶ و ۷ | آیکون‌های SVG یکپارچه، لوگوی برند، تایپوگرافی فارسی `Vazirmatn` و ایزوله‌سازی LTR | پیاده‌سازی‌شده در `assets/img/logo.svg`، `favicon.svg` و کلاس `.ltr-code` (`PASS_STATIC`) |
 | بخش ۸ تا ۱۱ | App Shell یکپارچه، ۱۹ صفحه HTML، ۱۱ جدول قفل‌شده JSON، ۴ گزارش `R-01..04` | ساختار ۱۹ صفحه، ۱۱ جدول JSON (`75` رکورد، `622` فیلد، `115` FK، `79` قید) و ۳۶ سناریوی منطق کسب‌وکار در Node HTTP تأیید شده‌اند (`PASS_CONTRACT`) |

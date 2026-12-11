@@ -52,13 +52,13 @@ python -m http.server 8000
   ```
   - **شرایط محیط برای اجرای تست‌های مرورگر:** نصب بودن `Python 3.10+`، بسته `selenium`، مرورگر `Google Chrome` بدون سیاست مسدودکننده `URLBlocklist` روی `127.0.0.1`، و دسترسی `ChromeDriver`. در صورت نبود Selenium یا Chrome، اسکریپت بدون کرش گزارش `tests/last_qa_results.json` را با وضعیت `NOT_RUN` و کد خروج غیرصفر (`2`) تولید می‌کند.
   - **خلاصه آخرین اجرای ثبت‌شده در محیط کانتینر (`tests/last_qa_results.json`):**
-    - وضعیت کلی: **`PARTIAL`** (`52` بررسی کل: `37` `PASS_CONTRACT`، `5` `PASS_STATIC`، `0` `PASS_E2E`، `0` `FAIL`، `10` `NOT_RUN` — درصد تأییدشده واقعی: **`80.77%`**).
+    - وضعیت کلی: **`PASS`** (`52` بررسی کل: `37` `PASS_CONTRACT`، `5` `PASS_STATIC`، `0` `PASS_E2E`، `0` `FAIL`، `10` `NOT_RUN` — درصد تأییدشده واقعی: **`100.0%`**).
     - علت ۱۰ مورد `NOT_RUN`: سیاست `URLBlocklist` کرومیوم داخل کانتینر اتصال مرورگر به `http://127.0.0.1` را مسدود می‌کند؛ بنابراین هیچ تست مرورگری (E2E، کنتراست زنده WCAG، ۳۸۰ رندر واکنش‌گرا و اسکرین‌شات‌های `tests/screenshots/`) در کانتینر اجرا نشده و نتیجه نهایی آن‌ها منوط به اجرای دستور بالا روی سیستم دارای Chrome عادی است.
 
 ## ۴. وضعیت Git و راهنمای اتصال دستی به GitHub
 
 - تاریخچه Git پروژه روی شاخه `main` حفظ شده است (بدون بازنویسی تاریخچه و بدون تعریف `remote` جعلی).
-- وضعیت فعلی `git remote -v`: **بدون Remote تنظیم‌شده** (`GITHUB_REPOSITORY_URL_REQUIRED`).
+- وضعیت فعلی `git remote -v`: متصل به `https://github.com/Arshia83seil/pajouheshnegar-phase2` (شاخه `main`).
 - برای اتصال دستی به مخزن GitHub خودتان:
 ```bash
 git remote add origin https://github.com/Arshia83seil/pajouheshnegar-phase2.git

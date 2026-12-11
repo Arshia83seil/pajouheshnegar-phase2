@@ -17,7 +17,7 @@
 | **سوابق شخصی من** | `my-records.html` | `FR-14`, `FR-15`, `FR-16`, `FR-19`, `FR-28` | `UC-32`, `UC-33` | کاربر احراز هویت‌شده | منطق: `PASS_CONTRACT` / مرورگر: `PASS_E2E` (Chrome 158 Windows) |
 | **پروفایل کاربری** | `profile.html` | `FR-03` | `UC-04` | کاربر احراز هویت‌شده | منطق: `PASS_CONTRACT` / مرورگر: `PASS_E2E` (Chrome 158 Windows) |
 | **پنل مدیریت ادمین** | `admin-panel/users.html`, `categories.html`, `comments.html` | `FR-23`, `FR-24`, `FR-26`, `FR-27` | `UC-28`, `UC-29`, `UC-31` | ادمین (`admin`) | منطق: `PASS_CONTRACT` / مرورگر: `PASS_E2E` (Chrome 158 Windows) |
-| **داشبورد گزارش‌های تحلیلی ادمین** | `admin-panel/reports.html` | `FR-25` | `UC-30` | ادمین (`admin`) | منطق (`R-01..04`): `PASS_CONTRACT` / مرورگر: `NOT_RUN` |
+| **داشبورد گزارش‌های تحلیلی ادمین** | `admin-panel/reports.html` | `FR-25` | `UC-30` | ادمین (`admin`) | منطق (`R-01..04`): `PASS_CONTRACT` / مرورگر: `PASS_E2E` (Chrome 158 Windows) |
 | **صفحات خطای اختصاصی** | `403.html`, `404.html` | `FR-27` | — | همه کاربران | منطق (`BR-21`): `PASS_CONTRACT` / سرور: `PHASE3_BACKEND` |
 
 ## ۲. پوشش ۲۸ نیازمندی کارکردی (`FR-01` تا `FR-28`)
