@@ -1,5 +1,5 @@
 {
-  "timestamp_utc": "2026-12-11T12:10:05.230986+00:00",
+  "timestamp_utc": "2026-12-11T12:14:36.219733+00:00",
   "policy": {
     "file_protocol_fallback_allowed": false,
     "disable_web_security_allowed": false,
@@ -8,7 +8,7 @@
     "hardcoded_pass_e2e_allowed": false
   },
   "environment": {
-    "http_server_url": "http://127.0.0.1:41831",
+    "http_server_url": "http://127.0.0.1:42775",
     "selenium_available": true,
     "urllib_all_11_json_http_200": true,
     "urllib_per_table": {

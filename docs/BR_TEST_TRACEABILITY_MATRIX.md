@@ -3,7 +3,7 @@
 **پروژه:** سامانه مطالعه، خلاصه‌نویسی و ارزیابی مقالات علمی «پژوهش‌نگار» (`PajouheshNegar`) — فاز دوم  
 **دانشجو:** عرشیا سیل‌سپور (`402103203`)  
 **منبع الزام‌آور:** `Phase1_402103203_ArshiaSilsipour.pdf` و دستورالعمل رسمی فاز دوم  
-**خروجی آخرین اجرای تست:** `tests/last_qa_results.json` (وضعیت کلی در کانتینر: **`PARTIAL`** — `37` `PASS_CONTRACT`، `4` `PASS_STATIC`، `0` `PASS_E2E`، `0` `FAIL`، `10` `NOT_RUN`)
+**خروجی آخرین اجرای تست:** `tests/last_qa_results.json` (وضعیت کلی در کانتینر: **`PARTIAL`** — `52` بررسی کل: `37` `PASS_CONTRACT`، `5` `PASS_STATIC`، `0` `PASS_E2E`، `0` `FAIL`، `10` `NOT_RUN`؛ درصد تأییدشده واقعی: **`80.77%`**)
 
 > **توضیح وضعیت‌ها:**
 > - `PASS_CONTRACT`: اجرا و تأیید خودکار روی کد واقعی پروژه و ۱۱ جدول JSON از طریق `scripts/validate_contract.mjs` و `scripts/test_business_rules.mjs` (با سرور واقعی `http://127.0.0.1`).
