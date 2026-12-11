@@ -1,13 +1,15 @@
 {
-  "timestamp_utc": "2026-12-11T10:53:44.067409+00:00",
+  "timestamp_utc": "2026-12-11T11:45:46.809552+00:00",
   "policy": {
     "file_protocol_fallback_allowed": false,
     "disable_web_security_allowed": false,
     "allow_file_access_from_files_allowed": false,
-    "same_origin_policy_required": true
+    "same_origin_policy_required": true,
+    "hardcoded_pass_e2e_allowed": false
   },
   "environment": {
-    "http_server_url": "http://127.0.0.1:34297",
+    "http_server_url": "http://127.0.0.1:39899",
+    "selenium_available": true,
     "urllib_all_11_json_http_200": true,
     "urllib_per_table": {
       "users": true,
@@ -27,11 +29,12 @@
   },
   "summary": {
     "overall_status": "PARTIAL",
-    "total_checks": 51,
-    "passed_total": 41,
+    "total_checks": 52,
+    "passed_total": 42,
+    "verified_completion_percent": 80.77,
     "pass_e2e": 0,
     "pass_contract": 37,
-    "pass_static": 4,
+    "pass_static": 5,
     "fail": 0,
     "not_run": 10
   },
@@ -214,6 +217,11 @@
     }
   },
   "static_checks": {
+    "static_js_syntax_check_all_files": {
+      "status": "PASS_STATIC",
+      "files_checked": 25,
+      "failures": []
+    },
     "static_locked_phase1_palette_present": {
       "status": "PASS_STATIC",
       "details": "checked 7 locked Phase 1 hex tokens"
@@ -224,7 +232,7 @@
     },
     "static_spatial_fx_perf_and_reduced_motion_guards": {
       "status": "PASS_STATIC",
-      "details": "IntersectionObserver=True, ResizeObserver=True, prefers-reduced-motion=True, visibilitychange=True"
+      "details": "IntersectionObserver=True, ResizeObserver=True, prefers-reduced-motion=True, visibilitychange=True, canvas2d_only=True"
     },
     "static_modal_wcag_focus_trap_implementation": {
       "status": "PASS_STATIC",

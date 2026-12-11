@@ -4,7 +4,7 @@
 - **شماره دانشجویی:** `402103203`
 - **درس:** طراحی وب — پروژه پایانی (فاز دوم)
 - **فناوری‌های قفل‌شده فرانت‌اند:** `HTML5`, `CSS3` (راست‌به‌چپ فارسی + واکنش‌گرا در ۱۰ عرض صفحه + تم تاریک/روشن منطبق با پالت مصوب فاز اول), `Vanilla JavaScript (ES6+)`, `Fetch API`, `Flexbox` و `CSS Grid` (بدون React، Vue، Angular، Bootstrap یا Next.js)
-- **گرافیک و حرکت:** بوم تعاملی **Canvas 2D با پرسپکتیو سه‌بعدی** (نه WebGL) مجهز به توقف خودکار خارج از دید (`IntersectionObserver`)، `visibilitychange`، `ResizeObserver` و احترام کامل به `prefers-reduced-motion`.
+- **گرافیک و حرکت:** بوم تعاملی **Canvas 2D با پرسپکتیو سه‌بعدی** (نه WebGL) مجهز به `IntersectionObserver`، `visibilitychange`، `ResizeObserver` و پشتیبانی از `prefers-reduced-motion`.
 
 ## ۱. نحوه اجرا روی سیستم شخصی (ویندوز و VS Code)
 
@@ -12,7 +12,7 @@
 1. فایل فشرده پروژه را استخراج کنید و پوشه `pajouheshnegar-phase2` را در **VS Code** باز کنید.
 2. افزونه **Live Server** (از Ritwick Dey) را نصب کنید.
 3. روی فایل `index.html` کلیک راست کرده و گزینه **Open with Live Server** را بزنید.
-4. مرورگر روی آدرس `http://127.0.0.1:5500/index.html` باز می‌شود و تمام ۱۱ جدول `data/*.json` با `Fetch API` واقعی (`PN_STORE.getDataSource() === 'fetch_json'`) بارگذاری می‌شوند.
+4. مرورگر روی آدرس `http://127.0.0.1:5500/index.html` باز می‌شود و ۱۱ جدول `data/*.json` از طریق `Fetch API` بارگذاری می‌شوند.
 
 ### روش دوم: با سرور داخلی Python
 ```bash
@@ -36,7 +36,7 @@ python -m http.server 8000
 
 ## ۳. اجرای تست‌های خودکار و اعتبارسنجی قرارداد داده
 
-تمام اعداد زیر مستقیماً از آخرین خروجی `tests/last_qa_results.json` استخراج شده‌اند:
+تمام اعداد زیر مستقیماً از آخرین اجرای واقعی ثبت‌شده در `tests/last_qa_results.json` استخراج شده‌اند:
 - **اعتبارسنجی Field-Level و Entity-Level قرارداد ۱۱ جدول JSON و ۱۹ صفحه HTML:**
   ```bash
   node scripts/validate_contract.mjs
@@ -50,17 +50,20 @@ python -m http.server 8000
   pip install -r tests/requirements.txt
   python3 tests/run_qa_suite.py --require-http
   ```
-- **خلاصه آخرین اجرای ثبت‌شده در محیط کانتینر (`tests/last_qa_results.json`):**
-  - وضعیت کلی: **`PARTIAL`** (`51` بررسی: `37` `PASS_CONTRACT`، `4` `PASS_STATIC`، `0` `PASS_E2E`، `0` `FAIL`، `10` `NOT_RUN`).
-  - علت ۱۰ مورد `NOT_RUN`: سیاست امنیتی `URLBlocklist` مرورگر کرومیوم داخل کانتینر دسترسی مرورگر به `http://127.0.0.1` را مسدود می‌کند؛ بنابراین مطابق اصل صداقت مهندسی، تست‌های مرورگر متوقف و `NOT_RUN` ثبت شده‌اند. روی سیستم شخصی دانشجو یا استاد (Chrome عادی)، دستور `--require-http` تمام ۵۱ بررسی را به `PASS` کامل می‌رساند.
+  - **شرایط محیط برای اجرای تست‌های مرورگر:** نصب بودن `Python 3.10+`، بسته `selenium`، مرورگر `Google Chrome` بدون سیاست مسدودکننده `URLBlocklist` روی `127.0.0.1`، و دسترسی `ChromeDriver`. در صورت نبود Selenium یا Chrome، اسکریپت بدون کرش گزارش `tests/last_qa_results.json` را با وضعیت `NOT_RUN` و کد خروج غیرصفر (`2`) تولید می‌کند.
+  - **خلاصه آخرین اجرای ثبت‌شده در محیط کانتینر (`tests/last_qa_results.json`):**
+    - وضعیت کلی: **`PARTIAL`** (`52` بررسی کل: `37` `PASS_CONTRACT`، `5` `PASS_STATIC`، `0` `PASS_E2E`، `0` `FAIL`، `10` `NOT_RUN` — درصد تأییدشده واقعی: **`80.77%`**).
+    - علت ۱۰ مورد `NOT_RUN`: سیاست `URLBlocklist` کرومیوم داخل کانتینر اتصال مرورگر به `http://127.0.0.1` را مسدود می‌کند؛ بنابراین هیچ تست مرورگری (E2E، کنتراست زنده WCAG، ۳۸۰ رندر واکنش‌گرا و اسکرین‌شات‌های `tests/screenshots/`) در کانتینر اجرا نشده و نتیجه نهایی آن‌ها منوط به اجرای دستور بالا روی سیستم دارای Chrome عادی است.
 
-## ۴. راهنمای ارسال (Push) مخزن به GitHub
+## ۴. وضعیت Git و راهنمای اتصال دستی به GitHub
 
-تاریخچه Git پروژه به‌صورت کامل حفظ شده است (بدون ایجاد `remote` ساختگی و بدون `push` خودکار). برای ارسال دستی به مخزن GitHub خودتان:
+- تاریخچه Git پروژه روی شاخه `main` حفظ شده است (بدون بازنویسی تاریخچه و بدون تعریف `remote` جعلی).
+- وضعیت فعلی `git remote -v`: **بدون Remote تنظیم‌شده** (`GITHUB_REPOSITORY_URL_REQUIRED`).
+- برای اتصال دستی به مخزن GitHub خودتان:
 ```bash
 git remote add origin https://github.com/<USERNAME>/<REPO_NAME>.git
 git push -u origin main
 ```
 
-## ۵. شفافیت محدودیت‌های فاز دوم (Client-Side Only)
-در فاز دوم، Backend واقعی، پایگاه داده PostgreSQL، احراز هویت سمت سرور، نشست `HttpOnly`، حفاظت `CSRF` سمت سرور، `FileResponse` واقعی و تضمین امنیت فایل‌های خصوصی در محیط مرورگر وجود ندارد؛ این موارد مطابق دستورالعمل رسمی مربوط به فاز سوم (Django + PostgreSQL) هستند.
+## ۵. شفافیت محدودیت‌های فاز دوم (`PHASE3_BACKEND`)
+موارد زیر خارج از محدوده فاز دوم بوده و با برچسب `PHASE3_BACKEND` به فاز سوم (Django + PostgreSQL) منتقل شده‌اند: Backend واقعی، پایگاه داده PostgreSQL، احراز هویت سمت سرور، نشست `HttpOnly`، حفاظت `CSRF` سمت سرور، قفل ردیفی پایگاه داده، `FileResponse` واقعی و `PRIVATE_MEDIA_ROOT`.

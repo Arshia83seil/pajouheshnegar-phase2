@@ -1,52 +1,40 @@
-# گزارش تضمین کیفیت و راستی‌آزمایی واقعی (QA Report — Phase 2 Final)
+# گزارش رسمی کنترل کیفیت (QA_REPORT.md) — پژوهش‌نگار فاز دوم
 
-**پروژه:** سامانه مطالعه، خلاصه‌نویسی و ارزیابی مقالات علمی «پژوهش‌نگار» (PajouheshNegar)  
-**دانشجو:** عرشیا سیل‌سپور (`402103203`)  
-**اسکریپت‌های آزمون:** `tests/run_qa_suite.py --require-http`، `scripts/validate_contract.mjs`، `scripts/test_business_rules.mjs`  
-**خروجی خام آخرین اجرا:** `tests/last_qa_results.json`
-
-> **اصل صداقت مهندسی:** هیچ تستی بدون اجرای واقعی `PASS` اعلام نشده است. هر بررسی یکی از ۵ وضعیت `PASS_E2E`، `PASS_CONTRACT`، `PASS_STATIC`، `FAIL` یا `NOT_RUN` را دارد و موارد `NOT_RUN` هرگز در مجموع موفق محاسبه نمی‌شوند.
+**تاریخ آخرین اجرای واقعی:** استخراج‌شده مستقیم از `tests/last_qa_results.json`  
+**وضعیت کلی (Overall Status):** **`PARTIAL`** (`80.77%` تأییدشده واقعی: `42` از `52` بررسی)  
+**سیاست سخت‌گیرانه QA:** بدون `file://`، بدون `--disable-web-security`، بدون `--allow-file-access-from-files`، بدون هیچ `PASS_E2E` ساختگی و با فعال بودن کامل Same-Origin Policy روی `http://127.0.0.1`.
 
 ---
 
-## ۱. خلاصه عددی آخرین اجرای ثبت‌شده (`tests/last_qa_results.json`)
+## ۱. جدول تفکیک وضعیت ۵۲ بررسی (`tests/last_qa_results.json`)
 
-| شاخص | مقدار واقعی |
-|---|---:|
-| وضعیت کلی مجموعه (`overall_status`) | **`PARTIAL`** (کد خروج `--require-http`: `2`) |
-| مجموع کل بررسی‌ها (`total_checks`) | **۵۱** |
-| موفق (`PASS_CONTRACT`) — قرارداد ۱۱ جدول JSON + ۳۶ تست منطق/Fetch در Node.js | **۳۷** |
-| موفق (`PASS_STATIC`) — پالت فاز ۱، نبود فریم‌ورک غیرمجاز، محافظ‌های عملکرد و Modal A11y | **۴** |
-| موفق (`PASS_E2E`) — تست‌های زنده مرورگر روی `http://127.0.0.1` | **۰** |
-| ناموفق (`FAIL`) | **۰** |
-| اجرا نشده (`NOT_RUN`) — ۱۰ گروه تست مرورگر (مسدود توسط `URLBlocklist` کانتینر) | **۱۰** |
+| وضعیت رسمی | تعداد | شرح دقیق |
+|---|---:|---|
+| **`PASS_CONTRACT`** | **37** | ۱ دروازه اعتبارسنجی Field-Level و Entity-Level یازده جدول JSON (`75` رکورد، `622` فیلد، `115` FK، `79` قید یکتایی و ۱۹ صفحه HTML) + **۳۶ سناریوی واقعی** قوانین `BR-01..BR-34`، گزارش‌های `R-01..R-04` و بارگذاری واقعی ۱۱ فایل JSON با `HTTP 200` (`fetch_json`) در Node.js |
+| **`PASS_STATIC`** | **5** | بررسی نحو (Syntax Check) تمام ۲۵ فایل JS/MJS (`0` خطا)، وجود ۷ رنگ قفل‌شده فاز اول، نبود فریم‌ورک غیرمجاز در ۱۹ صفحه HTML، استفاده صرف از Canvas 2D همراه با `IntersectionObserver`/`ResizeObserver`/`prefers-reduced-motion`، و پیاده‌سازی Focus Trap و ARIA مودال در `ui.js` |
+| **`PASS_E2E`** | **0** | در محیط کانتینر به‌دلیل مسدود بودن دسترسی مرورگر به `http://127.0.0.1` اجرا نشده است |
+| **`FAIL`** | **0** | هیچ خطای اجرایی یا قراردادی در بررسی‌های اجراشده مشاهده نشد |
+| **`NOT_RUN`** | **10** | ۱۰ گروه آزمون زنده مرورگر Chrome (`browser_http_fetch`, `browser_wcag_contrast`, `browser_responsive_380`, `browser_a11y_18_checks`, ۵ سناریوی واقعی E2E UI و `browser_perf_canvas_2d`) |
 
 ---
 
-## ۲. جزئیات موارد تأییدشده (`PASS_CONTRACT` و `PASS_STATIC`)
+## ۲. جزئیات ۱۰ گروه آزمون مرورگر (`NOT_RUN` در کانتینر)
 
-1. **اعتبارسنجی Field-Level و Entity-Level قرارداد داده (`scripts/validate_contract.mjs`):**
-   - `11` جدول JSON، `75` ردیف، `622` بررسی فیلد (نام دقیق ستون‌ها، نوع داده، Nullable، سقف طول رشته، بازه عددی، تاریخ ISO-8601، Enumهای دقیق از جمله `view_only` / `view_feedback`).
-   - `115` بررسی کلید خارجی (FK) و `79` بررسی قید یکتایی و یکتایی جزئی (`BR-01`, `BR-08`, `BR-16`, `BR-22`, `BR-27`, `BR-30`).
-   - تطابق ۱۰۰٪ `assets/js/core/seed-fallback.js` و `data/schema-manifest.json` با `data/*.json`.
-   - سلامت لینک‌ها، `#main-content`، Skip Link و نبود مقدار منسوخ قبلی سطح اشتراک (به‌جز `view_only` و `view_feedback`) در کل کد و مستندات (`0` خطا).
-2. **اجرای واقعی ۳۶ سناریوی قوانین کسب‌وکار و HTTP Fetch در Node.js (`scripts/test_business_rules.mjs`):**
-   - بارگذاری هر ۱۱ فایل `data/*.json` از سرور واقعی `http://127.0.0.1` با وضعیت `HTTP 200` و تأیید `PN_STORE.getDataSource() === 'fetch_json'` بدون Fallback.
-   - اجرای واقعی `BR-01` تا `BR-34` (شامل `BR-06` نرمال‌سازی، `BR-09` PDF، `BR-10` مالکیت، `BR-12` حذف آبشاری، `BR-14` دسته‌بندی غیرفعال، `BR-16` اشتراک تکراری، `BR-18` `view_feedback`، `BR-19` خروج گیرنده، `BR-20` حریم خصوصی یادداشت، `BR-23` صفحه‌بندی، `BR-24` وضعیت ثبت‌نشده، `BR-31` امتیازهای ۱ تا ۵، `BR-32` حفظ سوابق، `BR-33` حریم خصوصی ادمین، `BR-34` صف فایل یتیم).
-   - محاسبه دقیق گزارش‌های `R-01` تا `R-04`، محافظ `escapeHtml`/`isValidHttpUrl` و بازیابی خرابی جزئی و بحرانی `localStorage`.
-3. **کنترل‌های ایستا (`PASS_STATIC` — ۴/۴):**
-   - وجود کامل ۷ رنگ مصوب فاز ۱ (`#17324D`, `#2F6690`, `#3A8D9D`, `#343A40`, `#F3F5F7`, `#D9E0E6`, `#FFFFFF`) و اصلاح کنتراست placeholder، hover و رنگ خطا در `tokens.css`.
-   - نبود React، Vue، Angular، Bootstrap و Next.js در هر ۱۹ صفحه HTML.
-   - وجود `IntersectionObserver`، `ResizeObserver`، `visibilitychange` و `prefers-reduced-motion` در `spatial-fx.js` (بوم **Canvas 2D perspective**، نه WebGL).
-   - پیاده‌سازی کامل `Tab`/`Shift+Tab` Focus Trap، `Escape`، `inert` و `aria-labelledby` در `ui.js`.
+تمام ۱۰ گروه زیر به‌صورت کامل و بدون هیچ مقدار ساختگی در `tests/run_qa_suite.py` پیاده‌سازی شده‌اند، اما در کانتینر به‌دلیل `container_chromium_urlblocklist_blocks_localhost` با وضعیت **`NOT_RUN`** ثبت شده‌اند:
+1. `browser_http_fetch_all_11_tables` — تأیید `fetch_json`، دریافت HTTP 200 هر ۱۱ فایل و `0` خطای شدید کنسول در مرورگر.
+2. `browser_wcag_contrast_all_19_pages_dark_light` — ممیزی کنتراست ۱۹ صفحه × ۲ تم شامل Gradient، RGBA، Opacity والد، `::placeholder`، SVG text و برچسب‌گذاری `NOT_VERIFIED` برای پس‌زمینه‌های دارای `url(...)`.
+3. `browser_responsive_380_renders_and_layout` — ممیزی ۱۹ صفحه × ۱۰ عرض (`1920..360`) × ۲ تم همراه با ذخیره ۲۴ اسکرین‌شات واقعی در `tests/screenshots/` (در حال حاضر پوشه خالی است تا روی Chrome عادی اجرا شود).
+4. `browser_a11y_keyboard_focus_trap_escape_restore_landmarks_reduced_motion` — آزمون مستقل ۱۸ معیار دسترس‌پذیری شامل Tab/Shift+Tab، Focus Visible، Focus Trap روی چند مودال، Escape، بازگشت فوکوس، ARIA، Landmarks، Heading Hierarchy، Skip Link، فرم‌ها، آیکون‌ها، منوهای بازشونده، منوی موبایل و شبیه‌سازی CDP برای `prefers-reduced-motion`.
+5. `browser_e2e_auth_login_register_inactive` — تعامل واقعی UI فرم ورود/ثبت‌نام و مسدودسازی کاربر غیرفعال `mahdi_r`.
+6. `browser_e2e_articles_create_duplicate_pdf_auto_queued` — تعامل واقعی UI فرم ثبت مقاله، تشخیص DOI تکراری و ایجاد خودکار `queued`.
+7. `browser_e2e_detail_summary_notes_comments_ratings_xss_url` — تعامل واقعی UI خلاصه، یادداشت، دیدگاه، ارزیابی چهارمعیاره و خنثی‌سازی XSS و `javascript:`.
+8. `browser_e2e_rbac_403_privacy_404_revoked_my_records` — آزمون واقعی گاردهای `403`، `404` (`BR-21` و `BR-33`) و حفظ `my-records.html`.
+9. `browser_e2e_admin_users_categories_reports_r01_r04` — تعامل واقعی پنل ادمین، `PROTECT` دسته‌بندی (`BR-13`) و رندر گزارش‌های `R-01..R-04` بدون نشت یادداشت خصوصی.
+10. `browser_perf_canvas_2d_offscreen_pause_and_resize_observer` — بررسی وضعیت زنده `PN_SPATIAL.getPerfState()`.
 
----
-
-## ۳. وضعیت صادقانه ۱۰ گروه تست مرورگر (`NOT_RUN`)
-تمام `file://` fallbackها و پرچم‌های ناامن (`--disable-web-security` و `--allow-file-access-from-files`) به‌طور کامل از `tests/run_qa_suite.py` حذف شدند. به دلیل سیاست امنیتی `URLBlocklist` مرورگر کرومیوم داخل کانتینر (مسدودسازی `http://127.0.0.1`)، ۱۰ گروه تست مرورگر شامل:
-- دریافت زنده ۱۱ فایل JSON با `Fetch API` درون مرورگر
-- ممیزی کنتراست WCAG 2.2 AA روی تمام ۱۹ صفحه × ۲ تم
-- ماتریس واکنش‌گرایی ۱۹ صفحه × ۱۰ عرض × ۲ تم (۳۸۰ رندر + ذخیره اسکرین‌شات در `tests/screenshots/`)
-- تست زنده صفحه‌کلید (`Tab`/`Shift+Tab`/Focus Trap/`Escape`/بازگشت فوکوس) و ۶ سناریوی E2E مرورگر
-
-در محیط کانتینر متوقف شده و **`NOT_RUN`** ثبت شده‌اند. با اجرای `python3 tests/run_qa_suite.py --require-http` روی سیستم دانشجو/استاد (Chrome بدون `URLBlocklist`)، تمام ۱۰ گروه به‌صورت خودکار روی `http://127.0.0.1` اجرا و به `PASS_E2E` تبدیل می‌شوند.
+## ۳. فرمان اجرای کامل روی سیستم شخصی
+```bash
+pip install -r tests/requirements.txt
+python3 tests/run_qa_suite.py --require-http
+```
+در محیط‌های بدون Selenium یا Chrome نیز اسکریپت بدون کرش اجرا شده، گزارش `tests/last_qa_results.json` را تولید می‌کند و با کد خروج غیرصفر (`2`) پایان می‌یابد.
