@@ -393,12 +393,19 @@
     border-top: none;
     border-bottom: none;
     border-right: none;
+    visibility: hidden;
     transform: translateX(105%);
-    transition: transform var(--duration-base) var(--ease-spatial);
+    transition: transform var(--duration-base) var(--ease-spatial), visibility 0s linear var(--duration-base);
   }
 
   .app-sidebar.open {
+    visibility: visible;
     transform: translateX(0);
+    transition: transform var(--duration-base) var(--ease-spatial), visibility 0s linear 0s;
+  }
+
+  .sidebar-collapse-btn {
+    display: none;
   }
 
   .grid-2 {

@@ -308,7 +308,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
       <div style="margin-top:1.3rem;padding-top:1rem;border-top:1px solid var(--pn-border);">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.65rem;flex-wrap:wrap;gap:0.5rem;">
-          <h4 style="margin:0;font-size:0.94rem;">فایل‌های پیوست خلاصه (${myAtts.length} از ۳ — حداکثر ۵ مگابایت، BR-28)</h4>
+          <h3 style="margin:0;font-size:0.94rem;">فایل‌های پیوست خلاصه (${myAtts.length} از ۳ — حداکثر ۵ مگابایت، BR-28)</h3>
           ${
             mySummary && myAtts.length < 3
               ? `<label class="btn btn-secondary btn-sm" style="cursor:pointer;">
@@ -590,7 +590,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     const formHtml = canFeedback
       ? `
         <form id="rating-form" style="margin-bottom:1.25rem;padding-bottom:1.1rem;border-bottom:1px solid var(--pn-border);">
-          <h4 style="margin-bottom:0.7rem;font-size:0.95rem;">${mine ? 'ویرایش ارزیابی چهارمعیاره شما' : 'ثبت ارزیابی چهارمعیاره شما (FR-22)'}</h4>
+          <h3 style="margin-bottom:0.7rem;font-size:0.95rem;">${mine ? 'ویرایش ارزیابی چهارمعیاره شما' : 'ثبت ارزیابی چهارمعیاره شما (FR-22)'}</h3>
           <div class="form-row">
             ${[
               ['novelty', 'نوآوری (Novelty)', mine?.novelty || 4],

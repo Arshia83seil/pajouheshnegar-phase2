@@ -25,6 +25,8 @@ window.PN_SPATIAL = (() => {
     touchTiltDisabled: isCoarsePointer(),
     reducedMotion: prefersReduced(),
     resizeObserverUsed: typeof ResizeObserver !== 'undefined',
+    usesResizeObserver: typeof ResizeObserver !== 'undefined',
+    usesIntersectionObserver: typeof IntersectionObserver !== 'undefined',
   };
 
   /** 1. Mount Global Spatial Ambient Stage behind app-shell on every page */

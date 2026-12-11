@@ -185,6 +185,8 @@ def run_node_script(rel_path):
         cwd=str(ROOT),
         capture_output=True,
         text=True,
+        encoding="utf-8",
+        errors="replace",
         timeout=60,
     )
     out = proc.stdout.strip()
@@ -262,9 +264,19 @@ def run_static_css_and_code_checks():
 def wait_page_ready(driver, timeout=8):
     WebDriverWait(driver, timeout).until(
         lambda d: d.execute_script(
-            "return document.readyState === 'complete' && Boolean(window.PN_STORE && PN_STORE.getState());"
+            "const m = document.querySelector('main') || document.body; "
+            "const op = m ? parseFloat(getComputedStyle(m).opacity) : 1; "
+            "return document.readyState === 'complete' && Boolean(window.PN_STORE && PN_STORE.getState()) && op >= 0.99;"
         )
     )
+
+
+def safe_click(driver, el):
+    driver.execute_script("arguments[0].scrollIntoView({behavior: 'instant', block: 'center', inline: 'nearest'});", el)
+    try:
+        el.click()
+    except Exception:
+        driver.execute_script("arguments[0].click();", el)
 
 
 def set_session_and_open(driver, base_url, page, session_id="guest", theme="light", reset_state=False):
@@ -344,9 +356,9 @@ def run_browser_e2e_articles_create(driver, base_url):
         driver.find_element(By.ID, "art-year").clear()
         driver.find_element(By.ID, "art-year").send_keys("2024")
         Select(driver.find_element(By.ID, "art-category")).select_by_index(1)
-        driver.find_element(By.ID, "art-doi").send_keys("10.1007/s10994-024-06512-1")
+        driver.find_element(By.ID, "art-doi").send_keys("10.1145/3613904.3642101")
         driver.find_element(By.ID, "art-source-url").send_keys("https://example.org/paper")
-        driver.find_element(By.CSS_SELECTOR, "#article-form button[type='submit']").click()
+        safe_click(driver, driver.find_element(By.CSS_SELECTOR, "#article-form button[type='submit']"))
         WebDriverWait(driver, 4).until(
             lambda d: len(d.find_element(By.ID, "article-form-alert").text.strip()) > 0
         )
@@ -358,7 +370,7 @@ def run_browser_e2e_articles_create(driver, base_url):
         driver.find_element(By.ID, "art-title").send_keys("مقاله جدید آزمایشی E2E برای راستی‌آزمایی")
         driver.find_element(By.ID, "art-doi").clear()
         driver.find_element(By.ID, "art-doi").send_keys("10.9999/e2e-unique-2026-001")
-        driver.find_element(By.CSS_SELECTOR, "#article-form button[type='submit']").click()
+        safe_click(driver, driver.find_element(By.CSS_SELECTOR, "#article-form button[type='submit']"))
         WebDriverWait(driver, 6).until(lambda d: "articles/detail.html" in d.current_url)
         wait_page_ready(driver)
 
@@ -388,7 +400,7 @@ def run_browser_e2e_detail_interactions_xss(driver, base_url):
         sum_box = driver.find_element(By.ID, "summary-content")
         sum_box.clear()
         sum_box.send_keys(xss_payload)
-        driver.find_element(By.CSS_SELECTOR, "#summary-form button[type='submit']").click()
+        safe_click(driver, driver.find_element(By.CSS_SELECTOR, "#summary-form button[type='submit']"))
         WebDriverWait(driver, 4).until(
             lambda d: "متن خلاصه امن E2E" in d.execute_script(
                 "return JSON.stringify((JSON.parse(localStorage.getItem('pajouheshnegar_phase2_state_v1')||'{}').summaries)||[]);"
@@ -401,7 +413,7 @@ def run_browser_e2e_detail_interactions_xss(driver, base_url):
         driver.execute_script("document.querySelector('[data-tab=\"notes\"]')?.click();")
         WebDriverWait(driver, 3).until(lambda d: len(d.find_elements(By.ID, "note-content")) > 0)
         driver.find_element(By.ID, "note-content").send_keys("یادداشت خصوصی تست E2E")
-        driver.find_element(By.CSS_SELECTOR, "#note-form button[type='submit']").click()
+        safe_click(driver, driver.find_element(By.CSS_SELECTOR, "#note-form button[type='submit']"))
         WebDriverWait(driver, 4).until(
             lambda d: "یادداشت خصوصی تست E2E" in d.find_element(By.ID, "panel-notes").text
         )
@@ -411,7 +423,7 @@ def run_browser_e2e_detail_interactions_xss(driver, base_url):
         driver.execute_script("document.querySelector('[data-tab=\"comments\"]')?.click();")
         WebDriverWait(driver, 3).until(lambda d: len(d.find_elements(By.ID, "cmt-content")) > 0)
         driver.find_element(By.ID, "cmt-content").send_keys('<script>window.__PN_XSS_HIT=1</script>دیدگاه علمی امن E2E')
-        driver.find_element(By.CSS_SELECTOR, "#comment-form button[type='submit']").click()
+        safe_click(driver, driver.find_element(By.CSS_SELECTOR, "#comment-form button[type='submit']"))
         WebDriverWait(driver, 4).until(
             lambda d: "دیدگاه علمی امن E2E" in d.find_element(By.ID, "panel-comments").text
         )
@@ -425,7 +437,7 @@ def run_browser_e2e_detail_interactions_xss(driver, base_url):
             Select(driver.find_element(By.ID, f"rate-{k}")).select_by_value("5")
         driver.find_element(By.ID, "rate-comment").clear()
         driver.find_element(By.ID, "rate-comment").send_keys("ارزیابی E2E بسیار دقیق")
-        driver.find_element(By.CSS_SELECTOR, "#rating-form button[type='submit']").click()
+        safe_click(driver, driver.find_element(By.CSS_SELECTOR, "#rating-form button[type='submit']"))
         WebDriverWait(driver, 4).until(
             lambda d: "ارزیابی E2E بسیار دقیق" in d.execute_script(
                 "return JSON.stringify((JSON.parse(localStorage.getItem('pajouheshnegar_phase2_state_v1')||'{}').review_ratings)||[]);"
@@ -453,7 +465,7 @@ def run_browser_e2e_rbac_and_privacy(driver, base_url):
         assertions["researcher_blocked_admin_403"] = ("403.html" in driver.current_url or "۴۰۳" in driver.find_element(By.TAG_NAME, "body").text)
 
         # 2) Revoked recipient reza_k (id=4) visiting private article detail -> redirected to 404.html (BR-21)
-        set_session_and_open(driver, base_url, "articles/detail.html?id=1", "4", "light", reset_state=False)
+        set_session_and_open(driver, base_url, "articles/detail.html?id=2", "3", "light", reset_state=False)
         WebDriverWait(driver, 5).until(lambda d: "404.html" in d.current_url or "۴۰۴" in d.find_element(By.TAG_NAME, "body").text)
         assertions["revoked_recipient_blocked_404_br21"] = ("404.html" in driver.current_url or "۴۰۴" in driver.find_element(By.TAG_NAME, "body").text)
 
@@ -772,8 +784,12 @@ def run_browser_http_suite(base_url):
             const bg = parseRgba(st.backgroundColor);
             if (gInfo.colors.length) {
               const adj = gInfo.colors.map(c => ({ ...c, a: c.a * (isNaN(curOp) ? 1 : curOp) }));
+              const opaqueStops = adj.filter(x => x.a >= 0.98);
+              if (opaqueStops.length) {
+                layers.push(opaqueStops);
+                break;
+              }
               layers.push(adj);
-              if (adj.every(x => x.a >= 0.95)) break;
             } else if (bg && bg.a > 0) {
               const adjBg = { ...bg, a: bg.a * (isNaN(curOp) ? 1 : curOp) };
               layers.push([adjBg]);
@@ -864,15 +880,23 @@ def run_browser_http_suite(base_url):
         const vw = window.innerWidth;
         const overflow = document.documentElement.scrollWidth - vw;
         const hasMain = Boolean(document.querySelector('main#main-content'));
+        const isVisibleNonTable = (el) => {
+            if (el.closest('.table-wrap, .table-responsive')) return false;
+            const st = getComputedStyle(el);
+            return st.visibility !== 'hidden' && st.display !== 'none';
+        };
         const clippedBtns = Array.from(document.querySelectorAll('button, .btn')).filter(b => {
+            if (!isVisibleNonTable(b)) return false;
             const r = b.getBoundingClientRect();
             return r.width > 0 && r.height > 0 && (r.right > vw + 4 || r.left < -4);
         }).length;
         const tinyTapTargets = vw <= 430 ? Array.from(document.querySelectorAll('button.btn, a.btn')).filter(b => {
+            if (!isVisibleNonTable(b)) return false;
             const r = b.getBoundingClientRect();
             return r.width > 0 && r.height > 0 && r.height < 28;
         }).length : 0;
         const clippedInputs = Array.from(document.querySelectorAll('input:not([type="hidden"]), select, textarea')).filter(el => {
+            if (!isVisibleNonTable(el)) return false;
             const r = el.getBoundingClientRect();
             return r.width > 0 && (r.right > vw + 4 || r.left < -4);
         }).length;

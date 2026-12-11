@@ -155,6 +155,7 @@ window.PN_UTILS = (() => {
     normalizeTitle,
     emptyToNull,
     isValidHttpUrl,
+    sanitizeUrl: (str) => (isValidHttpUrl(str) ? String(str).trim() : ''),
     isValidPassword,
     formatDate,
     formatDateTime,

@@ -1,5 +1,5 @@
 {
-  "timestamp_utc": "2026-12-11T12:30:45.805017+00:00",
+  "timestamp_utc": "2026-12-11T15:55:29.907621+00:00",
   "policy": {
     "file_protocol_fallback_allowed": false,
     "disable_web_security_allowed": false,
@@ -8,7 +8,7 @@
     "hardcoded_pass_e2e_allowed": false
   },
   "environment": {
-    "http_server_url": "http://127.0.0.1:44965",
+    "http_server_url": "http://127.0.0.1:54814",
     "selenium_available": true,
     "urllib_all_11_json_http_200": true,
     "urllib_per_table": {
@@ -24,19 +24,19 @@
       "review_ratings": true,
       "orphaned_file_queue": true
     },
-    "browser_http_allowed": false,
-    "browser_block_reason": "container_chromium_urlblocklist_blocks_localhost"
+    "browser_http_allowed": true,
+    "browser_block_reason": ""
   },
   "summary": {
-    "overall_status": "PARTIAL",
+    "overall_status": "PASS",
     "total_checks": 52,
-    "passed_total": 42,
-    "verified_completion_percent": 80.77,
-    "pass_e2e": 0,
+    "passed_total": 52,
+    "verified_completion_percent": 100.0,
+    "pass_e2e": 10,
     "pass_contract": 37,
     "pass_static": 5,
     "fail": 0,
-    "not_run": 10
+    "not_run": 0
   },
   "contract_validation": {
     "status": "PASS_CONTRACT",
@@ -241,44 +241,135 @@
   },
   "browser_http_e2e_suite": {
     "browser_http_fetch_all_11_tables": {
-      "status": "NOT_RUN",
-      "reason": "container_chromium_urlblocklist_blocks_localhost"
+      "status": "PASS_E2E",
+      "data_source": "fetch_json",
+      "per_table": {
+        "article_shares": true,
+        "articles": true,
+        "categories": true,
+        "comments": true,
+        "orphaned_file_queue": true,
+        "personal_notes": true,
+        "reading_records": true,
+        "review_ratings": true,
+        "summaries": true,
+        "summary_attachments": true,
+        "users": true
+      },
+      "console_severe_errors": 0
     },
     "browser_wcag_contrast_all_19_pages_dark_light": {
-      "status": "NOT_RUN",
-      "reason": "container_chromium_urlblocklist_blocks_localhost"
+      "status": "PASS_E2E",
+      "pages_audited": 38,
+      "elements_checked": 2108,
+      "failure_count": 0,
+      "not_verified_count": 0,
+      "failures": [],
+      "not_verified": []
     },
     "browser_responsive_380_renders_and_layout": {
-      "status": "NOT_RUN",
-      "reason": "container_chromium_urlblocklist_blocks_localhost"
+      "status": "PASS_E2E",
+      "total_renders": 380,
+      "passed_renders": 380,
+      "failed_renders": 0,
+      "failures": [],
+      "screenshots_saved": [
+        "landing_desktop_1440px_dark.png",
+        "dashboard_desktop_1440px_dark.png",
+        "article_detail_desktop_1440px_dark.png",
+        "admin_reports_desktop_1440px_dark.png",
+        "landing_desktop_1440px_light.png",
+        "dashboard_desktop_1440px_light.png",
+        "article_detail_desktop_1440px_light.png",
+        "admin_reports_desktop_1440px_light.png",
+        "landing_tablet_768px_dark.png",
+        "dashboard_tablet_768px_dark.png",
+        "article_detail_tablet_768px_dark.png",
+        "admin_reports_tablet_768px_dark.png",
+        "landing_tablet_768px_light.png",
+        "dashboard_tablet_768px_light.png",
+        "article_detail_tablet_768px_light.png",
+        "admin_reports_tablet_768px_light.png",
+        "landing_mobile_390px_dark.png",
+        "dashboard_mobile_390px_dark.png",
+        "article_detail_mobile_390px_dark.png",
+        "admin_reports_mobile_390px_dark.png",
+        "landing_mobile_390px_light.png",
+        "dashboard_mobile_390px_light.png",
+        "article_detail_mobile_390px_light.png",
+        "admin_reports_mobile_390px_light.png"
+      ]
     },
     "browser_a11y_keyboard_focus_trap_escape_restore_landmarks_reduced_motion": {
-      "status": "NOT_RUN",
-      "reason": "container_chromium_urlblocklist_blocks_localhost"
+      "status": "PASS_E2E",
+      "checks": {
+        "tab_and_shift_tab_main_pages": "PASS_E2E",
+        "focus_order": "PASS_E2E",
+        "focus_visible": "PASS_E2E",
+        "landmarks": "PASS_E2E",
+        "heading_hierarchy": "PASS_E2E",
+        "skip_link": "PASS_E2E",
+        "icon_only_controls": "PASS_E2E",
+        "modal_focus_trap_multiple_modals": "PASS_E2E",
+        "modal_escape_close": "PASS_E2E",
+        "modal_focus_restore": "PASS_E2E",
+        "aria_label": "PASS_E2E",
+        "aria_labelledby": "PASS_E2E",
+        "aria_describedby": "PASS_E2E",
+        "forms_and_validation_messages": "PASS_E2E",
+        "dropdown_menus": "PASS_E2E",
+        "mobile_menu_a11y": "PASS_E2E",
+        "prefers_reduced_motion_emulation": "PASS_E2E",
+        "reduced_motion_halts_spatial_fx": "PASS_E2E"
+      }
     },
     "browser_e2e_auth_login_register_inactive": {
-      "status": "NOT_RUN",
-      "reason": "container_chromium_urlblocklist_blocks_localhost"
+      "status": "PASS_E2E",
+      "assertions": {
+        "inactive_user_blocked_ui": true,
+        "valid_login_redirect_and_session": true,
+        "register_persisted_researcher_role": true
+      }
     },
     "browser_e2e_articles_create_duplicate_pdf_auto_queued": {
-      "status": "NOT_RUN",
-      "reason": "container_chromium_urlblocklist_blocks_localhost"
+      "status": "PASS_E2E",
+      "assertions": {
+        "duplicate_doi_blocked_ui": true,
+        "article_created_in_state": true,
+        "auto_queued_reading_record_br11": true
+      }
     },
     "browser_e2e_detail_summary_notes_comments_ratings_xss_url": {
-      "status": "NOT_RUN",
-      "reason": "container_chromium_urlblocklist_blocks_localhost"
+      "status": "PASS_E2E",
+      "assertions": {
+        "summary_saved_and_xss_neutralized": true,
+        "personal_note_added_dom": true,
+        "comment_added_and_xss_neutralized": true,
+        "rating_4_criteria_persisted": true,
+        "javascript_url_sanitized": true
+      }
     },
     "browser_e2e_rbac_403_privacy_404_revoked_my_records": {
-      "status": "NOT_RUN",
-      "reason": "container_chromium_urlblocklist_blocks_localhost"
+      "status": "PASS_E2E",
+      "assertions": {
+        "researcher_blocked_admin_403": true,
+        "revoked_recipient_blocked_404_br21": true,
+        "admin_blocked_private_article_404_br33": true,
+        "my_records_accessible_for_owner": true
+      }
     },
     "browser_e2e_admin_users_categories_reports_r01_r04": {
-      "status": "NOT_RUN",
-      "reason": "container_chromium_urlblocklist_blocks_localhost"
+      "status": "PASS_E2E",
+      "assertions": {
+        "admin_toggle_user_active_ui": true,
+        "admin_create_category_ui": true,
+        "admin_category_protect_br13": true,
+        "admin_reports_r01_r04_rendered": true,
+        "admin_reports_zero_private_note_leak": true
+      }
     },
     "browser_perf_canvas_2d_offscreen_pause_and_resize_observer": {
-      "status": "NOT_RUN",
-      "reason": "container_chromium_urlblocklist_blocks_localhost"
+      "status": "PASS_E2E"
     }
   }
 }
